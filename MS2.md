@@ -5,7 +5,7 @@
 4. Restaurant Finder
 
 # **Interviews**
-## Andrea Galindo - <problem>
+## Andrea Galindo - <How to be a functioning adult?>
 ### Interview Structure
 [Interview Summary]
 
