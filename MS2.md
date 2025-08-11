@@ -1,7 +1,7 @@
 # **Problems**
 1. University MarketPlace
 2. Parking Slots
-3. How to be a functional Adult
+3. How to be a functioning Adult
 4. Restaurant Finder
 
 # **Interviews**
