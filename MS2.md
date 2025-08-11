@@ -218,6 +218,27 @@ Before we begin, are you okay with me recording the interview?
 
 # **Brainstorming Process**
 
+After developing the journey maps and conducting interviews for the four selected problems, we moved into a brainstorming process as part of the Ideate stage of Design Thinking and the Divergence stage of the Divergence-Convergence pattern. We used a collaborative MIRO board where each team member could freely add their ideas as virtual post-its related to the identified problems. Once all contributions were on the board, each participant had four votes to select the ideas they found most interesting or promising.
+
+<img width="321" height="639" alt="image" src="https://github.com/user-attachments/assets/7ae3d6fb-1a7d-4dd7-96b9-807223a2e69f" />
+
+Next, we did the first filter, where we selected the top voted ideas in the previous part. We repeated the process but now with just 3 votes for each member. In this part we saw that one of the top-voted ideas was the "Adulting 101 App...". This is interesting as you will see in the next step.
+
+<img width="419" height="552" alt="image" src="https://github.com/user-attachments/assets/01cf9276-4a46-4c25-906f-7c0a94bab3d9" />
+
+Now, we selected the top-voted ideas and repeated the process. But now, each member with 2 votes. The interesting thing here is that de "Adulting 101 App" had fewer voted than the last filter. This happened because me were arguing some important aspects during the voting process. We found that this idea is not highly scalable, and working with government aspects could be a problem.
+
+<img width="406" height="408" alt="image" src="https://github.com/user-attachments/assets/da7813d4-e168-45bc-8b02-72d407a3e4f6" />
+
+Finally, we selected the top 2 Ideas and repeated the voting process, just with 1 vote. we had a tie.
+
+<img width="413" height="279" alt="image" src="https://github.com/user-attachments/assets/702f3eeb-49b2-427b-997a-998252d704bc" />
+
+So, we had to make a poll in our group chat to take the final decision...
+
+
+
+
 # **Prototype**
 <video>
 
