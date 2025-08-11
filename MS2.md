@@ -19,9 +19,6 @@ There are numerous restaurants and cafés around the university, offering a wide
 # **Interviews**
 ## Andrea Galindo - How to be a functional adult?
 
-Got it ✅
-Here’s your **Handbook of Errands to Run** interview script rewritten in the **ordered, structured** format you showed me:
-
 ---
 
 **Introduction**:
