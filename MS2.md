@@ -5,7 +5,7 @@
 4. Restaurant Finder
 
 # **Interviews**
-## Andrea Galindo - How to be a functioning adult?
+## Andrea Galindo - How to be a functional adult?
 ### Interview Structure
 [Interview Summary]
 
@@ -30,7 +30,7 @@
 |2|||||
 |3|||||
 |4|||||
-## Santiago Navarrete - How to be a functioning adult?
+## Santiago Navarrete - How to be a functional adult?
 ### Interview Structure
 [Interview Summary]
 
