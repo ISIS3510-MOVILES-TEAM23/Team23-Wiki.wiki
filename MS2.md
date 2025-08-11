@@ -1,8 +1,8 @@
 # **Problems**
-## University MarketPlace
-## University Food Delivery
-## How to be a functional Adult
-## Restaurant Finder
+1. University MarketPlace
+2. University Food Delivery
+3. How to be a functional Adult
+4. Restaurant Finder
 
 # **Interviews**
 ## Andrea Galindo - <problem>
