@@ -19,9 +19,88 @@ There are numerous restaurants and cafés around the university, offering a wide
 # **Interviews**
 ## Andrea Galindo - How to be a functional adult?
 
+Got it ✅
+Here’s your **Handbook of Errands to Run** interview script rewritten in the **ordered, structured** format you showed me:
 
+---
 
+**Introduction**:
+Hi, my name is Andrea Galindo, I’m currently in my last semestrer of Systems and Computer Engineering.
+Today I’m conducting short interviews to better understand how university students handle administrative errands in Colombia.
+The purpose is to explore the challenges people face when completing tasks such as renewing IDs, registering for a tax number, or applying for student benefits, and to see if a mobile app could help guide them step-by-step.
+This is not a test and there are no right or wrong answers — I’m simply interested in your personal experiences and opinions. Everything you share will be kept confidential and will only be used for research purposes.
+The interview should take around 15 minutes.
+Is it okay if we start?
 
+---
+
+**Questions**
+
+1. Can you tell me your name, age, and whether you are a student, worker, or both?
+
+> **Purpose:** Build a basic profile of the interviewee.
+
+2. How long have you been handling your own administrative or government-related tasks?
+
+> **Purpose:** Understand the interviewee’s level of experience with errands.
+
+3. When was the last time you had to complete an administrative errand (e.g., ID renewal, tax number registration, scholarship application, opening a bank account)?
+
+> **Purpose:** Identify recent experiences for better recall.
+
+4. Could you walk me through one of those errands in detail? Where did you look for information? What steps did you take? How easy or difficult was it? How much time did it take? How did you feel during the process?
+
+> **Purpose:** Understand the process, challenges, and emotions involved.
+
+5. When you don’t know how to do an errand, what is your first source of information? (Friends, family, internet, government offices, social media, etc.)
+
+> **Purpose:** Identify current discovery channels and trust levels.
+
+6. Do you trust the information you find online about administrative errands? Why or why not?
+
+> **Purpose:** Assess the perceived reliability of available sources.
+
+7. What frustrates you the most about doing errands? (Time, technical language, hidden requirements, limited office hours, etc.)
+
+> **Purpose:** Identify key pain points.
+
+8. Have you ever postponed or failed to complete an errand because the process was unclear or complicated? Can you give an example?
+
+> **Purpose:** Understand the consequences of the problem.
+
+9. Have you ever found out too late about an important errand or benefit you were eligible for? How did you find out? How did you feel?
+
+> **Purpose:** Explore visibility issues and missed opportunities.
+
+10. How do you usually hear about new errands or benefits you didn’t know about? (Friends/family, social media, official announcements, etc.)
+
+> **Purpose:** Identify how new information currently reaches users.
+
+11. Would you use a mobile app that lists errands by category and urgency, provides step-by-step instructions, links to official websites, a checklist of required documents, and deadlines? Why or why not?
+
+> **Purpose:** Validate interest in the proposed solution.
+
+12. What features would be most useful in such an app? (Notifications, location of offices, form examples, chat support, reviews from other users, etc.)
+
+> **Purpose:** Gather functional requirements.
+
+13. Would you like the app to send you proactive reminders or alerts about relevant errands according to your profile (student, age, city, etc.)?
+
+> **Purpose:** Validate personalization and notification features.
+
+14. How much does the opinion of others (reviews, recommendations) influence your decision to start an errand or choose a specific way of completing it?
+
+> **Purpose:** Measure the potential value of community input.
+
+15. On a scale from 1 to 10, how useful do you think such an app would be for you or people in your circle?
+
+> **Purpose:** Quantify perceived usefulness.
+
+16. If you could change one thing about how errands are handled in Colombia, what would it be?
+
+> **Purpose:** Collect open-ended insights for prioritization.
+
+---
 
 
 [Full Interview]
