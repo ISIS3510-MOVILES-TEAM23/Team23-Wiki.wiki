@@ -1,14 +1,18 @@
 # **Problems**
 1. University MarketPlace
+
 Within the university community, there is a constant exchange of goods and services — from selling used books and electronics to offering tutoring or club merchandise. However, there is no centralized, reliable place to find or promote these offers. This makes transactions depend on informal channels like WhatsApp groups, Instagram stories, or word-of-mouth, which limits reach, reduces trust, and makes it difficult to find what you need quickly. As a result, opportunities for students to buy, sell, or trade within the university remain underdeveloped and scattered.
 
 2. Parking Slots
+
 Parking around the university is limited and often unpredictable, leading to wasted time and frustration for students, staff, and visitors. Without real-time availability information, people either spend long periods searching for a spot or give up entirely. This not only increases stress and lateness but also contributes to traffic congestion near campus. Currently, the only way to know if there’s a free space is to physically check, making the process inefficient and discouraging.
 
 3. How to be a functional Adult
+
 Many university students are transitioning into independent adult life, which involves handling personal finances, administrative paperwork, health appointments, and other daily responsibilities. However, guidance on these matters is scarce, fragmented, and often unclear. Official resources can be overwhelming or outdated, leading students to rely on peers or family, who might not have accurate information. This results in delays, mistakes, and missed opportunities, making the learning curve of adulthood unnecessarily steep.
 
 4. Restaurant Finder
+
 There are numerous restaurants and cafés around the university, offering a wide variety of meals, snacks, and drinks. However, there is no single platform to help people explore and compare these options. Without this, students tend to stick to familiar places, limiting gastronomic diversity and slowing the growth of less-known establishments. At present, discovery relies heavily on word-of-mouth, personal observation, or occasional advertisements, which is not enough to showcase the full potential of the local food scene.
 
 
