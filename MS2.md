@@ -5,7 +5,7 @@
 4. Restaurant Finder
 
 # **Interviews**
-## Andrea Galindo - <How to be a functioning adult?>
+## Andrea Galindo - <problem>
 ### Interview Structure
 [Interview Summary]
 
@@ -18,7 +18,7 @@
 |3|||||
 |4|||||
 
-## Luis Ruiz - <problem>
+## Luis Ruiz - <University MarketPlace>
 ### Interview Structure
 [Interview Summary]
 
