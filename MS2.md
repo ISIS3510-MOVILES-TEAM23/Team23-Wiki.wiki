@@ -5,7 +5,7 @@
 4. Restaurant Finder
 
 # **Interviews**
-## Andrea Galindo - <problem>
+## Andrea Galindo - <How to be a functioning adult?>
 ### Interview Structure
 [Interview Summary]
 
@@ -30,7 +30,7 @@
 |2|||||
 |3|||||
 |4|||||
-## Santiago Navarrete - <problem>
+## Santiago Navarrete - <How to be a functioning adult?>
 ### Interview Structure
 [Interview Summary]
 
@@ -42,7 +42,7 @@
 |2|||||
 |3|||||
 |4|||||
-## Nicolás Casas - <problem>
+## Nicolás Casas - <Restaurant Finder>
 ### Interview Structure
 [Interview Summary]
 
@@ -54,7 +54,7 @@
 |2|||||
 |3|||||
 |4|||||
-## Alejandro Pulido - <problem>
+## Alejandro Pulido - <Parking Slots>
 ### Interview Structure
 [Interview Summary]
 
@@ -66,7 +66,7 @@
 |2|||||
 |3|||||
 |4|||||
-## Marco Ramirez - <problem>
+## Marco Ramirez - <Restaurant Finder>
 ### Interview Structure
 [Interview Summary]
 
