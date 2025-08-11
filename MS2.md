@@ -6,109 +6,10 @@
 
 # **Interviews**
 ## Andrea Galindo - How to be a functional adult?
-### Interview Structure
-# Handbook of Errands to Run – Interview Guide
 
-Hi, my name is Andrea Galindo, I’m currently in my last semestrer of Systems and Computer Engineering.
-Today I’m conducting short interviews to better understand how university students handle administrative errands in Colombia.
-The purpose is to explore the challenges people face when completing tasks such as renewing IDs, registering for a tax number, or applying for student benefits, and to see if a mobile app could help guide them step-by-step.
-This is not a test and there are no right or wrong answers — I’m simply interested in your personal experiences and opinions. Everything you share will be kept confidential and will only be used for research purposes.
-The interview should take around 15 minutes.
-Is it okay if we start?
 
----
 
-## Get to know the interviewee and find out if they would use an app targeting this theme
 
-**Tell us about yourself.** (Name, age, career, semester, place of origin)  
-> Build a profile of the interviewee
-
-**Have you had to complete any administrative errands recently?** (Could be related to university, government, banks, scholarships, etc.)  
-> Identify if they are a potential user of this app
-
----
-
-## Understand the process of completing errands (Understand the problem)
-
-**What types of errands have you done in the past year?** (e.g., renew ID, register RUT, apply for SISBEN, apply for student benefits)  
-> Map the frequency and variety of errands
-
-**When you are not in a hurry, tell me about a specific errand you had to complete:**
-- What was it?
-- Where did you search for information?
-- How easy or difficult was it to understand the steps?
-- How much time did it take?
-- What did you feel during the process?
-
-> Understand the process of tackling an errand and the associated emotions
-
-Evaluate the variety of errands the person knows, has done, and feels confident about. Check if their “list” is limited.  
-> Understand if lack of knowledge is a barrier
-
----
-
-## Check current sources of information (Understand the problem)
-
-**When you don’t know how to complete an errand, who or what do you turn to first?** (Google, official websites, friends, family, social media, etc.)
-
-**Do you trust the information you find online about errands?** Why or why not?
-
----
-
-## Evaluate possible barriers (Understand the problem)
-
-**What frustrates you the most about doing errands?** (time, technical language, hidden requirements, office hours, etc.)
-
-**How often do you postpone errands or fail to complete them due to lack of clarity?**
-
----
-
-## Check if notifications and categorization are useful (Solution hypothesis)
-
-**If you had a lot of time to prepare for an errand, how would you plan it?** Why? Feelings?
-
-**If you were in a hurry, how would you handle it?** Why? Feelings?
-
-> Understand possible situations and create journey maps for both cases
-
----
-
-## Evaluate visibility and discovery problems (Solution hypothesis)
-
-**Have you ever found out too late that you needed to complete an important errand?**
-- How did you find out?
-- How did you feel?
-
-**Tell us about situations where you discovered a new process or benefit you didn’t know about. Where did you hear about it? Were you able to complete it?**
-
----
-
-## Evaluate willingness to try a new solution (Solution hypothesis)
-
-**How often do you learn about new/unknown errands or benefits? Do you like discovering these? Why? What do you feel when you do?**
-
-**How do you usually hear about new errands or benefits?** (Friends/family, social media, seeing posters, walking by offices, etc.)
-
-**Would you use an app for this purpose? Give details.**
-
----
-
-## Validate the proposed app idea (Solution hypothesis)
-
-**Would you find it useful to have a mobile solution where you can list errands by category and urgency, and get detailed step-by-step instructions, official links, document checklists, and deadlines?**  
-Would you add or remove anything?
-
-**How does the opinion or experience of others (reviews, word-of-mouth) about an errand or process affect your view on it?**
-
-**Would you like the app to send you proactive notifications about relevant errands according to your profile (e.g., age, student status, city)?**
-
----
-
-## Closing questions
-
-**On a scale from 1 to 10, how useful do you think such an app would be for you or your friends?**
-
-**If you could change one thing about how errands are done in Colombia, what would it be?**
 
 
 [Full Interview]
