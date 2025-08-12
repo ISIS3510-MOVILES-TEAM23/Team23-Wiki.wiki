@@ -121,6 +121,7 @@ Is it okay if we start?
 |2|||||
 |3|||||
 |4|||||
+
 ## Santiago Navarrete - How to be a functional adult?
 ### Interview Structure
 **Introduction**: Hello, my name is Santiago, Systems and Computer Engineering student, and I am currently taking the Mobile App Development course. We are looking to solve a problem with a software solution going through a human-centric design process.
@@ -186,8 +187,76 @@ Before we begin, are you okay with me recording the interview?
 |2|||||
 |3|||||
 |4|||||
+
 ## Alejandro Pulido - Parking Slots
 ### Interview Structure
+
+Hi, my name is Alejandro. I’m conducting brief interviews to understand how people manage parking around the university and the challenges they encounter.
+
+The goal of the interview is to explore the current parking experience, identify common frustrations, and see if technology could help make the process faster and less stressful.
+
+This is not a test, so there are no right or wrong answers — I’m just interested in your personal experiences and opinions. Everything you share will be kept confidential and used only for research purposes. The interview should take around 15 minutes, and I'm going to record your voice
+
+Can we start?
+
+1. Could you tell me your name, age, and whether you are a student, staff member, or visitor at the university?
+
+> Purpose: Basic profile of the interviewee.
+
+2. How often do you drive and need to park near the university? (Daily, a few times a week, rarely)
+
+> Purpose: Frequency of the parking need.
+
+3. Where do you usually park when you come to campus? (University lot, nearby private/public lots, etc.)
+
+> Purpose: Understand primary parking choices.
+
+4. Think about the last time you had to find parking near campus. Can you walk me through what happened?
+  * How long did it take to find a spot?
+  * Did you check anywhere before going?
+  * Did you have a backup plan if it was full?
+
+> Purpose: Capture detailed story + emotions.
+
+5. On average, how much time do you spend looking for parking when you come to campus?
+
+> Purpose: Quantify the inefficiency.
+
+6. When you’re not sure about parking availability, what do you do first? (Ask friends, check WhatsApp groups, just drive and hope, etc.)
+
+> Purpose: Identify discovery channels.
+
+7. Have you ever coordinated with someone to share or reserve a parking spot? How did that work?
+
+> Purpose: Understand informal systems.
+
+8. What frustrates you the most about parking near the university? (Time, uncertainty, cost, safety, etc.)
+
+> Purpose: Identify top pain points.
+
+9. Have you ever been late, missed a class/meeting, or had to change plans because you couldn’t find parking? Can you give an example?
+
+> Purpose: Understand real-life consequences.
+
+10. If you could have any tool or system to make parking easier, what would it look like?
+
+> Purpose: Let them imagine the ideal without bias.
+
+11. Some universities are testing mobile apps that show real-time parking availability, suggest alternative lots, and send alerts about free spaces. Would a tool like that be useful for you? Why or why not?
+
+> Purpose: Validate interest.
+
+12. What features would be most valuable among the next ones? (Notifications when a spot opens, map with walking times, ability to reserve, price comparison)
+
+> Purpose: Gather feature priorities.
+
+13. On a scale from 1 to 10, how useful do you think such a system would be for you? Why that number?
+
+> Purpose: Quantify and justify perceived value.
+
+If you could only change one thing to solve the university parking problem, what would it be?
+
+> Purpose: End with actionable insight.
 [Interview Summary]
 
 [Full Interview]
