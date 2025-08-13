@@ -165,9 +165,11 @@ Before we begin, are you okay with me recording the interview?
 12. What would motivate you to use this app instead of just Googling or asking someone?
 >Purpose: Understand adoption drivers and barriers.
 
+[Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EYIlziuHn8VBtyrRgkr6YikBhP9MCVn9e3pNU_uT6PXkzA?e=T8Gc21&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+
 [Interview Summary]
 
-[Full Interview]
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
