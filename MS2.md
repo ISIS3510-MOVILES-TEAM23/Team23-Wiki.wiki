@@ -333,6 +333,83 @@ If you could only change one thing to solve the university parking problem, what
 |4|||||
 ## Marco Ramirez - Restaurant Finder
 ### Interview Structure
+**Introduction**:
+Hi, my name is Marco. I'm a student in Systems and Computer Engineering.
+For a mobile app development class, I'm conducting short interviews to better understand how university students find and choose places to eat around campus.
+The purpose is to explore the challenges students face when looking for meals — whether it’s a quick lunch or a group dinner — and to see if a dedicated mobile app could make that process easier.
+This is not a test and there are no right or wrong answers; I’m just interested in your personal experiences and opinions. Everything you share will be kept confidential and used only for this research project.
+The interview should take about 15 minutes.
+Is it okay if we start?
+
+---
+
+**Questions**
+
+1. Can you tell me your name, age, and what you do at the university (e.g., student, staff, professor)? If you're a student, what's your major?
+
+> **Purpose:** Build a basic profile of the interviewee and understand their context within the university community.
+
+2. How often do you eat out or buy food near campus in a typical week?
+
+> **Purpose:** Understand the interviewee’s frequency and familiarity with the problem space.
+
+3. Think about the last time you were looking for a place to eat near the university. Can you tell me about that?
+
+> **Purpose:** Identify a recent, specific experience for better recall and detailed feedback.
+
+4. Could you walk me through how you decided where to go? *Follow-up prompts:* What were you looking for (a quick snack, lunch, dinner with friends)? What were the most important factors (e.g., price, type of food, distance, speed)? Where did you look for information? How easy or difficult was it to make a decision? How did you feel during the process?
+
+> **Purpose:** Understand the user's current journey, decision-making criteria, pain points, and emotions.
+
+5. When you want to try a *new* restaurant near campus, what is your first source of information? (e.g., Google Maps, Instagram, friends, walking around)
+
+> **Purpose:** Identify the primary discovery channels students currently use.
+
+6. How reliable do you find the information on those sources? For example, are menus, prices, and opening hours usually accurate?
+
+> **Purpose:** Assess the perceived reliability and completeness of the information on current platforms, testing the hypothesis that they can be outdated or incomplete.
+
+7. What's the most frustrating thing about finding a good place to eat that fits your needs (e.g., budget, dietary restrictions, location) around the university?
+
+> **Purpose:** Directly identify the key pain points in the current process.
+
+8. Have you ever wasted time or had a disappointing meal because the information you had was wrong or because it was too hard to find a suitable option? Could you give an example?
+
+> **Purpose:** Understand the negative consequences of the problem described in the hypothesis.
+
+9. Have you ever found out about a great student discount, a daily special, or a new restaurant near campus long after it would have been useful? How did you find out?
+
+> **Purpose:** Explore the problem of fragmented information and missed opportunities for value.
+
+10. How do you usually hear about new food spots or deals that you weren't actively looking for? (e.g., a friend's recommendation, a social media post, a flyer)
+
+> **Purpose:** Identify channels for passive discovery and word-of-mouth marketing.
+
+11. Would you use a mobile app that was exclusively for restaurants around the university, showing their locations, menus, prices, and reviews from other students? Why or why not?
+
+> **Purpose:** Validate the core concept of the proposed solution.
+
+12. What features would be most useful in an app like that? (e.g., filtering by price or "value for money", student-specific ratings, daily specials, user-submitted photos, estimated wait times)
+
+> **Purpose:** Gather functional requirements and understand what users value most.
+
+13. Would you like an app like this to send you notifications for things like lunch deals near your current location or "Taco Tuesday" specials?
+
+> **Purpose:** Validate interest in personalized and proactive features.
+
+14. How much would a recommendation or review *from another student* influence your decision to try a restaurant, compared to a generic review on Google?
+
+> **Purpose:** Measure the potential value of a trusted, community-focused review system.
+
+15. On a scale from 1 to 10, where 1 is "not useful at all" and 10 is "extremely useful," how useful would an app like this be for you?
+
+> **Purpose:** Quantify the perceived usefulness of the proposed solution.
+
+16. If you could wave a magic wand and change one thing about finding food around campus, what would it be?
+
+> **Purpose:** Collect open-ended insights to uncover any needs or ideas that were not covered in the previous questions.
+
+
 [Interview Summary]
 
 [Full Interview]
