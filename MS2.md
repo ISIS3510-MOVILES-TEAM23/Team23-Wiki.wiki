@@ -411,7 +411,8 @@ Is it okay if we start?
 
 # **Journey Maps**
 ## MarketPlace
-<img width="1024" height="768" alt="Journey Map #2" src="https://github.com/user-attachments/assets/0e97fdb5-bd23-4e8d-bd78-e51857af4c49" />
+<img width="1024" height="768" alt="Journey Map #2 (1)" src="https://github.com/user-attachments/assets/cf2c7310-6942-492c-ae2d-4461ab865243" />
+
 
 ## Restaurant Finder
 
