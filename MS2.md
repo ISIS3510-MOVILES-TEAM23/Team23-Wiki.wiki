@@ -377,37 +377,25 @@ Is it okay if we start?
 
 > **Purpose:** Understand the negative consequences of the problem described in the hypothesis.
 
-9. Have you ever found out about a great student discount, a daily special, or a new restaurant near campus long after it would have been useful? How did you find out?
-
-> **Purpose:** Explore the problem of fragmented information and missed opportunities for value.
-
-10. How do you usually hear about new food spots or deals that you weren't actively looking for? (e.g., a friend's recommendation, a social media post, a flyer)
-
-> **Purpose:** Identify channels for passive discovery and word-of-mouth marketing.
-
-11. Would you use a mobile app that was exclusively for restaurants around the university, showing their locations, menus, prices, and reviews from other students? Why or why not?
+9. Would you use a mobile app that was exclusively for restaurants around the university, showing their locations, menus, prices, and reviews from other students? Why or why not?
 
 > **Purpose:** Validate the core concept of the proposed solution.
 
-12. What features would be most useful in an app like that? (e.g., filtering by price or "value for money", student-specific ratings, daily specials, user-submitted photos, estimated wait times)
+10. What features would be most useful in an app like that? (e.g., filtering by price or "value for money", student-specific ratings, daily specials, user-submitted photos, estimated wait times)
 
 > **Purpose:** Gather functional requirements and understand what users value most.
 
-13. Would you like an app like this to send you notifications for things like lunch deals near your current location or "Taco Tuesday" specials?
+11. Would you like an app like this to send you notifications for things like lunch deals near your current location or "Taco Tuesday" specials?
 
 > **Purpose:** Validate interest in personalized and proactive features.
 
-14. How much would a recommendation or review *from another student* influence your decision to try a restaurant, compared to a generic review on Google?
+12. How much would a recommendation or review *from another student* influence your decision to try a restaurant, compared to a generic review on Google?
 
 > **Purpose:** Measure the potential value of a trusted, community-focused review system.
 
-15. On a scale from 1 to 10, where 1 is "not useful at all" and 10 is "extremely useful," how useful would an app like this be for you?
+13. On a scale from 1 to 10, where 1 is "not useful at all" and 10 is "extremely useful," how useful would an app like this be for you?
 
 > **Purpose:** Quantify the perceived usefulness of the proposed solution.
-
-16. If you could wave a magic wand and change one thing about finding food around campus, what would it be?
-
-> **Purpose:** Collect open-ended insights to uncover any needs or ideas that were not covered in the previous questions.
 
 
 [Interview Summary]
