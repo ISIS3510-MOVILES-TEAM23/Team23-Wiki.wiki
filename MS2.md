@@ -111,6 +111,39 @@ Is it okay if we start?
 
 ## Luis Ruiz - University MarketPlace
 ### Interview Structure
+
+Hello, my name is Luis, and I’m a Systems and Computer Engineering student at Uniandes, currently taking the Mobile App Development course.
+As part of a human-centered design process, I’m exploring how students, staff, and faculty buy, sell, or trade goods and services within the university community. My goal is to understand your needs, challenges, and habits so we can design a solution that genuinely helps.
+Before we begin, are you comfortable with me recording this interview for research purposes?
+
+1. Can you tell me about yourself — your name, age, role at Uniandes, and how long you’ve been part of the community?
+
+> Purpose : Build demographic and contextual profile of the interviewee
+
+2. Have you ever bought, sold, or traded goods or services within the university? If so, what types?
+
+> Purpose : Confirm relevance of the problem and identify transaction categories.
+
+3. How often do you engage in these transactions (weekly, monthly, rarely)?
+
+> Purpose : Understand engagement level and potential market activity.
+
+4. How do you currently find offers or buyers/sellers? (WhatsApp groups, Instagram, word-of-mouth, posters, etc.)
+
+> Purpose : Identify existing channels and habits for discovering opportunities.
+
+5. What difficulties have you faced when trying to buy or sell something on campus?
+
+> Purpose : Gather pain points to validate problem statement.
+
+6. How much do you trust the information and people you interact with during these transactions? Why?
+
+> Purpose : Explore trust and safety concerns, key for marketplace design.
+
+7. Do you feel you are aware of most opportunities available, or do you think many go unnoticed?
+
+> Purpose : Validate hypothesis that visibility of offers is limited.
+
 [Interview Summary]
 
 [Full Interview]
