@@ -19,17 +19,10 @@ There are numerous restaurants and cafés around the university, offering a wide
 # **Interviews**
 ## Andrea Galindo - How to be a functional adult?
 
----
-
 **Introduction**:
 Hi, my name is Andrea Galindo, I’m currently in my last semestrer of Systems and Computer Engineering.
 Today I’m conducting short interviews to better understand how university students handle administrative errands in Colombia.
 The purpose is to explore the challenges people face when completing tasks such as renewing IDs, registering for a tax number, or applying for student benefits, and to see if a mobile app could help guide them step-by-step.
-This is not a test and there are no right or wrong answers — I’m simply interested in your personal experiences and opinions. Everything you share will be kept confidential and will only be used for research purposes.
-The interview should take around 15 minutes.
-Is it okay if we start?
-
----
 
 **Questions**
 
