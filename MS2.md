@@ -144,6 +144,35 @@ Before we begin, are you comfortable with me recording this interview for resear
 
 > Purpose : Validate hypothesis that visibility of offers is limited.
 
+8. When you urgently need something, how do you go about finding it? Does your approach change if you’re not in a hurry?
+
+> Purpose : See how time constraints affect search and decision-making behavior.
+
+9. How do you feel about buying from someone you don’t know? What factors would make you feel more comfortable?
+
+> Purpose : Measure willingness to engage with unknown sellers and trust-building needs.
+
+10. How often do you discover new sellers, services, or items you didn’t know were available? How does that usually happen?
+
+> Purpose : Understand current discovery pathways and their limitations.
+
+11. Could you walk me through your last transaction — from finding the offer to completing the exchange?
+
+> Purpose : Map user journey, identify friction points, and gather emotional insights.
+
+12. If there was an app to centralize all offers, what features would be most important to you? (Categories, filters, ratings, messaging, etc.)
+
+> Purpose : Collect requirements and prioritize solution features.
+
+13. How important would reviews or ratings be when deciding to buy from someone?
+
+> Purpose : Test hypothesis on the value of reputation systems.
+
+14. What would excite you about a centralized university marketplace? Do you see any risks or downsides?
+
+> Purpose : Capture emotional buy-in and anticipate adoption barriers.
+
+
 [Interview Summary]
 
 [Full Interview]
