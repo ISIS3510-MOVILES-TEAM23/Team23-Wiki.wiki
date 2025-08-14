@@ -220,18 +220,21 @@ Before we begin, are you okay with me recording the interview?
 12. What would motivate you to use this app instead of just Googling or asking someone?
 >Purpose: Understand adoption drivers and barriers.
 
+
+[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EXz2vDw3RoBJmNxTEG7Ihd0BWY_Vmrv9IIqgPkruRee0-Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=LZUSGe)
+
 [Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EYIlziuHn8VBtyrRgkr6YikBhP9MCVn9e3pNU_uT6PXkzA?e=T8Gc21&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-[Interview Summary]
-
+[Transcript (English)](https://uniandes-my.sharepoint.com/:t:/g/personal/s_navarretev_uniandes_edu_co/ETan0BL2xZFFlmI0y-lIMr0BZcS6NLegcQXgHETrgUpXog?e=UpPDEb)
 
 ### Situations
-|Situtation|What?|How?|Why?|Who?|
-|---|---|---|---|---|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+Situation | What? | How? | Why? | Who?
+-- | -- | -- | -- | --
+1 | Opening a new bank account due to the need to switch banks. | She completed the process online through the bank’s website, chose the most basic plan, and filled in her data in about 20 minutes. She described it as easy and quick. | She had to do it for compelling reasons, as she could not continue with her previous bank. She looked for a simple, straightforward option to minimize complications. | Manuela, a young university student with basic knowledge of digital procedures.
+2 | Negative experience with her first bank (Caja Social) when handling transactions. | The online system was confusing and poorly functional; she had to go physically to the branch, wait hours, and follow slow, bureaucratic processes. | The poor experience motivated her to switch to a 100% virtual bank to avoid travel and long waits. | Manuela as a frustrated user; bank staff as secondary actors.
+3 | Attempt to obtain a credit card. | She found unclear and contradictory information online; had to search multiple sources and visit banks in person to clarify doubts. | Confusion about rates and conditions led her to spend a lot of time and effort, causing frustration and ultimately abandoning the process. | Manuela as the applicant; bank staff and websites as sources of information.
+4 | Postponing or abandoning complicated procedures. | She avoided continuing with certain procedures (like the credit card) and opted for simpler solutions (switching to a virtual bank). | She prefers clear, virtual, and quick processes; avoids anything perceived as cumbersome and with uncertain results. | Manuela as the decision-maker, influenced by past experiences and advice from family/friends.
+
 ## Nicolás Casas - Restaurant Finder
 ### Interview Structure
 [Interview Summary]
