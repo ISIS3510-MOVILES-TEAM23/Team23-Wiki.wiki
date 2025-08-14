@@ -166,9 +166,14 @@ Before we begin, are you comfortable with me recording this interview for resear
 > Purpose : Capture emotional buy-in and anticipate adoption barriers.
 
 
-[Interview Summary]
+[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/lf_ruizo1_uniandes_edu_co/EWW65e0VIOFFhyW6nEsIllcBnSUGVIUYS-ElL4jszqsLJQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=p3WXMj)
 
-[Full Interview]
+[Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/lf_ruizo1_uniandes_edu_co/ERzCx42o0XJEjmmLjGIePEMBh1jA11KEq7AWnu9ZHk0Lsg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8tHiaw)
+
+[Transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/lf_ruizo1_uniandes_edu_co/ETybg74a6nJIh8LaAq8KgscBG8G6YvR6BWSqbmGCP2nX9g?e=EROcKW)
+
+
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
