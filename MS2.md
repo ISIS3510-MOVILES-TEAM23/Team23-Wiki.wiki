@@ -237,9 +237,45 @@ Situation | What? | How? | Why? | Who?
 
 ## Nicolás Casas - Restaurant Finder
 ### Interview Structure
+**Introduction**: My name is Nicolás Casas, I’m a student in Systems and Computer Engineering. I’m currently working on a project for my Mobile App Development course. And, well, the first stage of this project is to gather information about the main problem my app aims to solve. In this case, the app’s purpose is to help people, or rather to solve a problem related to advising or helping people decide what they want to eat, based on their location, tastes, budgets, and other preferences. And the most important thing about this interview is to be more empathetic and put ourselves in the user’s shoes in order to get the most relevant feedback and ensure that the app development process will truly address this problem as it should and provide an effective solution.
+
+1. When you plan to eat out, which neighborhood or part of the city are you usually in, and how much travel time feels reasonable to reach a restaurant? 
+>Purpose: Pinpoint geographic clusters of users and the distance radius they find acceptable. 
+
+2. What kinds of cuisine do you actively look for, and what motivates those choices (health, taste, cultural interest, convenience)? 
+>Purpose: Reveal culinary preferences and the underlying drivers to personalize recommendations. 
+
+3. What price range per person feels comfortable for a casual meal, and what’s your upper limit when you’re celebrating or on a special occasion? 
+>Purpose: Capture budget segments and context-dependent spending ceilings. 
+
+4. Before picking a place, which signals carry the most weight for you—online ratings, friends’ opinions, photos, promotions, or something else? 
+>Purpose: Rank decision-making factors to decide which data should be surfaced most prominently. 
+
+5. On a scale of 1 – 10, how important are appetizing photos of a dish in convincing you to order it, and roughly how many different images would you like to see before you feel confident in your choice? 
+>Purpose: Quantifies the weight users place on food imagery and gauges the ideal number of photos to display in the app’s gallery. 
+
+6. How often do you stray from your usual food preferences, and what typically prompts you to try something new? 
+>Purpose: Understand exploratory versus habitual behavior to fine-tune recommendation logic. 
+
+7. On a typical work-day lunch break, what’s the maximum time or distance you’re willing to walk to reach a restaurant, and what factors influence that limit? 
+>Purpose: Pinpoint the practical search radius for lunchtime suggestions and understand the concept “acceptable distance.” 
+
+8. How often do TikTok or Instagram food posts sway your choice of restaurant, and what about them convinces you? 
+>Purpose: Measure the influence of social media on dining decisions and pinpoint the persuasive elements (visuals, reviews, creator credibility). 
+
+9. Would you find it useful or appealing to see other diners’ profiles that display the dishes they’ve tried and how they rated them? Why or why not? 
+>Purpose: Tests interest in social-discovery features (peer profiles, shared dish histories) and the value users place on community-driven recommendations. 
+
+10. When you look at reviews, what convinces you most: long-form text, the numeric average rating, or the rating distribution (e.g., balance of 5★ vs 1★)? 
+>Purpose: Identify which review signals users trust most to surface and weight in ranking. 
+
+11. Would you feel comfortable if the app learns from your history to personalize recommendations? Which data would you prefer not to share? 
+>Purpose: Gauge comfort with personalization and set clear data boundaries and consent controls. 
+
 [Interview Summary]
 
-[Full Interview]
+[Full Interview](https://uniandes-my.sharepoint.com/personal/n_casasi_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn%5Fcasasi%5Funiandes%5Fedu%5Fco%2FDocuments%2FNICO%5Finterview%2Emp3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E0ba9fe5d%2D254e%2D41de%2Da5d9%2D2e777f16dd70)
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
