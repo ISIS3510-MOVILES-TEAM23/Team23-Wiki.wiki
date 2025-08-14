@@ -93,7 +93,7 @@ The purpose is to explore the challenges people face when completing tasks such 
 ---
 
 
-[Full Interview]
+### [Full Interview]
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
@@ -221,11 +221,11 @@ Before we begin, are you okay with me recording the interview?
 >Purpose: Understand adoption drivers and barriers.
 
 
-[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EXz2vDw3RoBJmNxTEG7Ihd0BWY_Vmrv9IIqgPkruRee0-Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=LZUSGe)
+### [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EXz2vDw3RoBJmNxTEG7Ihd0BWY_Vmrv9IIqgPkruRee0-Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=LZUSGe)
 
-[Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EYIlziuHn8VBtyrRgkr6YikBhP9MCVn9e3pNU_uT6PXkzA?e=T8Gc21&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+### [Full Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/s_navarretev_uniandes_edu_co/EYIlziuHn8VBtyrRgkr6YikBhP9MCVn9e3pNU_uT6PXkzA?e=T8Gc21&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-[Transcript (English)](https://uniandes-my.sharepoint.com/:t:/g/personal/s_navarretev_uniandes_edu_co/ETan0BL2xZFFlmI0y-lIMr0BZcS6NLegcQXgHETrgUpXog?e=UpPDEb)
+### [Transcript (English)](https://uniandes-my.sharepoint.com/:t:/g/personal/s_navarretev_uniandes_edu_co/ETan0BL2xZFFlmI0y-lIMr0BZcS6NLegcQXgHETrgUpXog?e=UpPDEb)
 
 ### Situations
 Situation | What? | How? | Why? | Who?
