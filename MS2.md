@@ -317,16 +317,22 @@ Can we start?
 14. If you could only change one thing to solve the university parking problem, what would it be?
 
 > Purpose: End with actionable insight.
-[Interview Summary]
+[Interview Summary](https://onedrive.live.com/?ls=true&cid=AFB603EF1E931872&id=AFB603EF1E931872%21sbedc4e27004441f0bc0814c93b8fdc88&parId=root&o=OneUp)
 
-[Full Interview]
+[Full Interview](https://onedrive.live.com/?ls=true&cid=AFB603EF1E931872&id=AFB603EF1E931872%21sbedc4e27004441f0bc0814c93b8fdc88&parId=root&o=OneUp)
+
+[Transcript (English)](https://1drv.ms/t/c/afb603ef1e931872/ETGKngbMc3NKqW6ZuUs7fnUBch3BAXZk0YLYa4Qcv7wY5w)
+
 ### Situations
-|Situtation|What?|How?|Why?|Who?|
-|---|---|---|---|---|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+
+Situation | What? | How? | Why? | Who?
+-- | -- | -- | -- | --
+1 | Arrives early (6:30 a.m.) to find parking easily | Chooses to bring the car only when class starts early | Ensures there are available spots and avoids stress | Valeria
+2 | Struggles to find parking when arriving later | Spends 30–60 minutes searching, waiting in line, and getting a ticket | Later arrivals face full lots and long waits | Valeria
+3 | Previously shared a reserved parking spot | Coordinated with another person to split monthly cost | To reduce expenses while ensuring a spot | Valeria and another driver
+4 | Would like an app to check availability and reserve spots | Proposes a mobile app with real-time availability, reservations, and price comparisons | To decide before leaving home whether to take the car and avoid wasting time searching | Valeria
+
+
 ## Marco Ramirez - Restaurant Finder
 ### Interview Structure
 **Introduction**:
