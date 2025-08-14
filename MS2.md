@@ -448,12 +448,12 @@ Is it okay if we start?
 [[Interview Summary]](https://www.youtube.com/watch?v=DS6wwCz8KC4)
 
 ### Situations
-|Situtation|What?|How?|Why?|Who?|
-|---|---|---|---|---|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+| Situation | What? | How? | Why? | Who? |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Deciding where to eat around campus. | She and her friends walk around, use Google Maps, and rely on friends' recommendations or discover places while walking. They often stick to the same familiar places. | It's a social activity, but deciding is difficult due to indecisiveness and the habit of choosing familiar options. The main goal is often to try something new and affordable. | Paula, a 20-year-old university student, and her friends. |
+| 2 | Experiencing frustration with finding suitable restaurants. | She finds that well-known places near campus are often too expensive, and the quality of some has decreased over time. Information on smaller, less-known restaurants (like menus and prices) is hard to find. | This leads to disappointment with high prices or a limited selection, making it difficult to try new places that fit a student's budget and needs. They often end up at the same restaurants out of convenience. | Paula as a frustrated student looking for good, affordable food options. |
+| 3 | Evaluating the reliability of information sources. | Recommendations from friends often lack crucial details like prices or the full menu. Information on Google Maps might not be completely accurate for new or small places. | She often goes to a new place "blind," without complete information, which can lead to meals that are over-budget or not what was expected. | Paula and her friends as consumers seeking reliable information. |
+| 4 | Considering a dedicated app for student dining. | She would use an app that centralizes restaurant information like menus, prices, student reviews, and wait times. She is receptive to features like user-submitted photos and notifications for deals. | An app would provide reliable, consolidated information, making it easier to discover new places, trust reviews from fellow students, and find budget-friendly deals. She rated its usefulness as an 8 out of 10. | Paula as a potential user of the mobile app. |
 
 # **Journey Maps**
 ## MarketPlace
