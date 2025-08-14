@@ -93,7 +93,10 @@ The purpose is to explore the challenges people face when completing tasks such 
 ---
 
 
-### [Full Interview]
+### [Interview Summary] ()
+[Full Interview](https://uniandes-my.sharepoint.com/:v:/r/personal/al_galindo_uniandes_edu_co/Documents/Documentos/8vo/M%C3%B3viles/Entrevista%20Moviles.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=P3SNmR)
+
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
