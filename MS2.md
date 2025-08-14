@@ -435,7 +435,7 @@ Finally, we selected the top 2 Ideas and repeated the voting process, just with 
 
 <img width="413" height="279" alt="image" src="https://github.com/user-attachments/assets/702f3eeb-49b2-427b-997a-998252d704bc" />
 
-So, we had to make a poll in our group chat to make the final decision...
+So, we had to make a poll in our group chat to make the final decision. Where we decided to choose the Marketplace app. We also wanted to add some ideas that where presented in the brainstorm. For example, including a Q&A for the products and vendors. Also, including the feature of the clubs and faculties to sell their merch.
 
 
 
