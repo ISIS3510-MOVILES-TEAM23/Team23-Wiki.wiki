@@ -276,6 +276,8 @@ Situation | What? | How? | Why? | Who?
 
 [Full Interview](https://uniandes-my.sharepoint.com/personal/n_casasi_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn%5Fcasasi%5Funiandes%5Fedu%5Fco%2FDocuments%2FNICO%5Finterview%2Emp3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E0ba9fe5d%2D254e%2D41de%2Da5d9%2D2e777f16dd70)
 
+### [Transcript (English)](https://uniandes-my.sharepoint.com/:b:/g/personal/n_casasi_uniandes_edu_co/EclSnLWVJ5xKpRwbOs8gEasBh8rLbIpBSSfl_p4123cmEg?e=4kR48b)
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
