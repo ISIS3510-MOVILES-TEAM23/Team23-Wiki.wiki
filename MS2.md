@@ -443,9 +443,10 @@ Is it okay if we start?
 > **Purpose:** Quantify the perceived usefulness of the proposed solution.
 
 
-[Interview Summary]
+[[Full Interview]](https://www.youtube.com/watch?v=KvlQs2fz99o)
 
-[Full Interview]
+[[Interview Summary]](https://www.youtube.com/watch?v=DS6wwCz8KC4)
+
 ### Situations
 |Situtation|What?|How?|Why?|Who?|
 |---|---|---|---|---|
