@@ -104,7 +104,7 @@ Situation | What? | How? | Why? | Who?
 1 | Opening a bank account abroad. | Went in person to the bank; confirmed if she could open it as a student with no income; received guidance from an instructor and completed the process in 2–4 weeks. | Needed an account for her stay abroad; wanted to meet specific requirements and minimize complications. | Juliana as the applicant; bank instructor as support.
 2 | ID card renewal and student visa process. | Faced lack of information on websites; had to coordinate with the civil registry in her hometown and handle procedures in person. | Not being from Bogotá meant dealing with different cities and varying processes. | Juliana as the applicant; registry offices and embassy as secondary actors.
 3 | Missed scholarship opportunity due to late notification. | Didn’t check her email in time and found out late that she had been accepted for the “Quiero Estudiar” scholarship. | Lack of follow-up on notifications and reliance on a channel she wasn’t actively monitoring. | Juliana as a potential beneficiary; university as the sender of the information.
-4 | Perception and expectations for a procedures app. | Believes it should include clear steps, official links, required documents, deadlines, support chat, and user reviews. | Wants a single source to centralize information and avoid wasting time searching. | Juliana as a potential user; other users as review contributors.
+4 | Hidden costs in procedures. | She experienced confusion when paying for the student visa (it was not stated that payment had to be in cash). | The lack of information about costs causes wasted time and frustration.
 
 ## Luis Ruiz - University MarketPlace
 ### Interview Structure
