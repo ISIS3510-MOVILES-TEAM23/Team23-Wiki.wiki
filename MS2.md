@@ -288,12 +288,12 @@ Situation | What? | How? | Why? | Who?
 ### [Transcript (English)](https://uniandes-my.sharepoint.com/:b:/g/personal/n_casasi_uniandes_edu_co/EclSnLWVJ5xKpRwbOs8gEasBh8rLbIpBSSfl_p4123cmEg?e=4kR48b)
 
 ### Situations
-|Situtation|What?|How?|Why?|Who?|
-|---|---|---|---|---|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+Situation | What? | How? | Why? | Who?
+-- | -- | -- | -- | --
+1 | Choosing an eating area before selecting a restaurant. | She usually picks areas like Usaquén, Unicentro, or Parque La 93 because she can walk around, see several places, and then decide. | She enjoys being in lively areas with more to see and explore before making her final choice. | Valentina, a university student with flexible eating habits.
+2 | Selecting preferred type of food. | She prioritizes taste over health, often choosing meat, Asian food, or Crepes & Waffles. | Eating out is seen as a treat, so she focuses on favorite flavors rather than dietary restrictions. | Valentina as the main decision-maker, guided by personal taste.
+3 | Deciding based on recommendations, budget, and photos. | She relies first on friends’ opinions, then checks prices, and finally photos (prefers at least 2, checks portion size). | Wants to avoid overpaying for small portions or low-quality food. | Valentina; friends as trusted recommenders; online photos as visual proof.
+4 | Changing plans due to promotions. | She sometimes switches her choice if she sees a student discount or limited time offers. | Promotions make trying new places less risky and more appealing. | Valentina as the opportunistic diner; restaurants offering deals.
 
 ## Alejandro Pulido - Parking Slots
 ### Interview Structure
