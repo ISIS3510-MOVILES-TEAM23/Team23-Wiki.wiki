@@ -95,7 +95,7 @@ The purpose is to explore the challenges people face when completing tasks such 
 
 ### [Interview Summary](https://uniandes-my.sharepoint.com/personal/al_galindo_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fal%5Fgalindo%5Funiandes%5Fedu%5Fco%2FDocuments%2FDocumentos%2F8vo%2FM%C3%B3viles%2FSummaryInterview%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E01cb2cc1%2Dc896%2D4fc2%2Dbb5f%2De5827d433015)
 ### [Full Interview](https://uniandes-my.sharepoint.com/:v:/r/personal/al_galindo_uniandes_edu_co/Documents/Documentos/8vo/M%C3%B3viles/Entrevista%20Moviles.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=P3SNmR)
-### [Transcript](https://uniandes-my.sharepoint.com/:w:/r/personal/al_galindo_uniandes_edu_co/Documents/Documentos/8vo/M%C3%B3viles/[transcript.docx](https://uniandes-my.sharepoint.com/:w:/r/personal/al_galindo_uniandes_edu_co/Documents/Documentos/8vo/M%C3%B3viles/transcript.docx?d=wa4cf7798affd492ca757e4c188989120&csf=1&web=1&e=dKTDuz)?d=wa4cf7798affd492ca757e4c188989120&csf=1&web=1&e=dKTDuz)
+### [Transcript](https://uniandes-my.sharepoint.com/:w:/r/personal/al_galindo_uniandes_edu_co/_layouts/15/Doc.aspx?sourcedoc=%7BA4CF7798-AFFD-492C-A757-E4C188989120%7D&file=transcript.docx&action=default&mobileredirect=true)
 
 
 ### Situations
