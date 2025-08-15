@@ -179,13 +179,12 @@ Before we begin, are you comfortable with me recording this interview for resear
 
 
 
-### Situations
-|Situtation|What?|How?|Why?|Who?|
-|---|---|---|---|---|
-|1|||||
-|2|||||
-|3|||||
-|4|||||
+| Situation | What? | How? | Why? | Who? |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | He needs to buy educational material (an English book) for a course. | He looks for offers on unofficial university-related Instagram accounts ("gossip accounts"). He contacts the seller, they agree on the price, and meet for the delivery. | It's the beginning of the semester, and this is the method he knows for finding and acquiring second-hand items from other students. | Juan Camilo, an undergraduate student. |
+| **2** | He finds offers for products that are no longer available. | While searching on social media, he finds old posts for items he is interested in, but they have already been sold. | The platforms used (Instagram) are not designed to manage product availability, causing frustration and wasted time. | Juan Camilo and other students looking to buy. |
+| **3** | He prefers to conduct transactions securely to avoid scams. | He chooses to meet the seller in person on campus and pay with cash. | He believes bank transfers have a high risk of fraud. Paying with cash during an in-person exchange feels safer to him. | Juan Camilo. |
+| **4** | He wants a more efficient and reliable way to find products and sellers. | He envisions a centralized application with filters to easily find products and a review or rating system. | To know if a seller is reliable, if the product is of good quality, and to avoid the availability issues of the current method. | Juan Camilo. |
 
 ## Santiago Navarrete - How to be a functional adult?
 ### Interview Structure
