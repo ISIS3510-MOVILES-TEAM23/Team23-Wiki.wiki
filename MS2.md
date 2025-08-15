@@ -282,7 +282,7 @@ Situation | What? | How? | Why? | Who?
 11. Would you feel comfortable if the app learns from your history to personalize recommendations? Which data would you prefer not to share? 
 >Purpose: Gauge comfort with personalization and set clear data boundaries and consent controls. 
 
-[Interview Summary]
+[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/n_casasi_uniandes_edu_co/EcDjQYpf2VRCgL29c1sUiP8BErcdeiUMtiyLuwHenVDKCw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=rQRFfE)
 
 [Full Interview](https://uniandes-my.sharepoint.com/personal/n_casasi_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn%5Fcasasi%5Funiandes%5Fedu%5Fco%2FDocuments%2FNICO%5Finterview%2Emp3&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E0ba9fe5d%2D254e%2D41de%2Da5d9%2D2e777f16dd70)
 
