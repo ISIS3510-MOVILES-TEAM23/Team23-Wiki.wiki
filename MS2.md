@@ -465,9 +465,7 @@ Is it okay if we start?
 
 
 ## Restaurant Finder
-
-
-
+<img width="910" height="649" alt="Vale's Journey Map" src="https://github.com/user-attachments/assets/b20d0e9c-eaca-4d4c-81c1-58218b80f70f" />
 
 
 
