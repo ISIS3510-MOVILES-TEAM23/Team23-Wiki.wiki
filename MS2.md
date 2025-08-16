@@ -493,8 +493,7 @@ So, we had to make a poll in our group chat to make the final decision. Where we
 
 
 # **Prototype**
-<video>
-
+[Video Here](https://uniandes-my.sharepoint.com/:v:/g/personal/s_navarretev_uniandes_edu_co/EV32COe9qK9KuxRGObTAldcBn7eebOiU5V_gcJbmUdO4sA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=mW15YX)
 
 
 
