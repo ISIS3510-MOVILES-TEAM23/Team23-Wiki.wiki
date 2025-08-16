@@ -248,35 +248,35 @@ Situation | What? | How? | Why? | Who?
 ### Interview Structure
 **Introduction**: My name is Nicolás Casas, I’m a student in Systems and Computer Engineering. I’m currently working on a project for my Mobile App Development course. And, well, the first stage of this project is to gather information about the main problem my app aims to solve. In this case, the app’s purpose is to help people, or rather to solve a problem related to advising or helping people decide what they want to eat, based on their location, tastes, budgets, and other preferences. And the most important thing about this interview is to be more empathetic and put ourselves in the user’s shoes in order to get the most relevant feedback and ensure that the app development process will truly address this problem as it should and provide an effective solution.
 
-1. When you plan to eat out, which neighborhood or part of the city are you usually in, and how much travel time feels reasonable to reach a restaurant? 
->Purpose: Pinpoint geographic clusters of users and the distance radius they find acceptable. 
+1. When you plan to eat out, which neighborhoods or areas do you usually go to, and what makes you choose them?
+>Purpose: Understand the geographic patterns of where users prefer to eat and the motivations behind choosing certain areas
 
 2. What kinds of cuisine do you actively look for, and what motivates those choices (health, taste, cultural interest, convenience)? 
->Purpose: Reveal culinary preferences and the underlying drivers to personalize recommendations. 
+>Purpose: Reveal culinary preferences and the underlying elements that affect your choices. 
 
-3. What price range per person feels comfortable for a casual meal, and what’s your upper limit when you’re celebrating or on a special occasion? 
->Purpose: Capture budget segments and context-dependent spending ceilings. 
+3. What price range per person feels comfortable for a casual meal, and what’s your upper limit when you’re on a university day? 
+>Purpose: Capture spending habits by context, distinguishing between casual meals and university meals. 
 
 4. Before picking a place, which signals carry the most weight for you—online ratings, friends’ opinions, photos, promotions, or something else? 
->Purpose: Rank decision-making factors to decide which data should be surfaced most prominently. 
+>Purpose: Rank decision-making signals to know which factors users trust the most.
 
 5. On a scale of 1 – 10, how important are appetizing photos of a dish in convincing you to order it, and roughly how many different images would you like to see before you feel confident in your choice? 
->Purpose: Quantifies the weight users place on food imagery and gauges the ideal number of photos to display in the app’s gallery. 
+>Purpose: Quantify the influence of food photos and define the minimum content needed to drive a decision.
 
-6. How often do you stray from your usual food preferences, and what typically prompts you to try something new? 
->Purpose: Understand exploratory versus habitual behavior to fine-tune recommendation logic. 
+6. How often do you stray from your usual food preferences, and what typically motivates you to try something new? 
+>Purpose: Understand balance between user exploration and user habits in food decisions. 
 
 7. On a typical work-day lunch break, what’s the maximum time or distance you’re willing to walk to reach a restaurant, and what factors influence that limit? 
->Purpose: Pinpoint the practical search radius for lunchtime suggestions and understand the concept “acceptable distance.” 
+>Purpose: Pinpoint the practical search radius for lunchtime suggestions and understand the concept “acceptable distance or time travel”.
 
 8. How often do TikTok or Instagram food posts sway your choice of restaurant, and what about them convinces you? 
->Purpose: Measure the influence of social media on dining decisions and pinpoint the persuasive elements (visuals, reviews, creator credibility). 
+>Purpose: Measure the influence of social media on dining decisions, restaurant discovery and pinpoint the persuasive elements (visuals, reviews, creators). 
 
 9. Would you find it useful or appealing to see other diners’ profiles that display the dishes they’ve tried and how they rated them? Why or why not? 
 >Purpose: Tests interest in social-discovery features (peer profiles, shared dish histories) and the value users place on community-driven recommendations. 
 
 10. When you look at reviews, what convinces you most: long-form text, the numeric average rating, or the rating distribution (e.g., balance of 5★ vs 1★)? 
->Purpose: Identify which review signals users trust most to surface and weight in ranking. 
+>Purpose: Identify which review signals users trust most in order to display them and weight them in the ranking. 
 
 11. Would you feel comfortable if the app learns from your history to personalize recommendations? Which data would you prefer not to share? 
 >Purpose: Gauge comfort with personalization and set clear data boundaries and consent controls. 
@@ -291,7 +291,7 @@ Situation | What? | How? | Why? | Who?
 Situation | What? | How? | Why? | Who?
 -- | -- | -- | -- | --
 1 | Choosing an eating area before selecting a restaurant. | She usually picks areas like Usaquén, Unicentro, or Parque La 93 because she can walk around, see several places, and then decide. | She enjoys being in lively areas with more to see and explore before making her final choice. | Valentina, a university student with flexible eating habits.
-2 | Selecting preferred type of food. | She prioritizes taste over health, often choosing meat, Asian food, or Crepes & Waffles. | Eating out is seen as a treat, so she focuses on favorite flavors rather than dietary restrictions. | Valentina as the main decision-maker, guided by personal taste.
+2 | Selecting preferred type of food. | She prioritizes taste over health, often choosing meat, Asian food, or Crepes & Waffles. | Eating out is seen as a treat, so she focuses on favorite flavors rather than dietary restrictions. | Valentina as the user that makes a decision and guided by her personal taste.
 3 | Deciding based on recommendations, budget, and photos. | She relies first on friends’ opinions, then checks prices, and finally photos (prefers at least 2, checks portion size). | Wants to avoid overpaying for small portions or low-quality food. | Valentina; friends as trusted recommenders; online photos as visual proof.
 4 | Changing plans due to promotions. | She sometimes switches her choice if she sees a student discount or limited time offers. | Promotions make trying new places less risky and more appealing. | Valentina as the opportunistic diner; restaurants offering deals.
 
