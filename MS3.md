@@ -1,4 +1,8 @@
 # Brainstorming Process
+Prior to the brainstorming session, we reviewed a list of potential problems in class and chose 4 that we thought were both engaging and solvable throughout the course. We used Padlet to facilitate this selection, where each participant could argue on ideas by saying why they liked or disliked the ideas presented. Also, we used the Padlet to generate more ideas, and complement other thoughts we had. The result was selecting the following 4 problems:
+
+
+
 # Decision Process
 # Smart Features
 # 5 Empathy Maps
