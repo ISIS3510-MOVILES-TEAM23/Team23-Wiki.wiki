@@ -96,7 +96,8 @@ At the end of this step, we got:
 # **3 Personas**
 <img width="1014" height="1090" alt="PersonaMobile drawio" src="https://github.com/user-attachments/assets/d7e78a4e-e237-487e-b646-606026cd725b" />
 ***
-<img width="1014" height="1090" alt="Persona2YC" src="https://github.com/user-attachments/assets/33622880-6fb9-4fac-bc32-c6fca98a76e9" />
+<img width="1014" height="1090" alt="PERSONA2YX" src="https://github.com/user-attachments/assets/e9244d91-55af-4dc2-99a4-af71b13f744b" />
+
 ***
 
 <img width="1014" height="1090" alt="image" src="https://github.com/user-attachments/assets/c11a4252-001c-431a-9753-73506fbbca5b" />
