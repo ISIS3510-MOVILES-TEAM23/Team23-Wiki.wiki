@@ -88,7 +88,7 @@ At the end of this step, we got:
 
 ***
 
-<img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/40b9a1e4-30f8-4343-b905-86f5b532297f" />
+<img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/4d350808-d385-4411-b7e0-06a32343c72d" />
 
 ***
 
