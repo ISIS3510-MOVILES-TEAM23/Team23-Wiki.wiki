@@ -70,7 +70,7 @@ At the end of this step, we got:
 
 # **Smart Features**
 # **5 Empathy Maps**
-<img width="756" height="1032" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
+<img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
 
 ***
 
