@@ -93,5 +93,8 @@ At the end of this step, we got:
 ***
 
 
-# **YX Personas**
+# **3 Personas**
+<img width="1014" height="1090" alt="PersonaMobile drawio" src="https://github.com/user-attachments/assets/d7e78a4e-e237-487e-b646-606026cd725b" />
+
+
 # **Solution**
