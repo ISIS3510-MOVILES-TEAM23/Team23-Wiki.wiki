@@ -100,7 +100,7 @@ After choosing the main solution, we made a similiar brainstorming looking for s
 
 <img width="987" height="453" alt="image" src="https://github.com/user-attachments/assets/c4483aeb-b72e-47bc-bcb3-2cafa6a7cfc8" />
 
-As we can see in the mural, we got 11 ideas for features. SO we made the same categorization as we did with the problems/solutions
+As we can see in the mural, we got 12 ideas for features. SO we made the same categorization as we did with the problems/solutions
 
 THE RATIONAL CHOICE | THE MOST LIKELY TO DELIGHT | THE DARLING | THE LONG SHOT
 -- | -- | -- | --
