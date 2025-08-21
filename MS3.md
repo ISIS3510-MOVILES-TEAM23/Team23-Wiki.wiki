@@ -100,6 +100,14 @@ After choosing the main solution, we made a similiar brainstorming looking for s
 
 <img width="987" height="453" alt="image" src="https://github.com/user-attachments/assets/c4483aeb-b72e-47bc-bcb3-2cafa6a7cfc8" />
 
+As we can see in the mural, we got 11 ideas for features. SO we made the same categorization as we did with the problems/solutions
+
+THE RATIONAL CHOICE | THE MOST LIKELY TO DELIGHT | THE DARLING | THE LONG SHOT
+-- | -- | -- | --
+Fraud detection based on user-provided data | Real-time photos (prevent scams) | Recommendations system based on the last offers or bids | Sending push notifications to auction participants to track an auction in real time
+Use the camera to confirm the products (Match the product with the title) | Price comparison tool |  Using NFC sensor to confirm the purchase (between the vendor and the buyer) | If a lot of people are watching a post, it sends a push notification letting you know someone else can also purchase that
+On the landing page, you will see the items most frequently purchased by students in your same undergraduate program | Chatbot integrated in the personal chats. To answer when the buyer is not available | | Automatic purchases (based on the buyer preferences)
+Recommendations system based on the last offers or bids |   |   |  
 
 # **5 Empathy Maps**
 <img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
