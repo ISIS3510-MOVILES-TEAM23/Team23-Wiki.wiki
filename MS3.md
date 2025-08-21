@@ -98,9 +98,9 @@ As we can see, we selected the **University Marketplace with verified accounts t
 # **Smart Features**
 After choosing the main solution, we made a similiar brainstorming looking for smart features to implement in the app. These ideas were meant to be "smart". So they had to be based on data or the sensors in the phone. It did not matter if the features were unrealistic, that was the whole point. So we got:
 
-<img width="987" height="453" alt="image" src="https://github.com/user-attachments/assets/c4483aeb-b72e-47bc-bcb3-2cafa6a7cfc8" />
+<img width="1029" height="482" alt="image" src="https://github.com/user-attachments/assets/d51f05e6-90d4-408e-bc2c-feed8220b8aa" />
 
-As we can see in the mural, we got 12 ideas for features. SO we made the same categorization as we did with the problems/solutions
+As we can see in the mural, we got 12 ideas for features. So we made the same categorization as we did with the problems/solutions
 
 THE RATIONAL CHOICE | THE MOST LIKELY TO DELIGHT | THE DARLING | THE LONG SHOT
 -- | -- | -- | --
@@ -108,6 +108,16 @@ Fraud detection based on user-provided data | Real-time photos (prevent scams) |
 Use the camera to confirm the products (Match the product with the title) | Price comparison tool |  Using NFC sensor to confirm the purchase (between the vendor and the buyer) | If a lot of people are watching a post, it sends a push notification letting you know someone else can also purchase that
 On the landing page, you will see the items most frequently purchased by students in your same undergraduate program | Chatbot integrated in the personal chats. To answer when the buyer is not available | | Automatic purchases (based on the buyer preferences)
 Recommendations system based on the last offers or bids |   |   |  
+
+Then we repeated the voting system used before:
+
+<img width="1008" height="470" alt="image" src="https://github.com/user-attachments/assets/c4dcd328-020d-48f5-b43e-05de0b4b9415" />
+
+As we can see, the selected features were:
+* Recommendations system based on the last offers or bids saw by the user. This would be made by putting a category to every publication
+* On the landing page, you will see the items most frequently purchased by students in your same undergraduate program.
+* Sending push notifications to auction participants to track an auction in real time.
+
 
 # **5 Empathy Maps**
 <img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
