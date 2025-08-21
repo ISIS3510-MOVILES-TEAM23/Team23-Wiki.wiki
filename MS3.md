@@ -105,4 +105,12 @@ At the end of this step, we got:
 <img width="1014" height="1090" alt="image" src="https://github.com/user-attachments/assets/c11a4252-001c-431a-9753-73506fbbca5b" />
 
 
-# **Solution**
+### **Solution: A Unified University Community Marketplace**
+
+Our chosen problem is the fragmented and unreliable way people exchange goods and services on campus. The real issue isn't the lack of a marketplace, but the absence of a single, trusted channel for these transactions. Our solution is to create a unified digital ecosystem that addresses the underlying problems of trust, reach, and organization. The solution will be a dedicated mobile application, serving as the central hub that replaces the current chaotic system of group chats, social media posts, and word-of-mouth. This app is the tool that brings the community together, but the true solution is the secure and reliable environment it creates.
+
+To solve this problem, we will first build a foundation of trust. We'll require all users to register using their university email. This simple yet critical step ensures that everyone on the platform is a verified member of the university community, which significantly reduces the risk of scams. To further enhance trust, the app will include a reputation system where users can rate and review their transaction partners, helping others feel more secure when making a deal.
+
+Additionally, our solution will centralize and organize all listings. Instead of scattered listings across multiple platforms, everything will be in a single directory. Users will be able to easily find what they're looking for by browsing clear categories like "textbooks," "electronics," "services," and "club merchandise." A powerful search function will make discovery simple, solving the problem of limited reach and difficult organization that plagues current methods. Finally, a key component of our solution is a safe communication system. The app will feature a secure in-app chat function, allowing buyers and sellers to communicate directly and arrange meetings without having to share personal contact information, such as phone numbers or private social media accounts.
+
+This mobile application is the vehicle for our solution: a trustworthy, organized, and secure digital marketplace that transforms chaotic, informal exchanges into a simple and reliable service for the entire university. It's about empowering the community to trade and connect with confidence.
