@@ -68,7 +68,39 @@ At the end of this step, we got:
 # **Decision Process**
 ## Second step: Convergence
 
+First we categorized the ideas
+
+THE RATIONAL CHOICE | THE MOST LIKELY TO DELIGHT | THE DARLING | THE LONG SHOT
+-- | -- | -- | --
+University Marketplace with verified accounts to grade trust | Restaurant Finder near university | University Marketplace with verified accounts to grade trust | Real Time Parking Slots around the University
+Google Maps integration (for various ideas) | Interactive Restaurant Map: Show walking distance and estimated wait times | Offer services like tutoring | Book a spot in advance, for a specific time window
+Reviews and Comments (for various ideas) | Find restaurant recommendations – see where friends have eaten and what they recommend | Reviews and Comments | Virtual Queue
+Trade goods or services without money | UniEats – Directory of restaurants near campus, with menus, photos, prices, and reviews | Allow student clubs to have mini-shops inside the app to sell merch or tickets | If parking is full, show nearby transit, bike-share, or off-site parking options
+  | Fidelity Program with restaurants | Adulting 101 App: A step-by-step guide to essential life tasks |  
+  |   | Q&A Community for information about errands |  
+  |   | Official Resources Links. Direct connections to updated government and institutional portals |  
+
+Then, we started the convergence process, with every participant voting 4 times, then 3, then 2 and finally 1. We can see the first voting in the 'divergence' step where we decided to move on with the following ideas:
+
+<img width="446" height="565" alt="image" src="https://github.com/user-attachments/assets/fe3ac1b1-51c2-426a-a48f-9bdaf44c83d0" />
+
+Then, with 3 votes, we moved on with:
+
+<img width="422" height="413" alt="image" src="https://github.com/user-attachments/assets/1ab818b5-252a-4a96-973b-8d0bd2b6492e" />
+
+Finally, we had the last iteration:
+
+<img width="281" height="269" alt="image" src="https://github.com/user-attachments/assets/d4b96994-dc4a-4380-81c9-8626e571770b" />
+
+As we can see, we selected the **University Marketplace with verified accounts to trade things**.
+
+
 # **Smart Features**
+After choosing the main solution, we made a similiar brainstorming looking for smart features to implement in the app. These ideas were meant to be "smart". So they had to be based on data or the sensors in the phone. It did not matter if the features were unrealistic, that was the whole point. So we got:
+
+<img width="987" height="453" alt="image" src="https://github.com/user-attachments/assets/c4483aeb-b72e-47bc-bcb3-2cafa6a7cfc8" />
+
+
 # **5 Empathy Maps**
 <img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
 
