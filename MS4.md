@@ -63,6 +63,15 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 > This is a Type 4 question because it involves analyzing historical data to understand market dynamics within the app. This insight could be used to provide pricing guidance to sellers or to create reports on the most valuable items, generating new benefits from the platform's data.
 
+## Type 5 Questions
+
+* What is the correlation between a seller's average response time in the chat and their final transaction success rate?
+
+> This is a Type 1 question because it measures the performance of the communication system and its impact on a key metric (successful transactions). It is also a Type 2 question because the answer can directly improve the user experience. If fast responders sell more, the app could add a "Fast Responder" badge to profiles, helping buyers choose reliable sellers and encouraging sellers to reply quickly.
+
+* In which categories do users post the most items immediately after the semester ends?
+
+> This is a Type 2 question because the insight can be used to improve the user experience by sending targeted notifications like, "Ready to sell your chemistry textbook? List it now while demand is high!" It is also a Type 4 question because it identifies seasonal trends that can be leveraged for business benefit, such as running promotional campaigns (e.g., 0% commission on textbooks for the first week after finals) to capture the market.
 
 
 # VD Map
