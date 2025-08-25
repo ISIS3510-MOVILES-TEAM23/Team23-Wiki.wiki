@@ -10,4 +10,59 @@ Our solution is a dedicated university marketplace app that brings all student e
 # Problems-Alternative-Solutions (PAS)
 # Context Canvas
 # Business questions
+
+## Type 1 Questions
+
+* What is the average time from when a user opens the app until they perform their first interaction (e.g., search, click on a product)?
+
+> This is a Type 1 question because it measures a core performance metric of the app's initial engagement. The answer provides insight into the app's loading speed and initial usability, which are technical telemetry points used by the development team to assess performance.
+
+* At which steps of the registration process (email verification, profile completion, etc.) do most users drop off?
+
+> This is a Type 1 question as it tracks the performance of a critical user funnel. It provides telemetry on the health of the onboarding process, allowing the team to identify technical or usability bottlenecks without directly asking the user for feedback.
+
+* What is the success and failure rate for publishing a new item, and what are the most common causes of failure?
+
+> This is a Type 1 question because it measures the performance and reliability of a key app feature. This data is internal telemetry that helps the development team understand technical issues or friction points in the listing process.
+
+## Type 2 Questions
+
+* On average, how long does it take for users to find a specific item using the search bar versus browsing through categories?
+
+> This is a Type 2 question because it directly compares two methods of user interaction to determine which is more efficient. The answer can lead to direct improvements in the user experience, such as making the search bar more prominent or reorganizing categories.
+
+* What percentage of negotiations initiated through the in-app chat result in a successful transaction (marked as complete or receiving a positive review)?
+
+> This is a Type 2 question because it measures the effectiveness of the communication and transaction process from the user's perspective. A low success rate could indicate issues with the chat feature or problems in the negotiation flow that need to be improved for a better user experience.
+
+* In which product categories do users spend the most time browsing before contacting a seller?
+
+> This is a Type 2 question because it helps identify areas where users might be experiencing indecision or difficulty finding what they need. This insight can be used to improve the layout, filtering options, or information provided in those specific categories to enhance the user experience.
+
+## Type 3 Questions
+
+* What percentage of users actively use the search filter system (by price, category, seller reputation)?
+
+> This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
+
+* Would a feature for university clubs to have an "official store" for their merchandise be useful, and how many clicks do club-related items currently receive?
+
+> This is a Type 3 question because it explores the viability of a significant new feature. By analyzing current user behavior (clicks on club items) and posing the question, the team can gauge interest and decide whether to develop a dedicated storefront functionality.
+
+## Type 4 Questions
+
+* Can we identify trading patterns between different majors or faculties (e.g., do engineering students sell more calculators to first-year students)?
+
+> This is a Type 4 question because it seeks to uncover insights from aggregated user data that are not immediately obvious. The answer could be used to create personalized marketing campaigns or promotions, thus deriving a new benefit from the existing data.
+
+* What are the peak buying and selling activity periods during the semester (beginning, midterms, finals), and for which product categories?
+
+> This is a Type 4 question because it analyzes user behavior data over time to find trends. This information can be used to launch targeted promotions, send timely notifications, or manage server load, creating strategic benefits from the data.
+
+* What is the average lifecycle of a textbook on the platform (how long is it listed before being sold, and at what price compared to the original)?
+
+> This is a Type 4 question because it involves analyzing historical data to understand market dynamics within the app. This insight could be used to provide pricing guidance to sellers or to create reports on the most valuable items, generating new benefits from the platform's data.
+
+
+
 # VD Map
