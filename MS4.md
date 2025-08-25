@@ -9,6 +9,9 @@ Our solution is a dedicated university marketplace app that brings all student e
 # Persona (Analytics)
 # Problems-Alternative-Solutions (PAS)
 # Context Canvas
+<img width="6976" height="3791" alt="canvas drawio - Page-1" src="https://github.com/user-attachments/assets/9357cc5e-fbe2-402b-b751-5b690deee594" />
+
+
 # Business questions
 
 ## Type 1 Questions
