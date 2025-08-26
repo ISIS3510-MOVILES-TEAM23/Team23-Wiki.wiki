@@ -13,7 +13,7 @@ Our solution is a dedicated university marketplace app that brings all student e
 |1|I need a fast and reliable way to find specific items (books, electronics, or tutoring services) within the university. As of now, I waste time searching across WhatsApp groups, Instagram stories, or asking friends, which is exhausting and inefficient.|I normally check multiple WhatsApp groups or look through Instagram stories, but these methods are scattered and I might miss good opportunities.|A centralized marketplace app for the university that lists all currently available products and services with details, prices, and seller information, so students can easily search and choose what they need without relying on scattered sources.|
 |2|I am worried about trust when buying or selling with other students. Sometimes I don’t know if a seller is reliable, if the product is as described, or if it’s safe to meet up.|I usually rely on recommendations from friends, or only buy from people I already know, which limits my options and keeps me from discovering better deals.|A university marketplace app where every user is authenticated with their student account. The app includes verified profiles, ratings, and reviews, increasing trust and making transactions safer.|
 # Context Canvas
-<img width="1200" height="700" alt="canvas drawio - Page-1" src="https://github.com/user-attachments/assets/9357cc5e-fbe2-402b-b751-5b690deee594" />
+<img width="1200" height="600" alt="canvas drawio - Page-1" src="https://github.com/user-attachments/assets/9357cc5e-fbe2-402b-b751-5b690deee594" />
 
 
 # Business questions
