@@ -27,7 +27,7 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 2 Questions
 
-* **Based on a user's registered university department and their search history, what relevant textbook or equipment listings can we recommend to them on the home screen?**
+* **Based on a user's search history, what relevant textbook or equipment listings can we recommend to them on the home screen?**
     > This is a **Type 2** question because its answer is used to provide personalized, helpful content directly to the user. The goal is to improve their in-app discovery experience.
 
 * **Can we send a push notification to a user when a new item is listed that matches one of their previously saved searches (e.g., "Calculus 1 Textbook")?**
@@ -56,12 +56,12 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 4 Question
 
-* **Which specific textbook ISBNs are most frequently listed and sold on the platform at the beginning of each semester?**
+* **Which specific textbook are most frequently listed and sold on the platform at the beginning of each semester?**
     > This is a **Type 4** question because its primary purpose is to generate aggregated, anonymized data that has commercial value to a third party, such as the official university bookstore. The main benefit is monetizing the platform's data.
 
 ***
 
-## Type* (Hybrid) Question
+## Type * Question
 
 * **For users who frequently browse the "Tutoring Services" category, can we partner with the university's official Academic Success Center to promote their free resources, while also offering a "Verified Tutor" premium placement for top-rated student tutors for a small fee?**
     > This is a **Type*** question because it serves a dual purpose. It aims to improve the user experience by connecting students with helpful academic resources (**Type 2**), while simultaneously creating a new revenue stream through partnerships and premium listings (**Type 4**).
