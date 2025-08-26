@@ -18,67 +18,52 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 # Business questions
 
-## Type 1 Questions
+## Type 1 Question
 
-* What is the average time from when a user opens the app until they perform their first interaction (e.g., search, click on a product)?
+* **What is the average image upload time and success rate for users creating a new product listing?**
+    > This is a **Type 1** question because it measures a core technical performance metric related to the app's stability and speed. The answer is internal data used by the development team to ensure a crucial feature (listing an item) is reliable and efficient.
 
-> This is a Type 1 question because it measures a core performance metric of the app's initial engagement. The answer provides insight into the app's loading speed and initial usability, which are technical telemetry points used by the development team to assess performance.
-
-* At which steps of the registration process (email verification, profile completion, etc.) do most users drop off?
-
-> This is a Type 1 question as it tracks the performance of a critical user funnel. It provides telemetry on the health of the onboarding process, allowing the team to identify technical or usability bottlenecks without directly asking the user for feedback.
-
-* What is the success and failure rate for publishing a new item, and what are the most common causes of failure?
-
-> This is a Type 1 question because it measures the performance and reliability of a key app feature. This data is internal telemetry that helps the development team understand technical issues or friction points in the listing process.
+***
 
 ## Type 2 Questions
 
-* On average, how long does it take for users to find a specific item using the search bar versus browsing through categories?
+* **Based on a user's registered university department and their search history, what relevant textbook or equipment listings can we recommend to them on the home screen?**
+    > This is a **Type 2** question because its answer is used to provide personalized, helpful content directly to the user. The goal is to improve their in-app discovery experience.
 
-> This is a Type 2 question because it directly compares two methods of user interaction to determine which is more efficient. The answer can lead to direct improvements in the user experience, such as making the search bar more prominent or reorganizing categories.
+* **Can we send a push notification to a user when a new item is listed that matches one of their previously saved searches (e.g., "Calculus 1 Textbook")?**
+    > This is a **Type 2** question because it involves a direct, timely communication (a notification) to the user. It helps them accomplish their goal (finding a specific item) without needing to constantly check the app.
 
-* What percentage of negotiations initiated through the in-app chat result in a successful transaction (marked as complete or receiving a positive review)?
+* **For a user viewing an item, what are three other active listings in the same sub-category that are priced lower?**
+    > This is a **Type 2** question because it provides contextual information directly to the user during their browsing session to aid their decision-making and improve their shopping experience.
 
-> This is a Type 2 question because it measures the effectiveness of the communication and transaction process from the user's perspective. A low success rate could indicate issues with the chat feature or problems in the negotiation flow that need to be improved for a better user experience.
+* **How many days has a user's listing been active without any messages, and should we suggest they lower the price or add more photos?**
+    > This is a **Type 2** question because the answer triggers a direct suggestion to the user, helping them manage their listings more effectively and increase their chances of making a sale.
 
-* In which product categories do users spend the most time browsing before contacting a seller?
-
-> This is a Type 2 question because it helps identify areas where users might be experiencing indecision or difficulty finding what they need. This insight can be used to improve the layout, filtering options, or information provided in those specific categories to enhance the user experience.
+***
 
 ## Type 3 Questions
 
-* What percentage of users actively use the search filter system (by price, category, seller reputation)?
+* **Which product categories (e.g., "Electronics," "Textbooks," "Services") have the highest ratio of views to actual listings, indicating high demand but low supply?**
+    > This is a **Type 3** question because the answer provides strategic insight for the business team, not the user. It helps inform decisions about marketing, feature development, or category management.
 
-> This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
+* **What is the average time it takes for a newly listed item to be marked as "sold"?**
+    > This is a **Type 3** question because it's a Key Performance Indicator (KPI) that measures the overall health and efficiency of the marketplace. The answer helps the business team analyze if the platform is working well and could lead to strategic changes.
 
-* Would a feature for university clubs to have an "official store" for their merchandise be useful, and how many clicks do club-related items currently receive?
+* **What percentage of initiated conversations in the in-app chat result in a completed user rating within 48 hours, suggesting a successful transaction?**
+    > This is a **Type 3** question because it analyzes the effectiveness of a core feature (the chat-to-rating pipeline). The answer is used by the product team to decide if the feature needs to be updated to better encourage trust-building actions.
 
-> This is a Type 3 question because it explores the viability of a significant new feature. By analyzing current user behavior (clicks on club items) and posing the question, the team can gauge interest and decide whether to develop a dedicated storefront functionality.
+***
 
-## Type 4 Questions
+## Type 4 Question
 
-* Can we identify trading patterns between different majors or faculties (e.g., do engineering students sell more calculators to first-year students)?
+* **Which specific textbook ISBNs are most frequently listed and sold on the platform at the beginning of each semester?**
+    > This is a **Type 4** question because its primary purpose is to generate aggregated, anonymized data that has commercial value to a third party, such as the official university bookstore. The main benefit is monetizing the platform's data.
 
-> This is a Type 4 question because it seeks to uncover insights from aggregated user data that are not immediately obvious. The answer could be used to create personalized marketing campaigns or promotions, thus deriving a new benefit from the existing data.
+***
 
-* What are the peak buying and selling activity periods during the semester (beginning, midterms, finals), and for which product categories?
+## Type* (Hybrid) Question
 
-> This is a Type 4 question because it analyzes user behavior data over time to find trends. This information can be used to launch targeted promotions, send timely notifications, or manage server load, creating strategic benefits from the data.
-
-* What is the average lifecycle of a textbook on the platform (how long is it listed before being sold, and at what price compared to the original)?
-
-> This is a Type 4 question because it involves analyzing historical data to understand market dynamics within the app. This insight could be used to provide pricing guidance to sellers or to create reports on the most valuable items, generating new benefits from the platform's data.
-
-## Type 5 Questions
-
-* What is the correlation between a seller's average response time in the chat and their final transaction success rate?
-
-> This is a Type 1 question because it measures the performance of the communication system and its impact on a key metric (successful transactions). It is also a Type 2 question because the answer can directly improve the user experience. If fast responders sell more, the app could add a "Fast Responder" badge to profiles, helping buyers choose reliable sellers and encouraging sellers to reply quickly.
-
-* In which categories do users post the most items immediately after the semester ends?
-
-> This is a Type 2 question because the insight can be used to improve the user experience by sending targeted notifications like, "Ready to sell your chemistry textbook? List it now while demand is high!" It is also a Type 4 question because it identifies seasonal trends that can be leveraged for business benefit, such as running promotional campaigns (e.g., 0% commission on textbooks for the first week after finals) to capture the market.
-
+* **For users who frequently browse the "Tutoring Services" category, can we partner with the university's official Academic Success Center to promote their free resources, while also offering a "Verified Tutor" premium placement for top-rated student tutors for a small fee?**
+    > This is a **Type*** question because it serves a dual purpose. It aims to improve the user experience by connecting students with helpful academic resources (**Type 2**), while simultaneously creating a new revenue stream through partnerships and premium listings (**Type 4**).
 
 # VD Map
