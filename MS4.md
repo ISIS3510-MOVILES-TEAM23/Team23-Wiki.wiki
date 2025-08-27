@@ -53,10 +53,10 @@ Our solution is a dedicated university marketplace app that brings all student e
 ## Type 3 Questions
 
 * **Which product categories (e.g., "Electronics," "Textbooks," "Services") have the highest ratio of views to actual listings, indicating high demand but low supply?**
-    > This is a **Type 3** question because the answer provides strategic insight for the business team, not the user. It helps inform decisions about marketing, feature development, or category management.
+    > This is a **Type 3** question because the answer provides strategic insight for the business team, not the user. It helps to make inform decisions about marketing, how to show/rank the categories in the main page, or see hot topics per week.
 
-* **What is the average time it takes for a newly listed item to be marked as "sold"?**
-    > This is a **Type 3** question because it's a Key Performance Indicator (KPI) that measures the overall health and efficiency of the marketplace. The answer helps the business team analyze if the platform is working well and could lead to strategic changes.
+* **What is the average number of click that a user needs to perform a buy?**
+    > This is a **Type 3** question because it's a Key Performance Indicator (KPI) that measures the friction that the app puts in the user, and if we can reduce the number of clicks it'd rise the number of buy outs in the app.
 
 * **What percentage of initiated conversations in the in-app chat result in a completed user rating within 48 hours, suggesting a successful transaction?**
     > This is a **Type 3** question because it analyzes the effectiveness of a core feature (the chat-to-rating pipeline). The answer is used by the product team to decide if the feature needs to be updated to better encourage trust-building actions.
