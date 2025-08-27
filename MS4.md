@@ -32,34 +32,12 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 1 Question
 
-* **What is the average image upload time and success rate for users creating a new product listing?**
-    > This is a **Type 1** question because it measures a core technical performance metric related to the app's stability and speed. The answer is internal data used by the development team to ensure a crucial feature (listing an item) is reliable and efficient.
-
-***
 
 ## Type 2 Questions
 
-* **Based on a user's search history, what relevant textbook or equipment listings can we recommend to them on the home screen?**
-    > This is a **Type 2** question because its answer is used to provide personalized, helpful content directly to the user. The goal is to improve their in-app discovery experience.
 
-* **Can we send a push notification to a user when a new item is listed that matches one of their previously saved searches (e.g., "Calculus 1 Textbook")?**
-    > This is a **Type 2** question because it involves a direct, timely communication (a notification) to the user. It helps them accomplish their goal (finding a specific item) without needing to constantly check the app.
-
-* **For a user viewing an item, what are three other active listings in the same sub-category that are priced lower?**
-    > This is a **Type 2** question because it provides contextual information directly to the user during their browsing session to aid their decision-making and improve their shopping experience.
-
-* **How many days has a user's listing been active without any messages, and should we suggest they lower the price or add more photos?**
-    > This is a **Type 2** question because the answer triggers a direct suggestion to the user, helping them manage their listings more effectively and increase their chances of making a sale.
-
-***
 
 ## Type 3 Questions
-
-* **Would implementing a "saved items" or "wishlist" feature increase the likelihood of a user returning to purchase an item later?**
-    > This is a Type 3 question as it directly assesses the potential impact of a new feature. Answering this would likely involve A/B testing or user surveys to decide whether to invest development resources into building this functionality.
-
-* **Would a feature for university clubs to have an "official store" for their merchandise be useful, and how many clicks do club-related items currently receive?**
-    > This is a Type 3 question because it explores the viability of a significant new feature. By analyzing current user behavior (clicks on club items) and posing the question, the team can gauge interest and decide whether to develop a dedicated storefront functionality.
 
 * **What percentage of users actively use the search filter system (by price, category, seller reputation)?**
     > This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
@@ -68,14 +46,10 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 4 Question
 
-* **Which specific textbook are most frequently listed and sold on the platform at the beginning of each semester?**
-    > This is a **Type 4** question because its primary purpose is to generate aggregated, anonymized data that has commercial value to a third party, such as the official university bookstore. The main benefit is monetizing the platform's data.
 
-***
 
 ## Type * Question
 
-* **For users who frequently browse the "Tutoring Services" category, can we partner with the university's official Academic Success Center to promote their free resources, while also offering a "Verified Tutor" premium placement for top-rated student tutors for a small fee?**
-    > This is a **Type*** question because it serves a dual purpose. It aims to improve the user experience by connecting students with helpful academic resources (**Type 2**), while simultaneously creating a new revenue stream through partnerships and premium listings (**Type 4**).
+
 
 # VD Map
