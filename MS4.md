@@ -52,14 +52,14 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 3 Questions
 
-* **Which product categories (e.g., "Electronics," "Textbooks," "Services") have the highest ratio of views to actual listings, indicating high demand but low supply?**
-    > This is a **Type 3** question because the answer provides strategic insight for the business team, not the user. It helps to make inform decisions about marketing, how to show/rank the categories in the main page, or see hot topics per week.
+* **Would implementing a "saved items" or "wishlist" feature increase the likelihood of a user returning to purchase an item later?**
+    > This is a Type 3 question as it directly assesses the potential impact of a new feature. Answering this would likely involve A/B testing or user surveys to decide whether to invest development resources into building this functionality.
 
-* **What is the average number of click that a user needs to perform a buy?**
-    > This is a **Type 3** question because it's a Key Performance Indicator (KPI) that measures the friction that the app puts in the user, and if we can reduce the number of clicks it'd rise the number of buy outs in the app.
+* **Would a feature for university clubs to have an "official store" for their merchandise be useful, and how many clicks do club-related items currently receive?**
+    > This is a Type 3 question because it explores the viability of a significant new feature. By analyzing current user behavior (clicks on club items) and posing the question, the team can gauge interest and decide whether to develop a dedicated storefront functionality.
 
-* **What percentage of initiated conversations in the in-app chat result in a completed user rating within 48 hours, suggesting a successful transaction?**
-    > This is a **Type 3** question because it analyzes the effectiveness of a core feature (the chat-to-rating pipeline). The answer is used by the product team to decide if the feature needs to be updated to better encourage trust-building actions.
+* **What percentage of users actively use the search filter system (by price, category, seller reputation)?**
+    > This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
 
 ***
 
