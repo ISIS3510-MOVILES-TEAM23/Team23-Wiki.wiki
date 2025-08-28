@@ -43,12 +43,13 @@ Our solution is a dedicated university marketplace app that brings all student e
 > This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths. 
 
 * **How does seller rating impact the average time to sell an item?**
-
 > This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
 
-* **3**
+* **What are the most searched product categories by users but with the lowest availability of listings?**
+> This is a type 2 question because helps directly improve user experience by identifying gaps between demand and supply
 
-* **4**
+* **What is the average response time between when a user sends a message about a listing and receives a reply, and how does this affect transaction completion rates?**
+> This is a type 2 question because directly improves user experience by measuring communication efficiency within the app's messaging system.
 
 ## Type 3 Questions
 
