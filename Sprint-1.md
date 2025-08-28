@@ -16,6 +16,7 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 # Personas
 ## Prospective Personas
+
 <img width="1014" height="1090" alt="PersonaMobile drawio" src="https://github.com/user-attachments/assets/d7e78a4e-e237-487e-b646-606026cd725b" />
 
 ***
@@ -27,9 +28,11 @@ Our solution is a dedicated university marketplace app that brings all student e
 <img width="1014" height="1090" alt="image" src="https://github.com/user-attachments/assets/c11a4252-001c-431a-9753-73506fbbca5b" />
 
 ## Analytics Persona
+
 <img width="950px" alt="AnalyticsPersona" src="https://github.com/user-attachments/assets/965ba4ea-4609-449d-919b-642112a87f24" />
 
 #Empathy Maps
+
 <img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/17935c08-6a1b-48ae-8744-368260b8a0f3" />
 
 ***
