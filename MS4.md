@@ -42,7 +42,7 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 > This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths. 
 
-* **How does seller rating impact the average time to sell an item?*
+* **How does seller rating impact the average time to sell an item?**
 
 > This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
 
@@ -53,7 +53,7 @@ Our solution is a dedicated university marketplace app that brings all student e
 ## Type 3 Questions
 
 * **What percentage of users actively use the search filter system (by price, category, seller reputation)?**
-    > This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
+> This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
 
 * **How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 > This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
