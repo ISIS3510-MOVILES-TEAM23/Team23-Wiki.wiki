@@ -58,6 +58,10 @@ Our solution is a dedicated university marketplace app that brings all student e
 * **How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 > This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
 
+* **What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
+
+> This is a type 3 question because evaluate the effectiveness of the wishlist feature to determine if it should be enhanced, simplified, or removed. Measures adoption and impact of an existing feature to make strategic decisions about its future development or deprecation.
+
 ## Type 4 Question
 
 * **What are the peak buying and selling periods during the semester by category?**
