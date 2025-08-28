@@ -1,3 +1,49 @@
+<details close>
+<summary>
+<h1> Contributions </h1>
+</summary> 
+
+## Santiago Navarrete
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+## Andrea Galindo
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+## Luis Ruiz
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+## Marco Ramirez
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+## Nicolas Casas
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+## Alejandro Pulido
+### MS2
+### MS3
+### MS4
+### Sprint 1
+
+
+
+</details>
+
+
 # Problem and Solution Description
 
 ## **Problem**
