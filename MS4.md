@@ -32,24 +32,43 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 ## Type 1 Question
 
+* **How many times and when does the app crash across different sessions and devices?**
+
+> This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
 
 ## Type 2 Questions
 
+* **How long does it take users to find an item through search vs. browsing categories?**
 
+> This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths. 
+
+* **How does seller rating impact the average time to sell an item?*
+
+> This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
+
+* **3**
+
+* **4**
 
 ## Type 3 Questions
 
 * **What percentage of users actively use the search filter system (by price, category, seller reputation)?**
     > This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
 
-***
+* **How many clicks do university club items receive, and what is the potential for an "official store" feature?**
+> This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
 
 ## Type 4 Question
 
+* **What are the peak buying and selling periods during the semester by category?**
 
+> This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
 
 ## Type * Question
 
+* **What is the relation between app crash frequency and user retention rates?**
+
+> This is a type 5(*) question because connect technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
 
 
 # VD Map
