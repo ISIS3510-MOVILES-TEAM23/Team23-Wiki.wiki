@@ -49,10 +49,10 @@ Our solution is a dedicated university marketplace app that brings all student e
 > This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
 
 * **What are the most searched product categories by users but with the lowest availability of listings?**
-> This is a type 2 question because helps directly improve user experience by identifying gaps between demand and supply, with that we can encourage sellers to sell that unfulfilled market gap.
+> This is a type 2 question because it enables notifying the responsible person about product categories with high user search demand but low listing availability, allowing them to act quickly to close the gap and improve the overall user experience.
 
 * **What is the average response time between when a user sends a message about a listing and receives a reply, and how does this affect transaction completion rates?**
-> This is a type 2 question because directly improves user experience by measuring communication efficiency within the app's messaging system, by using this metric, we can send a push notification to the sellers that don't respond in a good time.
+> This is a type 2 question because it allows notifying the responsible person when response times to user messages are negatively affecting transaction completion rates, so they can take corrective action and enhance communication efficiency within the platform.
 
 ## Type 3 Questions
 
