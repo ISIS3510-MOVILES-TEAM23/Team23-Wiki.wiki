@@ -115,7 +115,53 @@ Ads y Pagar por aparecer en top posts
 
 <img width="597" height="773" alt="image" src="https://github.com/user-attachments/assets/4d350808-d385-4411-b7e0-06a32343c72d" />
 
-# Business Questions
+# Business questions
+
+## Type 1 Question
+
+* **How many times and when does the app crash across different sessions and devices?**
+
+> This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
+
+## Type 2 Questions
+
+* **How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
+
+> This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths, with this we can check which of the 2 tools we should up first (upper) the home feed.
+
+* **How does seller rating impact the average time to sell an item?**
+> This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
+
+* **What are the most searched product categories by users but with the lowest availability of listings?**
+> This is a type 2 question because it enables notifying the responsible person about product categories with high user search demand but low listing availability, allowing them to act quickly to close the gap and improve the overall user experience.
+
+* **What is the average response time between when a user sends a message about a listing and receives a reply, and how does this affect transaction completion rates?**
+> This is a type 2 question because it allows notifying the responsible person when response times to user messages are negatively affecting transaction completion rates, so they can take corrective action and enhance communication efficiency within the platform.
+
+## Type 3 Questions
+
+* **What percentage of users actively use the search filter system (by price, category, seller reputation)?**
+> This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
+
+* **How many clicks do university club items receive, and what is the potential for an "official store" feature?**
+> This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
+
+* **What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
+
+> This is a type 3 question because evaluate the effectiveness of the wishlist feature to determine if it should be enhanced, simplified, or removed. Measures adoption and impact of an existing feature to make strategic decisions about its future development or deprecation.
+
+## Type 4 Question
+
+* **What are the peak buying and selling periods during the semester by category?**
+
+> This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
+
+## Type * Question
+
+* **What is the relation between app crash frequency and user retention rates?**
+
+> This is a type 5(*) question because connect technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
+
 # VD Map
 # Functional Scenarios
 # Quality Scenarios
