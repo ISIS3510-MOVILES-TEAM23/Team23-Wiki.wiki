@@ -80,3 +80,4 @@ Our solution is a dedicated university marketplace app that brings all student e
 
 
 # VD Map
+<img width="1200" height="500" alt="VDMap MercAndes" src="https://github.com/user-attachments/assets/1ac23956-7ef3-493f-ae20-a7d54f3e99d7" />
