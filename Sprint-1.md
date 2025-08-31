@@ -164,5 +164,41 @@ Ads y Pagar por aparecer en top posts
 
 # VD Map
 # Functional Scenarios
+
+
+Scenario name | Searching and purchasing an item
+-- | --
+Precondition | The user is logged in with university email through FireAuth; location permissions are enabled; device has cached categories; GPS is available.
+Need | Find and purchase a product within a set budget, using the app’s search and filtering options, and meet safely on campus.
+Expected outcome | The user locates a relevant listing, reserves it, coordinates a pickup point, completes the exchange, and leaves a review. Transaction metadata and reviews are stored in Firestore; media files in Firebase Storage; preferences such as favorite sellers are saved locally.
+Interaction | 1) User opens app → Search → applies filters (category, price range, location distance).2) Sorts results (e.g., by price or distance) and selects a listing.3) Reads details, views images, and opens Chat to confirm availability.4) Reserves the item; app holds it temporarily and shows a countdown.5) Chooses a meeting point via Google Maps; both parties receive confirmations.6) After exchange, taps Mark as exchanged and leaves a review.7) App provides options to Report or Contact support if issues occur.
+
+
+Scenario name | Posting and selling an item
+-- | --
+Precondition | The user is authenticated (FireAuth), has camera/storage permission, and a stable internet connection.
+Need | Create a listing to sell or offer an item quickly and efficiently.
+Expected outcome | A new listing with product details and photos is created; images upload to Firebase Storage; record is written to Firestore with an optional location tag; potential buyers interact through chat; the exchange is marked as completed and ratings are exchanged.
+Interaction | 1) User taps Add item → takes or uploads product photos.2) Fills in details (title, category, description, price, meeting location).3) Publishes the listing; app confirms and offers a Share option.4) Interested buyers send messages in the in-app chat; the seller responds with availability details.5) A meeting is set with a map pin; after the exchange, the seller taps Mark as sold/exchanged and rates the buyer; listing is archived.
+
+
+
+
 # Quality Scenarios
+
+Scenario name | Lack of internet connection during synchronization
+-- | --
+Quality attributes | Eventual connectivity, resilience, usability
+App status and context | The app is downloading fresh listings, messages, and reviews from Firestore while the user browses cached data.
+Changes in the context | The device moves into a low-connectivity zone; bandwidth drops and the connection is lost.
+System reaction | App shows a banner such as “Connection unstable — working offline”; cached content remains available; reads are served from local cache; writes (new post, chat, review) are queued in a local outbox with retry logic; unavailable actions are disabled with tooltips; when the connection is restored, pending actions synchronize automatically; failures return clear error messages.
+
+
+Scenario name | Surge of postings and image uploads
+-- | --
+Quality attributes | Performance, scalability, GUI responsiveness
+App status and context | At peak usage times, there is a sudden increase in concurrent posts, including thousands of listings with images.
+Changes in the context | Concurrent writes to Firestore and uploads to Firebase Storage spike significantly, and read requests to the home feed multiply.
+System reaction | Progress feedback is shown; throttling and retries are applied. New posts use optimistic UI with rollback if needed. Searches and feeds use pagination and skeleton loaders to maintain responsiveness. Reads are prioritized to keep the marketplace functional.
+
 # Ethics Video
