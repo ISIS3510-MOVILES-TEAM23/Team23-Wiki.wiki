@@ -153,6 +153,8 @@ Ads y Pagar por aparecer en top posts
 
 > This is a type 3 question because evaluate the effectiveness of the wishlist feature to determine if it should be enhanced, simplified, or removed. Measures adoption and impact of an existing feature to make strategic decisions about its future development or deprecation.
 
+* **Pregunta tipo 3**
+> Justificacion
 
 ## Type 4 Question
 
@@ -160,11 +162,17 @@ Ads y Pagar por aparecer en top posts
 
 > This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
 
+* **Pregunta tipo 4**
+> Justificacion
+
 ## Type * Question
 
 * **What is the relation between app crash frequency and user retention rates?**
 
 > This is a type 5(*) question because connect technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
+
+* **Pregunta tipo 5(*)**
+> Justificacion
 
 # VD Map
 # Functional Scenarios
