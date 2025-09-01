@@ -153,8 +153,8 @@ Ads y Pagar por aparecer en top posts
 
 > This is a type 3 question because evaluate the effectiveness of the wishlist feature to determine if it should be enhanced, simplified, or removed. Measures adoption and impact of an existing feature to make strategic decisions about its future development or deprecation.
 
-* **Pregunta tipo 3**
-> Justificacion
+* **How frequently do users engage with push notifications (open rates, click-through rates), and what impact do they have on user return to the app**
+> This is a Type 3 question because it measures the adoption and effectiveness of an existing feature (push notifications). Understanding engagement and impact on user retention allows the business to decide whether to enhance notification strategies, redesign their content/timing, or reduce reliance on them if they provide little value.
 
 ## Type 4 Question
 
@@ -162,8 +162,8 @@ Ads y Pagar por aparecer en top posts
 
 > This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
 
-* **Pregunta tipo 4**
-> Justificacion
+* **What patterns can be identified in the most searched categories across universities, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
+> This is a Type 4 question because it uses aggregated internal data to generate external value. Instead of directly improving user experience, the focus is on monetizing insights (e.g., popular categories by students) by enabling collaborations or partnerships with third parties, turning data into business benefits.
 
 ## Type * Question
 
