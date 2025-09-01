@@ -132,11 +132,11 @@ Ads y Pagar por aparecer en top posts
 * **How does seller rating impact the average time to sell an item?**
 > This is a type 2 question because measure reputation influence on trust and selling speed. Also evaluates a system that directly affects the purchase/sale experience and user confidence.
 
-* **What are the most searched product categories by users but with the lowest availability of listings?**
-> This is a type 2 question because it enables notifying the responsible person about product categories with high user search demand but low listing availability, allowing them to act quickly to close the gap and improve the overall user experience.
+* **How does sending a notification when a new item is published in a user’s frequently searched category impact the rate of product views and purchases?**
+> This is a Type 2 question because it evaluates how a specific user-facing interaction (notifications) influences the overall experience. It seeks to understand whether timely alerts improve product discovery, reduce the effort required from users, and ultimately increase engagement and conversions. By focusing on how notifications shape the user journey, the question provides actionable insights for improving the app’s intuitiveness and responsiveness to user needs.
 
-* **What is the average response time between when a user sends a message about a listing and receives a reply, and how does this affect transaction completion rates?**
-> This is a type 2 question because it allows notifying the responsible person when response times to user messages are negatively affecting transaction completion rates, so they can take corrective action and enhance communication efficiency within the platform.
+* **What is the average time that products remain in a user’s wishlist before being purchased or removed?**
+> This is a Type 2 question because it directly addresses the user’s experience with the wishlist feature. It focuses on identifying friction or inefficiencies in how users engage with saved products, which can inform improvements such as better reminders, personalized recommendations, or adjustments in the design of the wishlist. The goal is to enhance usability and satisfaction by making the feature more effective in helping users complete their purchase journey.
 
 ## Type 3 Questions
 
