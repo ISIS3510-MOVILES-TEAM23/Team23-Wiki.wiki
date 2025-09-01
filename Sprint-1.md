@@ -123,6 +123,9 @@ Ads y Pagar por aparecer en top posts
 
 > This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
 
+* **Pregunta tipo 1**
+> Justificacion
+
 ## Type 2 Questions
 
 * **How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
@@ -149,6 +152,7 @@ Ads y Pagar por aparecer en top posts
 * **What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
 
 > This is a type 3 question because evaluate the effectiveness of the wishlist feature to determine if it should be enhanced, simplified, or removed. Measures adoption and impact of an existing feature to make strategic decisions about its future development or deprecation.
+
 
 ## Type 4 Question
 
