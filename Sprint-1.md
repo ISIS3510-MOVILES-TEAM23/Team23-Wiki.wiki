@@ -53,9 +53,16 @@ Within universities, students frequently buy, sell, and trade items such as text
 Our solution is a dedicated university marketplace app that brings all student exchanges into one secure and organized platform. Every user registers with a verified university email, creating a trusted environment and reducing scams. A reputation system with ratings and reviews further builds accountability, while listings are centralized into clear categories like textbooks, services, and electronics, making it simple to browse or search. To ensure safe communication, the app includes private in-app messaging so students can arrange transactions without sharing personal contact details. Altogether, the marketplace empowers the university community to trade confidently, save time, and strengthen connections across campus.
 
 ## Revenue Model
-Ads y Pagar por aparecer en top posts
+
+Our marketplace will generate revenue through two main streams:
+
+1. **Advertising (Ads):** Student clubs, local businesses, and service providers can promote their products or events directly within the app. Ads will be displayed in relevant categories to maintain relevance and user experience.
+
+2. **Promoted Listings (Pay-to-Top):** Users and organizations will have the option to pay to highlight their posts at the top of search results or category feeds. This ensures higher visibility for urgent sales (e.g., concert tickets) or important promotions (e.g., official faculty merchandise).
+
 
 ## Value Proposal
+Our marketplace creates value by transforming the way university students buy, sell, and exchange goods and services. It provides a trusted and verified environment through university email registration, reducing scams and ensuring safety. With centralized and organized listings, students save time by easily finding what they need in categories like books, electronics, services, merchandise, or tickets. The in-app chat protects privacy while enabling quick, secure communication between buyers and sellers. For student clubs and organizations, the app offers a reliable space to promote and sell merchandise or event tickets with greater visibility. Overall, the platform empowers the university community to connect, trade, and collaborate with confidence—turning scattered, informal exchanges into a streamlined, reliable, and accessible experience.
 
 # Problems-Alternative-Solutions (PAS)
 |#|Problems|Alternatives|Solutions|
@@ -178,22 +185,12 @@ Ads y Pagar por aparecer en top posts
 # Functional Scenarios
 
 
-Scenario name | Searching and purchasing an item
--- | --
-Precondition | The user is logged in with university email through FireAuth; location permissions are enabled; device has cached categories; GPS is available.
-Need | Find and purchase a product within a set budget, using the app’s search and filtering options, and meet safely on campus.
-Expected outcome | The user locates a relevant listing, reserves it, coordinates a pickup point, completes the exchange, and leaves a review. Transaction metadata and reviews are stored in Firestore; media files in Firebase Storage; preferences such as favorite sellers are saved locally.
-Interaction | 1) User opens app → Search → applies filters (category, price range, location distance).2) Sorts results (e.g., by price or distance) and selects a listing.3) Reads details, views images, and opens Chat to confirm availability.4) Reserves the item; app holds it temporarily and shows a countdown.5) Chooses a meeting point via Google Maps; both parties receive confirmations.6) After exchange, taps Mark as exchanged and leaves a review.7) App provides options to Report or Contact support if issues occur.
-
-
-Scenario name | Posting and selling an item
--- | --
-Precondition | The user is authenticated (FireAuth), has camera/storage permission, and a stable internet connection.
-Need | Create a listing to sell or offer an item quickly and efficiently.
-Expected outcome | A new listing with product details and photos is created; images upload to Firebase Storage; record is written to Firestore with an optional location tag; potential buyers interact through chat; the exchange is marked as completed and ratings are exchanged.
-Interaction | 1) User taps Add item → takes or uploads product photos.2) Fills in details (title, category, description, price, meeting location).3) Publishes the listing; app confirms and offers a Share option.4) Interested buyers send messages in the in-app chat; the seller responds with availability details.5) A meeting is set with a map pin; after the exchange, the seller taps Mark as sold/exchanged and rates the buyer; listing is archived.
-
-
+#| What the persona is doing | The system reaction | The execution context |
+-- | -- | -- | -- |
+1 | Diego logs into the marketplace app using his university email because he wants to sell his old English books. He takes a photo with his phone, writes a short description, sets a fair price, and posts it in the “Books & Study Materials” category. | The system verifies his university email, uploads the listing with the photo and description, and immediately makes it visible under the correct category. Interested buyers within the university get notified or see the post while browsing. | Diego is in his room using his smartphone. His account is authenticated through his university email, his listing is tagged as “verified,” and the app’s database updates the inventory in real time.
+2 | Diego sees a post from another student selling discounted design materials that he needs for his next semester. He clicks on the listing, checks the seller’s reviews, and then sends a message through the in-app chat to arrange the purchase. | The system displays the seller’s reputation score, enables secure chat without sharing phone numbers, and allows Diego to confirm interest. It logs the conversation so both buyer and seller can finalize details safely. | Diego is on campus between classes, using his smartphone over university Wi-Fi. The app’s secure chat feature ensures his personal information remains private while maintaining trust between verified users.
+3 | Nicolás wants to sell his graphing calculator quickly to afford a concert ticket. He opens the app, takes photos, writes a short description (“TI-84, good condition”), sets a fair price, and marks it as urgent. | The system verifies his identity via his university email, highlights the post in the “Electronics & Tools” category with an urgent badge, and pushes notifications to students who searched for calculators recently. | Nicolás is at home using his smartphone after work. He doesn’t have much time, so the app’s quick-posting flow and visibility boost help him find buyers fast.
+4 | Jhon Peña, as student representative, logs into the marketplace admin panel to analyze purchase trends. He filters by category (books, services, tickets) and timeframe (semester start), then downloads aggregated data to prepare a report. | The system provides a dashboard with charts of transaction volume, popular categories, and price ranges. It allows him to export a CSV with aggregated, anonymized data for analysis. | Jhon is on his laptop at the faculty office, using his analytics background to combine the marketplace data with other sources. The app ensures only anonymized, verified data is available to protect privacy.|
 
 
 # Quality Scenarios
