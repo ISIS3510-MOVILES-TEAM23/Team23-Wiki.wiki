@@ -195,19 +195,12 @@ Our marketplace creates value by transforming the way university students buy, s
 
 # Quality Scenarios
 
-Scenario name | Lack of internet connection during synchronization
--- | --
-Quality attributes | Eventual connectivity, resilience, usability
-App status and context | The app is downloading fresh listings, messages, and reviews from Firestore while the user browses cached data.
-Changes in the context | The device moves into a low-connectivity zone; bandwidth drops and the connection is lost.
-System reaction | App shows a banner such as “Connection unstable — working offline”; cached content remains available; reads are served from local cache; writes (new post, chat, review) are queued in a local outbox with retry logic; unavailable actions are disabled with tooltips; when the connection is restored, pending actions synchronize automatically; failures return clear error messages.
+#| Scenario name | Quality attributes | App status and context | Changes in the context | System reaction
+-- | -- | -- | -- | -- | --
+1 | Burst upload at semester start | Scalability, performance, availability, resilience, eventual connectivity, security (rate-limiting), GUI responsiveness | Dozens of students (clubs + individuals) are bulk-listing items (books/merch) with multiple photos; app is uploading images and metadata to the backend. | A sudden spike occurs (10× normal traffic). Network latency increases and the object store begins throttling; some clients are on unstable Wi-Fi. | The app shows clear progress bars and notifications so students know their posts are being uploaded. If the internet is weak, the app saves the post and tries again later. The feed stays smooth, and users see a short message if things are taking longer than usual.
+2 | Blind/low-vision user in low luminosity | Accessibility (WCAG), usability, internationalization, security (no info leakage via screen readers) | A blind student is browsing “Books & Study Materials” at night using TalkBack/VoiceOver and system dark mode; phone brightness is low. | User enables high-contrast and increases font size; some cards contain images without alt text and price badges with color-only cues. | The app reads out loud the important information (title, price, condition) and adjusts text and buttons to be larger and high-contrast. Color is never the only way to show information, and the user can easily navigate step by step without confusion.
+3 | Lack of internet connection during synchronization | Eventual connectivity, resilience, usability | The app is downloading fresh listings, messages, and reviews from Firestore while the user browses cached data. | The device moves into a low-connectivity zone; bandwidth drops and the connection is lost. | App shows a banner such as “Connection unstable — working offline”; cached content remains available; reads are served from local cache; writes (new post, chat, review) are queued in a local outbox with retry logic; unavailable actions are disabled with tooltips; when the connection is restored, pending actions synchronize automatically; failures return clear error messages.
+4 | Surge of postings and image uploads | Performance, scalability, GUI responsiveness | At peak usage times, there is a sudden increase in concurrent posts, including thousands of listings with images. | Concurrent writes to Firestore and uploads to Firebase Storage spike significantly, and read requests to the home feed multiply. | Progress feedback is shown; throttling and retries are applied. New posts use optimistic UI with rollback if needed. Searches and feeds use pagination and skeleton loaders to maintain responsiveness. Reads are prioritized to keep the marketplace functional.
 
-
-Scenario name | Surge of postings and image uploads
--- | --
-Quality attributes | Performance, scalability, GUI responsiveness
-App status and context | At peak usage times, there is a sudden increase in concurrent posts, including thousands of listings with images.
-Changes in the context | Concurrent writes to Firestore and uploads to Firebase Storage spike significantly, and read requests to the home feed multiply.
-System reaction | Progress feedback is shown; throttling and retries are applied. New posts use optimistic UI with rollback if needed. Searches and feeds use pagination and skeleton loaders to maintain responsiveness. Reads are prioritized to keep the marketplace functional.
 
 # Ethics Video
