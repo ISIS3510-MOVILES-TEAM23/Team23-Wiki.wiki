@@ -179,7 +179,7 @@ Our marketplace creates value by transforming the way university students buy, s
 > This is a type 5(*) question because it connects technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
 
 * **What category of products are the most searched for?**
-> This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. It is Type 2 because users can be recommended popular categories through notifications, encouraging them to explore and enhancing their browsing experience. It is Type 4 because this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships. 
+> This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. Users can be recommended popular categories through notifications (type 2), encouraging them to explore and enhancing their browsing experience. Furthermore, this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships (type 4). 
 
 # VD Map
 # Functional Scenarios
