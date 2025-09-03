@@ -130,7 +130,7 @@ Our marketplace creates value by transforming the way university students buy, s
 
 > This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
 
-* **How long does the app take to launch?**
+* **In average, how long does the app take to launch?**
 > Justificacion
 
 ## Type 2 Questions
