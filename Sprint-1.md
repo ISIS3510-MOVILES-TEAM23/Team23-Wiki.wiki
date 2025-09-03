@@ -130,7 +130,7 @@ Our marketplace creates value by transforming the way university students buy, s
 
 > This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
 
-* **Pregunta tipo 1**
+* **How long does the app take to launch?**
 > Justificacion
 
 ## Type 2 Questions
@@ -178,8 +178,8 @@ Our marketplace creates value by transforming the way university students buy, s
 
 > This is a type 5(*) question because connect technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
 
-* **Pregunta tipo 5(*)**
-> Justificacion
+* **What category of products are the most searched for?**
+> ...
 
 # VD Map
 # Functional Scenarios
