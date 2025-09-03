@@ -128,10 +128,10 @@ Our marketplace creates value by transforming the way university students buy, s
 
 * **How many times and when does the app crash across different sessions and devices?**
 
-> This is a type 1 question because measure technical stability and detect critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
+> This is a type 1 question because it measures technical stability and detects critical failure patterns. This is pure application telemetry data, essential for evaluating technical performance and system health monitoring.
 
 * **In average, how long does the app take to launch?**
-> Justificacion
+> This is a type 1 question because it measures technical performance through objective telemetry, focusing on the app’s average launch time to assess efficiency and user experience.
 
 ## Type 2 Questions
 
@@ -176,10 +176,10 @@ Our marketplace creates value by transforming the way university students buy, s
 
 * **What is the relation between app crash frequency and user retention rates?**
 
-> This is a type 5(*) question because connect technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
+> This is a type 5(*) question because it connects technical performance with user experience and retention. Combines telemetry (Type 1) with user experience (Type 2) to generate multifaceted insights linking technical and behavioral metrics.
 
 * **What category of products are the most searched for?**
-> ...
+> This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. It is Type 2 because users can be recommended popular categories through notifications, encouraging them to explore and enhancing their browsing experience. It is Type 4 because this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships. 
 
 # VD Map
 # Functional Scenarios
