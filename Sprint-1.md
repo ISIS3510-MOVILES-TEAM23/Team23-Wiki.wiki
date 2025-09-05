@@ -26,6 +26,7 @@
 * Refine the prototype
 * Participate in Ethics Video
 
+
 ## Andrea Galindo
 ### MS2
 ### MS3
@@ -46,9 +47,24 @@
 
 ## Nicolas Casas
 ### MS2
+* Participate in problem selection
+* Do my own interview and edit the summary and transcript
+* 4 situations of the interview
+* Participate in Restaurant journey map
+* Participate in brainstorming process
+* Participate in protoype video
 ### MS3
+* Collaborate in rewriting of brainstorming and decision process of MS2
+* Participate in smart features brainstorming
+* Participate in Nicolas Persona map
 ### MS4
+* Develop of 2 PAS
+* Participate in elaboration of Visualization Data Map
 ### Sprint 1
+* Write 2 Functional Scenarios
+* Write 2 Quality Scenarios
+* Refine the Visualization Data Map with additional business questions. 
+* Participate in Ethics Video
 
 ## Alejandro Pulido
 ### MS2
