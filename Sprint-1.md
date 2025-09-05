@@ -5,9 +5,26 @@
 
 ## Santiago Navarrete
 ### MS2
+* Participate in problem selection
+* Do my own interview and edit the summary and transcript
+* 4 situations of the interview
+* Participate in Marketplace journey map
+* Participate in brainstorming process
+* Participate in protoype video
 ### MS3
+* Rewriting the brainstorming and decision process of MS2
+* Doing Santiago's empathy map
+* Participate in smart features brainstorming
+* Participate in Diego's Persona map
 ### MS4
+* Develop of 2 PAS
+* Participate in Context Canvas
 ### Sprint 1
+* Develop the Revenue model and value proposition
+* Write 2 Functional Scenarios
+* Write 2 Quality Scenarios
+* Refine the prototype
+* Participate in Ethics Video
 
 ## Andrea Galindo
 ### MS2
