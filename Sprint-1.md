@@ -183,6 +183,7 @@ Our marketplace creates value by transforming the way university students buy, s
 
 # VD Map
 <img width="1200" height="500" alt="VDMap MercAndes (1)" src="https://github.com/user-attachments/assets/21bca3a9-59fd-45fd-8cec-7931cb2bf1da" />
+[A](https://lucid.app/lucidchart/5243276e-cd3e-47a4-ada5-665130747de2)
 
 # Functional Scenarios
 
