@@ -182,7 +182,8 @@ Our marketplace creates value by transforming the way university students buy, s
 > This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. Users can be recommended popular categories through notifications (type 2), encouraging them to explore and enhancing their browsing experience. Furthermore, this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships (type 4). 
 
 # VD Map
-<img width="1200" height="500" alt="VDMap MercAndes (1)" src="https://github.com/user-attachments/assets/21bca3a9-59fd-45fd-8cec-7931cb2bf1da" />
+<img width="1200" height="500" alt="VDMap MercAndes (1)" src="https://github.com/user-attachments/assets/21bca3a9-59fd-45fd-8cec-7931cb2bf1da"/>
+
 [VD Map link](https://lucid.app/lucidchart/5243276e-cd3e-47a4-ada5-665130747de2/edit?view_items=b5OO7WgdrWEAx&invitationId=inv_48427ecd-bfb8-4274-8c4c-054dfbb0da34)
 
 # Functional Scenarios
