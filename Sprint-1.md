@@ -66,10 +66,10 @@
 ### MS4
 * Develop of 2 PAS
 * Participate in Context Canvas
+* Write 8 Business Questions
 ### Sprint 1
 * Write 2 Functional Scenarios
 * Write 2 Quality Scenarios
-* Write 8 Business Questions
 * Refine the prototype
 * Participate in Ethics Video
 
