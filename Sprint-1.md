@@ -53,9 +53,26 @@
 
 ## Luis Ruiz
 ### MS2
+* Participate in problem selection
+* Do my own interview and edit the summary and transcript
+* 4 situations of the interview
+* Participate in Marketplace journey map
+* Participate in brainstorming process
+* Participate in protoype video
 ### MS3
+* Rewriting the brainstorming and decision process of MS2
+* Doing Luis empathy map
+* Participate in smart features brainstorming
 ### MS4
+* Develop of 2 PAS
+* Participate in Context Canvas
 ### Sprint 1
+* Write 2 Functional Scenarios
+* Write 2 Quality Scenarios
+* Write 8 Business Questions
+* Refine the prototype
+* Participate in Ethics Video
+
 
 ## Marco Ramirez
 ### MS2
