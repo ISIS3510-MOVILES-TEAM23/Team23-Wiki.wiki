@@ -10,5 +10,22 @@ Our solution addresses these issues by creating a dedicated university marketpla
 ## Colour Palette
 ## Fonts
 ## Icons and Images
+### Logo
+### Icons
+For the icons (see below),  due to our decision to follow the Material Design system for our UI model, we decided to use a package of "coolicons"found in figma in this link: https://www.figma.com/design/d9ASh0YWzBUTS1jCYjWbDj/coolicons-%7C-Free-Iconset--Community-?node-id=17102-2265&p=f&t=PiL4IG7kC0B2kDaO-0
+We took this decision beacuse these icons seem to be minimalist and the give a feeling of an oganized app. Some examples are:
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/5559e439-193d-49d1-812f-ec471aa21b37" />
+
+<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/7eead4f7-8d9a-445f-bdad-5dee1c18e35b" />
+
+Given that we maintained icon consistency across the app, we will be able to define a brand and generate familiarity and confort with users.
+
+### Images
+For the protoype, we used real images that simulate real-life scenarios. In this case, we wanted to represent some thingd that we supposed that students will post in the marketplace. For example we can see a bunch of books, calculators, backpacks, sneakers, etc. In addition, we shoe two "profile" pictures, simulating the case where the user does not have their photo in the profile.
+
+<img width="648" height="673" alt="image" src="https://github.com/user-attachments/assets/f3f31a41-a11e-4aad-adf9-b514fde29024" />
+
+
 ## Prototype
 ## Navigational Patterns
