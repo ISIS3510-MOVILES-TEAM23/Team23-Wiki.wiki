@@ -7,7 +7,42 @@ We seek to help students and staff by giving them a safe, reliable, and organize
 Our solution addresses these issues by creating a dedicated university marketplace app that centralizes all exchanges in one place. The app requires university email verification to ensure that only real community members participate, building an environment of trust from the start. A reputation system with ratings and reviews further promotes accountability, while listings are organized into clear categories such as books, electronics, services, and events, supported by a powerful search function. In-app messaging keeps communication private and safe, eliminating the need to share personal numbers or social media accounts. What makes our solution truly stand out is the addition of an NFC confirmation feature, allowing buyers and sellers to verify in person that a product or service was delivered. This innovation adds a new layer of security, creating a reliable digital record of every transaction. With this feature, students can exchange items face-to-face while still enjoying the protection and accountability of the platform.
 
 # UX/UI Design
-## Colour Palette
+## Color Palette
+Here’s a clear rationale for the palette and how it supports the product and brand.
+
+**Palette**
+<img width="576" height="597" alt="image" src="https://github.com/user-attachments/assets/3d52a826-815b-4c2c-bd81-5a2e4203b422" />
+
+* **Deep Navy — #0e172a**
+* **Teal Blue — #0b7593**
+* **University Gold — #eab308**
+* **Off-White — #fafafa**
+
+**Why these colors**
+
+<img width="350" height="187" alt="image" src="https://github.com/user-attachments/assets/3c0436ae-0ee8-4d14-9a45-db22f8b5f53c" />
+
+1. **Blue psychology for trust, calm, and “eco” signals**
+
+   * Blues are consistently associated with **reliability, safety, and calm**—ideal for a student-to-student marketplace where lowering perceived risk matters.
+   * The **deep navy** anchors the interface with a sense of **credibility and security** (great for navigation bars, headings, and system messages).
+   * The **teal-blue** variant introduces warmth and approachability while still feeling professional. Because teal sits between blue and green, it subtly cues **environmental awareness** (water/nature associations) and **balance**, supporting a friendly, conscientious tone.
+
+2. **University Gold chosen on purpose (and tuned)**
+
+   * We wanted to reflect the **university’s color** without the intensity of a neon yellow. This **muted, warm gold (#eab308)** retains school spirit while staying **less “shouty”** and more sophisticated.
+   * It works best as an **accent** for CTAs, highlights, and status badges—energetic enough to draw attention, but controlled enough to keep the UI calm.
+
+3. **Color theory: harmonious contrast and clear hierarchy**
+
+   * The palette uses a classic **warm–cool balance**: cool **blues** contrasted with warm **gold**. This near-complementary relationship creates **visual energy without clashing**.
+   * **Value contrast** is intentional: very **dark navy** versus **light off-white** yields strong readability for core UI, while **gold** pops against navy for primary actions. **Teal** bridges the two blues, supporting secondary actions and info states.
+
+4. **Cleanliness and friendliness**
+
+   * **#fafafa** keeps screens **light, spacious, and clean**, softening pure white to reduce glare.
+   * Teal accents and rounded components on this light base feel **friendly and modern**, appropriate for a student context.
+
 ## Fonts
 
 The app uses two fonts: Hero and Garet, each selected with a specific role in mind.
