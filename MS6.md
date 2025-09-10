@@ -8,8 +8,6 @@ Our solution addresses these issues by creating a dedicated university marketpla
 
 # UX/UI Design
 ## Color Palette
-Here’s a clear rationale for the palette and how it supports the product and brand.
-
 **Palette**
 <img width="576" height="597" alt="image" src="https://github.com/user-attachments/assets/3d52a826-815b-4c2c-bd81-5a2e4203b422" />
 
@@ -24,24 +22,19 @@ Here’s a clear rationale for the palette and how it supports the product and b
 
 1. **Blue psychology for trust, calm, and “eco” signals**
 
-   * Blues are consistently associated with **reliability, safety, and calm**—ideal for a student-to-student marketplace where lowering perceived risk matters.
-   * The **deep navy** anchors the interface with a sense of **credibility and security** (great for navigation bars, headings, and system messages).
-   * The **teal-blue** variant introduces warmth and approachability while still feeling professional. Because teal sits between blue and green, it subtly cues **environmental awareness** (water/nature associations) and **balance**, supporting a friendly, conscientious tone.
+   * Blues are consistently associated with **reliability, safety, and calm**, and its ideal for a student-to-student marketplace where lowering perceived risk matters.
+   * The **deep navy** gives the interface a sense of credibility and security (great for navigation bars, headings, and system messages).
+   * The **teal-blue** variant introduces warmth and approachability while still feeling professional. More importantly, because teal sits between blue and green, it subtly cues **environmental awareness** supporting a friendly, conscientious tone.
 
 2. **University Gold chosen on purpose (and tuned)**
 
-   * We wanted to reflect the **university’s color** without the intensity of a neon yellow. This **muted, warm gold (#eab308)** retains school spirit while staying **less “shouty”** and more sophisticated.
-   * It works best as an **accent** for CTAs, highlights, and status badges—energetic enough to draw attention, but controlled enough to keep the UI calm.
+   * We wanted to reflect the university’s color without the intensity of a neon yellow. This **muted, warm gold (#eab308)** represents the school spirit while staying **less “shouty”** and more sophisticated.
+   * It works best as an **accent** for highlights, and status badges—energetic enough to draw attention, but controlled enough to keep the UI calm.
 
 3. **Color theory: harmonious contrast and clear hierarchy**
 
-   * The palette uses a classic **warm–cool balance**: cool **blues** contrasted with warm **gold**. This near-complementary relationship creates **visual energy without clashing**.
+   * The palette uses a classic **warm–cool balance**: cool blues contrasted with warm gold. This near-complementary relationship creates **visual energy without clashing**.
    * **Value contrast** is intentional: very **dark navy** versus **light off-white** yields strong readability for core UI, while **gold** pops against navy for primary actions. **Teal** bridges the two blues, supporting secondary actions and info states.
-
-4. **Cleanliness and friendliness**
-
-   * **#fafafa** keeps screens **light, spacious, and clean**, softening pure white to reduce glare.
-   * Teal accents and rounded components on this light base feel **friendly and modern**, appropriate for a student context.
 
 ## Fonts
 
