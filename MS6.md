@@ -42,18 +42,21 @@ The app uses two fonts: Hero and Garet, each selected with a specific role in mi
 
 * Hero was chosen because it aligns with the brand’s identity, conveys its intended values, and serves as the main font for titles and sections where greater hierarchy and emphasis are needed.
 
-<img width="723" height="121" alt="image" src="https://github.com/user-attachments/assets/9e95afc4-a218-479a-984f-6ad83b4b915e" />
-<img width="1919" height="942" alt="image" src="https://github.com/user-attachments/assets/ea5d9cf9-fa19-4cda-814a-788afdcb54cf" />
+<img width="529" height="84" alt="image" src="https://github.com/user-attachments/assets/9e95afc4-a218-479a-984f-6ad83b4b915e" />
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/ea5d9cf9-fa19-4cda-814a-788afdcb54cf" />
 
 
 * Garet is applied to regular texts, notifications, and dialogues. Its clean and readable sans-serif style makes it ideal as a default font within the design system, ensuring clarity and consistency across the platform.
 
-<img width="729" height="116" alt="image" src="https://github.com/user-attachments/assets/9fdccfdb-741e-4f74-a04a-5ba013c50b6f" />
-<img width="1919" height="942" alt="image" src="https://github.com/user-attachments/assets/d80bfb29-d573-43d9-a0e0-36dbfa69c517" />
+<img width="529" height="84" alt="image" src="https://github.com/user-attachments/assets/9fdccfdb-741e-4f74-a04a-5ba013c50b6f" />
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/d80bfb29-d573-43d9-a0e0-36dbfa69c517" />
 
 
 ## Icons and Images
 ### Logo
+
+<img width="577" height="652" alt="image" src="https://github.com/user-attachments/assets/80bc9cc8-4df8-4312-b0f4-3c20d564380f" />
+
 ### Icons
 For the icons (see below),  due to our decision to follow the Material Design system for our UI model, we decided to use a package of "coolicons"found in figma in this link: https://www.figma.com/design/d9ASh0YWzBUTS1jCYjWbDj/coolicons-%7C-Free-Iconset--Community-?node-id=17102-2265&p=f&t=PiL4IG7kC0B2kDaO-0
 We took this decision beacuse these icons seem to be minimalist and the give a feeling of an oganized app. Some examples are:
