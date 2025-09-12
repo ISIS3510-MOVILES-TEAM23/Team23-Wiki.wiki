@@ -76,3 +76,6 @@ For the protoype, we used real images that simulate real-life scenarios. In this
 ## Prototype
 [Figma Here](https://www.figma.com/proto/vVXt0tDfNqo5vYXh8z4MPN/MOVILES?node-id=1-2&t=rreb3Rz2JiQDmYbq-1)
 ## Navigational Patterns
+In the following section we proceed to explain and show the navigational patterns of our app prototype. The prototype performs more navigational patterns than the displayed here, but we will cover only the most relevant.
+
+
