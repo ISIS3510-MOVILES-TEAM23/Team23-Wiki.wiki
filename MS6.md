@@ -74,4 +74,5 @@ For the protoype, we used real images that simulate real-life scenarios. In this
 
 
 ## Prototype
+[Figma Here](https://www.figma.com/proto/vVXt0tDfNqo5vYXh8z4MPN/MOVILES?node-id=1-2&t=rreb3Rz2JiQDmYbq-1)
 ## Navigational Patterns
