@@ -78,4 +78,10 @@ For the protoype, we used real images that simulate real-life scenarios. In this
 ## Navigational Patterns
 In the following section we proceed to explain and show the navigational patterns of our app prototype. The prototype performs more navigational patterns than the displayed here, but we will cover only the most relevant.
 
+*Login and Sign-Up Navigation
+
+On this screen, users can log into the app. If they don't have an account, they can navigate to the sign-up screen to complete the registration form.
+
+<img width="577" height="622" alt="image" src="https://github.com/user-attachments/assets/b214de18-cac0-4030-b006-05da5fcdf10b" />
+
 
