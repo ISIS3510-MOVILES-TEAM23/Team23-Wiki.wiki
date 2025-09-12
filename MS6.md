@@ -70,7 +70,7 @@ Given that we maintained icon consistency across the app, we will be able to def
 ### Images
 For the protoype, we used real images that simulate real-life scenarios. In this case, we wanted to represent some thingd that we supposed that students will post in the marketplace. For example we can see a bunch of books, calculators, backpacks, sneakers, etc. In addition, we shoe two "profile" pictures, simulating the case where the user does not have their photo in the profile.
 
-<img width="648" height="673" alt="image" src="https://github.com/user-attachments/assets/f3f31a41-a11e-4aad-adf9-b514fde29024" />
+<img width="448" height="473" alt="image" src="https://github.com/user-attachments/assets/f3f31a41-a11e-4aad-adf9-b514fde29024" />
 
 
 ## Prototype
