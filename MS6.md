@@ -74,14 +74,52 @@ For the protoype, we used real images that simulate real-life scenarios. In this
 
 
 ## Prototype
-[Figma Here](https://www.figma.com/proto/vVXt0tDfNqo5vYXh8z4MPN/MOVILES?node-id=1-2&t=rreb3Rz2JiQDmYbq-1)
+[Figma Here](https://www.figma.com/proto/vVXt0tDfNqo5vYXh8z4MPN/MOVILES?node-id=238-573&t=PDglfYs6ymBLLS1u-1)
 ## Navigational Patterns
 In the following section we proceed to explain and show the navigational patterns of our app prototype. The prototype performs more navigational patterns than the displayed here, but we will cover only the most relevant.
 
-*Login and Sign-Up Navigation
+**Login and Sign-Up Navigation**
 
 On this screen, users can log into the app. If they don't have an account, they can navigate to the sign-up screen to complete the registration form.
 
 <img width="577" height="622" alt="image" src="https://github.com/user-attachments/assets/b214de18-cac0-4030-b006-05da5fcdf10b" />
+
+**Sign In -> Home View**
+
+<img width="626" height="654" alt="image" src="https://github.com/user-attachments/assets/b024986b-ae78-4b55-a2bf-522b4ba158dc" />
+
+**Home view -> Categories**
+
+<img width="569" height="625" alt="image" src="https://github.com/user-attachments/assets/9ef024aa-34b9-4789-b465-b4d64df6f126" />
+
+**Categories -> Products**
+
+<img width="500" height="515" alt="image" src="https://github.com/user-attachments/assets/3cdf4852-ebeb-4583-86b9-d7936f5db242" />
+
+**View of product details**
+
+<img width="512" height="518" alt="image" src="https://github.com/user-attachments/assets/4aa02b40-25e0-4fc5-9272-20a3a0e18376" />
+
+**From product detail to contact the seller**
+
+<img width="529" height="544" alt="image" src="https://github.com/user-attachments/assets/271875a5-640b-4582-a2c0-0a06df22a42f" />
+
+**Profile view and edit profile functionality**
+
+<img width="498" height="627" alt="image" src="https://github.com/user-attachments/assets/0b7b988a-306b-4345-b526-e157c3c36118" />
+
+**From profile screen to sales view**
+
+<img width="507" height="642" alt="image" src="https://github.com/user-attachments/assets/d204ae1e-49ce-4263-9778-b986c220581e" />
+
+**From the sales screen, marked an item as shipped using NFC scanning**
+
+<img width="556" height="572" alt="image" src="https://github.com/user-attachments/assets/9c258008-0505-4ab1-8939-d34e2a07e7e3" />
+
+**From each screen to Create a Post View**
+
+<img width="631" height="685" alt="image" src="https://github.com/user-attachments/assets/0c50a4f5-b06c-4a2a-8c2a-9695e19b100c" />
+
+
 
 
