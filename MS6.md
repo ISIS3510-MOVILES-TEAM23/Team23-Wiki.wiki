@@ -130,7 +130,9 @@ If you’re a seller, tap Sales button to see your ongoing sales and historical 
 
 <img width="556" height="572" alt="image" src="https://github.com/user-attachments/assets/9c258008-0505-4ab1-8939-d34e2a07e7e3" />
 
-**From the bottom bar to Create a Post View**
+**From the bottom bar, open Create Post (middle button)**
+
+When you choose to create a post, a screen opens where you can upload photos, enter the product name, add a brief description, and set the price. Then click the Post button and that’s it
 
 <img width="631" height="685" alt="image" src="https://github.com/user-attachments/assets/0c50a4f5-b06c-4a2a-8c2a-9695e19b100c" />
 
