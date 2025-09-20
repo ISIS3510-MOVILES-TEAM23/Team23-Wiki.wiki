@@ -147,7 +147,7 @@ When you choose to create a post, a screen opens where you can upload photos, en
 |----|-----|
 |Github repository| [Github repo](https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Flutter) |
 |Prototype Video | [Video demonstration of Flutter App](https://uniandes-my.sharepoint.com/:v:/g/personal/ma_ramirez23_uniandes_edu_co/EVAdbWVJ4JpMpp0Ysm8VxTIBiyBuwXqF7KHPyDECR-265g?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=fWjCZE) |
-|Release | |
+|Release | [Release Link](https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Flutter/releases/tag/v.1.0.0) |
 
 
 ## Kotlin Prototype
