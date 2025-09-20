@@ -154,6 +154,6 @@ When you choose to create a post, a screen opens where you can upload photos, en
 
 |Resource|Link|
 |----|-----|
-|Github repository| https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Kotlin|
-|Prototype Video | |
-|Release | |
+|Github repository| [Github repo](https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Kotlin)|
+|Prototype Evidence| [Evidence](https://uniandes-my.sharepoint.com/:f:/g/personal/lf_ruizo1_uniandes_edu_co/Ei_PR6kGMyxKkuZ63R7rRygBH_lkP6vO8xKNE_oNHTcVwA?e=9FUcqm) |
+|Release | [Release](https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Kotlin/releases/tag/v.1.0.0) | 
