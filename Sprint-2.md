@@ -1,7 +1,6 @@
 # Implemented Business Questions
 # Analytics Pipeline Diagram
 ## Diagram
-## Diagram
 ## Description
 # Architectural Design
 ## Domain Model
