@@ -25,7 +25,27 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 ### Flutter
 ## Patterns
 ### Kotlin
-#### 1
+#### Repository
+<img width="388" height="624" alt="Diagrama en blanco - Patterns" src="https://github.com/user-attachments/assets/a227453e-e05f-414f-abea-23420d57abd9" />
+
+The project adopts the Repository Pattern to create a clear separation between the data access layer and the business logic. In this case, the `LocationRepository` interface defines the contract for handling location-related operations through methods like `getCurrentLocation()` and `isInCampus(location: Location)`. This abstraction allows the UI layer (e.g., `HomeScreen`) to access context-aware features such as checking if a user is on campus, without depending on how the location data is retrieved or processed.
+
+``` kotlin
+class LocationRepositoryImpl(private val context: Context) : LocationRepository {
+
+    private val fusedLocationClient: FusedLocationProviderClient by lazy {
+        LocationServices.getFusedLocationProviderClient(context)
+    }
+
+    @SuppressLint("MissingPermission")
+    override suspend fun getCurrentLocation(): Location? = suspendCancellableCoroutine { ... }
+
+    override fun isInCampus(location: Location?): Boolean { ... }
+}
+```
+
+The concrete implementation, `LocationRepositoryImpl`, handles the specifics of accessing the device’s GPS, managing permissions, and calculating whether a given location falls within the campus boundaries. This shields the rest of the application from low-level location logic and makes the system more modular. This pattern brings several benefits to the project. By encapsulating the location logic in a repository, it becomes easier to swap out or mock location providers (e.g., using a mock location service for testing).
+
 #### 2
 #### 3
 ### Flutter
