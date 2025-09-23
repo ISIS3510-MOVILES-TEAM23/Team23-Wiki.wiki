@@ -1,7 +1,21 @@
 # Implemented Business Questions
+**Type 5: What category of products are the most searched for?**
+> This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. Users can be recommended popular categories through notifications (type 2), encouraging them to explore and enhancing their browsing experience. Furthermore, this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships (type 4). 
 # Analytics Pipeline Diagram
 ## Diagram
 ## Description
+
+**Type 5: What category of products are the most searched for?**
+To answer this question, we collected user search behavior by logging every search interaction performed in the app. Each time a user typed a query in the search bar or selected a category chip, an event was recorded in the `product_search_events` collection within Firestore. These events included metadata such as the `userId`, the exact `timestamp`, the `query` string (if any), the `selectedCategory`, the `source` of the interaction (search bar, chip, or voice), and a session ID.
+
+To process this data, our API retrieves all events and filters them by time window (7 days, 30 days, or all-time), based on the `timestamp` field. The raw events are loaded into a pandas DataFrame, where we perform a grouped aggregation by the `selectedCategory` field to compute the number of times each category was searched within the specified window.
+
+This question is classified as **Type 5** because it leverages **aggregated internal behavioral data** to create **external value**:
+
+* For **users**, this information can be used to personalize their experience by recommending trending categories through **notifications** or curated landing pages (Type 2 question usage).
+* For **product teams and partners**, it reveals which types of products are gaining attention over time, guiding **commercial strategies**, **feature prioritization**, and potential **category partnerships** (Type 4 implications).
+* For **internal analytics**, it enables the tracking of content trends and the effectiveness of search UX.
+
 # Architectural Design
 ## Domain Model
 ## Firebase Collections
@@ -22,7 +36,9 @@
 ## a. Functionality that uses at least one sensor in the phone
 ## b. Functionality that answers type 2 questions
 ## c. Functionality that is context aware
+For the context-aware functionality, we implemented a feature that, based on the user’s location, determines whether the seller or vendor is within the university campus. This improves the user experience by providing clearer and more relevant information when browsing posts, as students can immediately identify if the exchange can take place on campus. By highlighting sellers that are nearby, the app increases convenience and trust, helping users decide more efficiently where and with whom to engage in transactions.
 ## d. Functionality that is considered as a smart feature
+For the smart feature functionality, we implemented Bluetooth connectivity between devices to confirm a purchase. This allows the buyer and seller to establish a secure, device-to-device connection at the moment of the transaction, ensuring that both parties are physically present. By confirming the purchase through Bluetooth, the app adds an extra layer of trust and reliability, minimizing the risk of fraud and creating a seamless experience for finalizing exchanges.
 ## e. Functionality that allows users authentication
 ## f. Functionality that uses external services
 # Ethics Video
