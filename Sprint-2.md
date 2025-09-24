@@ -6,7 +6,8 @@
 ## Description
 
 **Type 5: What category of products are the most searched for?**
-To answer this question, we collected user search behavior by logging every search interaction performed in the app. Each time a user typed a query in the search bar or selected a category chip, an event was recorded in the `product_search_events` collection within Firestore. These events included metadata such as the `userId`, the exact `timestamp`, the `query` string (if any), the `selectedCategory`, the `source` of the interaction (search bar, chip, or voice), and a session ID.
+
+To answer this question, we collected user search behavior by logging every search interaction performed in the app. Each time a user selected a category chip, an event was recorded in the `product_search_events` collection within Firestore. These events included metadata such as the `userId`, the exact `timestamp`, the `query` string (if any), the `selectedCategory`, and a session ID.
 
 To process this data, our API retrieves all events and filters them by time window (7 days, 30 days, or all-time), based on the `timestamp` field. The raw events are loaded into a pandas DataFrame, where we perform a grouped aggregation by the `selectedCategory` field to compute the number of times each category was searched within the specified window.
 
