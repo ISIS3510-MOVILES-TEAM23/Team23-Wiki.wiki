@@ -3,6 +3,9 @@
 > This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. Users can be recommended popular categories through notifications (type 2), encouraging them to explore and enhancing their browsing experience. Furthermore, this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships (type 4). 
 # Analytics Pipeline Diagram
 ## Diagram
+
+https://www.canva.com/design/DAGz1UPCYTo/MdOmBaT0FoK724QNKvPxZA/edit?utm_content=DAGz1UPCYTo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+
 ## Description
 
 **Type 5: What category of products are the most searched for?**
