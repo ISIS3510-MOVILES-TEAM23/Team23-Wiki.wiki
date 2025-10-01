@@ -77,6 +77,7 @@ The concrete implementation, `LocationRepositoryImpl`, handles the specifics of 
 #### 3
 # Implemented Features
 ## a. Functionality that uses at least one sensor in the phone
+For the sensor-based functionality, we integrated the device camera to let users capture item photos directly from the app. From the “Add more photos” action, users can choose Camera or Gallery; selecting Camera opens the system camera to take a picture, which is then securely stored via a FileProvider URI and added to the post as a thumbnail. The feature supports multiple images, inline deletion (small “X” on each thumbnail), and placeholders to guide the user before any photo is added. Leveraging the camera sensor streamlines listing creation—users don’t need to leave the app or pre-save images—resulting in faster, more trustworthy posts with up-to-date, authentic photos.
 ## b. Functionality that answers type 2 questions
 ## c. Functionality that is context aware
 For the context-aware functionality, we implemented a feature that, based on the user’s location, determines whether the seller or vendor is within the university campus. This improves the user experience by providing clearer and more relevant information when browsing posts, as students can immediately identify if the exchange can take place on campus. By highlighting sellers that are nearby, the app increases convenience and trust, helping users decide more efficiently where and with whom to engage in transactions.
