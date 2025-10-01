@@ -45,6 +45,16 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 ## Deployment Diagram
 ## Components Diagram
 ### Kotlin
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/34cf1b19-8ee4-42cd-a908-3013aebd90f0" />
+
+This diagram documents the architecture of our Kotlin Android app implemented with the MVVM (Model–View–ViewModel) pattern. The system is organized into three horizontal layers. The View layer (blue) comprises all Compose screens—e.g., LoginScreen, SignUpScreen, ProfileScreen, ProductScreen, PostScreen, CategoryScreen, CategoryFeedScreen, and ChatScreen. Navigation across these screens is managed by AppNavHost, which centralizes routing and bottom-bar behavior. Views are light: they render UI and forward user intents to their ViewModels.
+
+The ViewModel layer (green) holds the presentation logic for each feature—LoginAuthViewModel, SignUpAuthViewModel, ProfileViewModel, SellerViewModel, HomeViewModel, ProductViewModel, PostViewModel, CategoriesViewModel, CategoryFeedViewModel, and ChatViewModel. Each ViewModel exposes state and handles events from its corresponding screen, but never touches data sources directly. Instead, it invokes use cases defined in the Model layer, keeping UI code testable and organized.
+
+The Model layer (purple) encapsulates the app’s domain logic and data access. Use cases (yellow boxes) express concrete actions—e.g., ExecuteSignIn, ExecuteSignUp, GetCurrentUser, GetUserProfile, UpdateUserProfile, GetSellerInfo, GetProducts, GetProductById, CreatePost, GetSellerProducts, GetCategories, GetProductsByCategory, SendMessage, GetMessages, and GetChatList. These use cases delegate to repositories (pink): AuthRepository, UserRepository, ProductRepository, PostRepository, CategoryRepository, and ChatRepository, which abstract the underlying services.
+
+Finally, external services (dark blue) represent the infrastructure the repositories talk to. Authentication flows through Firebase Auth; user, product, post, category, and chat data are stored in Firebase Firestore; media assets are stored in Firebase Storage. This directional dependency—View → ViewModel → Use Case → Repository → External Service is enforced throughout the code, preserving separation of concerns, improving testability, and allowing features to evolve independently.
+
 ### Flutter
 ## Patterns
 ### Kotlin
