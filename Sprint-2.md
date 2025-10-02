@@ -1,6 +1,6 @@
 # Implemented Business Questions
 
-**How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
+**Type 2: How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
 
 > This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths, with this we can check which of the 2 tools we should up first (upper) the home feed.
 
