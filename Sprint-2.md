@@ -80,7 +80,8 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 ---
 ## Deployment Diagram
 
-<img width="3000" alt="deployment_diagram" src="https://github.com/user-attachments/assets/d10cf407-3c70-45f8-a50d-543ed45fb08f" />
+<img width="3000" alt="deployment diagram" src="https://github.com/user-attachments/assets/98615f19-4bef-4e4d-9588-3eaae35f5086" />
+
 
 ---
 ## Components Diagram
