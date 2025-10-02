@@ -76,7 +76,12 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 # Architectural Design
 ## Domain Model
 ## Firebase Collections
+---
 ## Deployment Diagram
+
+<img width="3000" alt="deployment_diagram" src="https://github.com/user-attachments/assets/d10cf407-3c70-45f8-a50d-543ed45fb08f" />
+
+---
 ## Components Diagram
 ### Kotlin
 <img width="1000"  alt="image" src="https://github.com/user-attachments/assets/34cf1b19-8ee4-42cd-a908-3013aebd90f0" />
