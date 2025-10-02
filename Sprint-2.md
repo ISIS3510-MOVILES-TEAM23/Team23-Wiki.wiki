@@ -217,10 +217,19 @@ By using a factory method, the repository ensures that `PostEntity` instances ar
 ## a. Functionality that uses at least one sensor in the phone
 For the sensor-based functionality, we integrated the device camera to let users capture item photos directly from the app. From the “Add more photos” action, users can choose Camera or Gallery; selecting Camera opens the system camera to take a picture, which is then securely stored via a FileProvider URI and added to the post as a thumbnail. The feature supports multiple images, inline deletion (small “X” on each thumbnail), and placeholders to guide the user before any photo is added. Leveraging the camera sensor streamlines listing creation—users don’t need to leave the app or pre-save images—resulting in faster, more trustworthy posts with up-to-date, authentic photos.
 ## b. Functionality that answers type 2 questions
+
+For Type-2 information needs, we implemented a category search page and a search bar that let students quickly locate posts by topic or keyword. When a user taps a category chip or submits a query, the app filters the catalog and surfaces relevant listings, effectively answering questions like “What’s available in this category?” or “Where can I find this specific item?”. Logging these interactions also supports later analysis and personalization while keeping the experience organized and fast.
+
 ## c. Functionality that is context aware
 For the context-aware functionality, we implemented a feature that, based on the user’s location, determines whether the seller or vendor is within the university campus. This improves the user experience by providing clearer and more relevant information when browsing posts, as students can immediately identify if the exchange can take place on campus. By highlighting sellers that are nearby, the app increases convenience and trust, helping users decide more efficiently where and with whom to engage in transactions.
 ## d. Functionality that is considered as a smart feature
 For the smart feature functionality, we implemented Bluetooth connectivity between devices to confirm a purchase. This allows the buyer and seller to establish a secure, device-to-device connection at the moment of the transaction, ensuring that both parties are physically present. By confirming the purchase through Bluetooth, the app adds an extra layer of trust and reliability, minimizing the risk of fraud and creating a seamless experience for finalizing exchanges.
 ## e. Functionality that allows users authentication
+
+For authentication, we implemented account creation and login with institutional email verification so only members of the university community can access the platform. This controlled onboarding increases trust and safety across transactions, while session management ensures a smooth return experience. By restricting access to verified users, the app preserves a secure environment tailored to campus dynamics.
+
 ## f. Functionality that uses external services
+
+For external services, we integrated a recommendation system that uses recorded user interactions—such as clicks on products and category selections—to generate personalized suggestions on the home screen. By processing these signals with a backend service, the app highlights items that align with each student’s interests, improving discovery and engagement while continuously adapting to evolving browsing behavior.
+
 # Ethics Video
