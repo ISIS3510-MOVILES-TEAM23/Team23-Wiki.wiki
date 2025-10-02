@@ -18,6 +18,32 @@ https://www.canva.com/design/DAGz1UPCYTo/MdOmBaT0FoK724QNKvPxZA/edit?utm_content
 
 ## Description
 
+**Type 2: How many users find the product they want (by clicking the publication) through the search bar vs. browsing categories?**
+
+To answer this question, we instrumented two event streams in Firestore:
+
+* **product_click_events** → logs each time a user clicks a product after using the **search bar** (contains `userId`, `timestamp`, `productId`, and context).
+* **product_search_events** → logs discovery via **category browsing** (contains `userId`, `timestamp`, `selectedCategory`, and context).
+
+Our Analytics API retrieves both collections and filters by a time window (7 days, 30 days, or all-time) using the `timestamp`. The events are loaded into a pandas DataFrame to compute, per channel:
+
+* **Unique users** (distinct `userId` per channel).
+* **Total clicks** (number of events).
+
+Results are exposed via the `/search_vs_browse_success` endpoint and visualized in Power BI with:
+
+* A **table** comparing `unique_users`, `total_clicks`, and `avg_clicks_per_user` for **search_bar** vs **category_chip**.
+* A **clustered bar chart** to contrast volumes across channels.
+* An optional **combo chart** (columns = users, line = avg clicks/user) to show reach and intensity.
+
+This is a **Type 2** question because it measures user behavior to explain **how** users successfully discover products through different in-app pathways:
+
+* **For users:** informs UX improvements (e.g., emphasize the channel that drives more successful discovery, refine copy and entry points).
+* **For product & growth teams:** clarifies which channel has greater reach (unique users) and engagement depth (avg clicks/user), guiding navigation, search tuning, and homepage layout.
+* **For internal analytics:** establishes a repeatable KPI for discovery effectiveness by channel, trackable over time and across releases.
+
+---
+
 **Type 4: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 To answer this question, we instrumented the app to log product interactions through the product_click_events collection in Firestore. Each time a user views the detail screen of a product (i.e., when the product is clicked), an event is stored. This event includes metadata such as the productId, timestamp, and the corresponding category name.
 
@@ -32,6 +58,8 @@ This question is classified as Type 5 because it uses internal behavioral data (
 For users: High click-through rates suggest interest, which could justify personalizing the app by featuring these items more prominently (Type 2 usage).
 For student clubs: Aggregated engagement data can help pitch a more scalable and official marketplace space (Type 4 implications).
 For the product team: This serves as a validation point for exploring a dedicated "Official Store" feature, potentially monetizable or brand-enhancing.
+
+---
 
 **Type 5: What category of products are the most searched for?**
 
