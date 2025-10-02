@@ -1,4 +1,10 @@
 # Implemented Business Questions
+
+**How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
+
+> This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths, with this we can check which of the 2 tools we should up first (upper) the home feed.
+
+
 **Type 4: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 > This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
 
