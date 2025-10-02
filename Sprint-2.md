@@ -13,7 +13,7 @@
 
 # Analytics Pipeline Diagram
 ## Diagram
-<img width="1141" height="345" alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/4853182d-1a25-4601-b884-823f1c5fdf73" />
+<img width="1141" height="300" alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/4853182d-1a25-4601-b884-823f1c5fdf73" />
 
 https://www.canva.com/design/DAGz1UPCYTo/MdOmBaT0FoK724QNKvPxZA/edit?utm_content=DAGz1UPCYTo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
