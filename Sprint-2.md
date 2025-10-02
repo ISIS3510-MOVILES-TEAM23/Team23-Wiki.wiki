@@ -79,8 +79,94 @@ class LocationRepositoryImpl(private val context: Context) : LocationRepository 
 
 The concrete implementation, `LocationRepositoryImpl`, handles the specifics of accessing the device’s GPS, managing permissions, and calculating whether a given location falls within the campus boundaries. This shields the rest of the application from low-level location logic and makes the system more modular. This pattern brings several benefits to the project. By encapsulating the location logic in a repository, it becomes easier to swap out or mock location providers (e.g., using a mock location service for testing).
 
-#### 2
-#### 3
+#### Observer
+
+The project applies the **Observer Pattern** through the interaction between `ViewModel` classes and the UI layer built with Jetpack Compose. In this architecture, the `ViewModel` acts as the *Subject* that holds and exposes application state, while the Compose `Screen` functions act as the *Observers* that automatically update their UI when the state changes.
+
+For example, in the login feature, `LoginAuthViewModel` manages the authentication process and communicates results to the UI using callbacks such as `onSuccess` and `onError`. The `LoginScreen` observes these changes and reacts by either navigating to the next view, displaying an error message, or showing a loading indicator.
+
+```kotlin
+// ViewModel (Subject)
+@HiltViewModel
+class LoginAuthViewModel @Inject constructor(
+    private val auth: FirebaseAuth
+) : ViewModel() {
+    fun signIn(email: String, password: String, onSuccess: () -> Unit, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            try {
+                auth.signInWithEmailAndPassword(email, password).await()
+                onSuccess()
+            } catch (ex: Exception) {
+                onError("Login failed")
+            }
+        }
+    }
+}
+
+// Screen (Observer)
+@Composable
+fun LoginScreen(
+    onLogin: (String, String, (Boolean) -> Unit) -> Unit,
+    errorMessage: String? = null
+) {
+    var isLoading by remember { mutableStateOf(false) }
+
+    Button(
+        onClick = { onLogin("user@uniandes.edu.co", "password") { loading -> isLoading = loading } }
+    ) {
+        if (isLoading) CircularProgressIndicator() else Text("Sign In")
+    }
+
+    errorMessage?.let {
+        Text(text = it, color = MaterialTheme.colorScheme.error)
+    }
+}
+```
+
+This pattern ensures a reactive flow: when the state in the `ViewModel` changes, the UI layer updates automatically without needing direct queries or manual refreshes. The Observer pattern makes the system more maintainable, decoupled, and testable, since the UI does not need to know the internal details of authentication or other logic.
+
+---
+
+#### Factory Method
+
+The **Factory Method Pattern** is applied in the transformation of raw Firestore documents into domain entities. Instead of creating `PostEntity` objects directly in multiple places, the repository encapsulates this logic in a dedicated factory method, `mapToEntity()`.
+
+This approach centralizes the construction of entities, ensuring consistency and avoiding code duplication. It also makes the system more resilient to schema changes in Firestore, since only the factory method needs to be updated if the data model evolves.
+
+```kotlin
+class FirestorePostsRepository(
+    private val db: FirebaseFirestore
+) : PostsRepository {
+
+    override suspend fun getNewPosts(limit: Int): List<PostEntity> {
+        val qs = db.collection("posts")
+            .whereGreaterThanOrEqualTo("created_at", Timestamp(Date()))
+            .limit(limit.toLong())
+            .get()
+            .await()
+
+        return qs.documents.map { snap -> mapToEntity(snap) }
+    }
+
+    // Factory Method
+    private fun mapToEntity(snap: DocumentSnapshot): PostEntity {
+        val data = snap.data ?: emptyMap<String, Any?>()
+        return PostEntity(
+            id = snap.id,
+            title = data["title"] as? String ?: "",
+            description = data["description"] as? String ?: "",
+            price = (data["price"] as? Number)?.toLong() ?: 0L,
+            images = (data["images"] as? List<*>)?.mapNotNull { it as? String } ?: emptyList(),
+            userRef = data["user_ref"] as? String ?: "",
+            status = data["status"] as? String ?: "",
+            createdAt = (data["created_at"] as? Timestamp)?.toDate()
+        )
+    }
+}
+```
+
+By using a factory method, the repository ensures that `PostEntity` instances are always created in a controlled and consistent manner. This makes the codebase easier to maintain, test, and extend, as all entity creation logic is centralized and decoupled from the UI or business logic layers.
+
 ### Flutter
 #### 1
 #### 2
