@@ -113,7 +113,12 @@ class LocationRepositoryImpl(private val context: Context) : LocationRepository 
 
 The concrete implementation, `LocationRepositoryImpl`, handles the specifics of accessing the device’s GPS, managing permissions, and calculating whether a given location falls within the campus boundaries. This shields the rest of the application from low-level location logic and makes the system more modular. This pattern brings several benefits to the project. By encapsulating the location logic in a repository, it becomes easier to swap out or mock location providers (e.g., using a mock location service for testing).
 
+---
+
 #### Observer
+
+<img width="388" height="624" alt="observer_diagram" src="https://github.com/user-attachments/assets/0b387d63-42ef-415b-be96-9d54c4e042e1" />
+
 
 The project applies the **Observer Pattern** through the interaction between `ViewModel` classes and the UI layer built with Jetpack Compose. In this architecture, the `ViewModel` acts as the *Subject* that holds and exposes application state, while the Compose `Screen` functions act as the *Observers* that automatically update their UI when the state changes.
 
@@ -162,6 +167,9 @@ This pattern ensures a reactive flow: when the state in the `ViewModel` changes,
 ---
 
 #### Factory Method
+
+<img width="388" height="624" alt="factory_diagram" src="https://github.com/user-attachments/assets/518c1a67-48de-4827-9e93-6e7582f103d2" />
+
 
 The **Factory Method Pattern** is applied in the transformation of raw Firestore documents into domain entities. Instead of creating `PostEntity` objects directly in multiple places, the repository encapsulates this logic in a dedicated factory method, `mapToEntity()`.
 
