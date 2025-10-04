@@ -82,6 +82,14 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 
 <img width="3000" alt="deployment diagram" src="https://github.com/user-attachments/assets/98615f19-4bef-4e4d-9588-3eaae35f5086" />
 
+This diagram shows two interaction paths: analytics users working with dashboards, and end users using the mobile app.
+
+Analytics path. Analysts access Power BI dashboards on their workstations. The dashboards call FastAPI endpoints over HTTP to retrieve metrics. FastAPI runs on an Ubuntu cloud server and hosts the analytics engine, which queries a PostgreSQL Analytics DB over TCP/IP. That database is populated from Firebase—using data stored in Firestore/Database and assets in Firebase Storage—so the dashboards can answer the defined business questions.
+
+Mobile app path. Real users interact with the Mercandes mobile app on iOS/Android (built with Flutter/Kotlin). Within the app, View, ViewModel, and Model components orchestrate UI and logic. The app uses the Firebase SDK to access Authentication, Database/Firestore, and Storage services over TCP/IP. It also uses a Bluetooth library and a Coordinates (location) library to enable context-aware features (e.g., identifying on-campus sellers and nearby exchanges).
+
+Protocols. External service communication occurs over TCP/IP (and HTTP for FastAPI), while Bluetooth is used locally on the device.
+
 
 ---
 ## Components Diagram
