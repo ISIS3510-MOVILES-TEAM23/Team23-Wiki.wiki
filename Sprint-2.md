@@ -82,7 +82,8 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 ---
 ## Deployment Diagram
 
-<img width="3000" alt="deployment diagram" src="https://github.com/user-attachments/assets/98615f19-4bef-4e4d-9588-3eaae35f5086" />
+<img width="3098" alt="deployment diagram" src="https://github.com/user-attachments/assets/3ca13380-b136-46a7-982e-bc2f4462549b" />
+
 
 This diagram shows two interaction paths: analytics users working with dashboards, and end users using the mobile app.
 
