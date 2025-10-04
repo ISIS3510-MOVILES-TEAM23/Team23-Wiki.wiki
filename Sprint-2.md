@@ -309,4 +309,4 @@ For external services, we integrated a recommendation system that uses recorded 
 
 # Ethics Video
 
-[Video Here](https://uniandes-my.sharepoint.com/personal/n_casasi_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn%5Fcasasi%5Funiandes%5Fedu%5Fco%2FDocuments%2Fv2%5Fmoviles%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E19e14d97%2D8b20%2D4e21%2Dbfb3%2D8158eae7ec00)
+[Video Here](https://uniandes-my.sharepoint.com/:v:/g/personal/n_casasi_uniandes_edu_co/EWtsAfPGSYxBgs0gIiXpdrcBYXH1tcjM44ijdCXqiuRvGQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=VsE7dy)
