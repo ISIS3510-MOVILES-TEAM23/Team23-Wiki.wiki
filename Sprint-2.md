@@ -107,46 +107,6 @@ The Model layer (purple) encapsulates the app’s domain logic and data access. 
 Finally, external services (dark blue) represent the infrastructure the repositories talk to. Authentication flows through Firebase Auth; user, product, post, category, and chat data are stored in Firebase Firestore; media assets are stored in Firebase Storage. This directional dependency—View → ViewModel → Use Case → Repository → External Service is enforced throughout the code, preserving separation of concerns, improving testability, and allowing features to evolve independently.
 
 ### Flutter
-### Strategy
-<img width="1668" height="490" alt="image" src="https://github.com/user-attachments/assets/e003728c-62a3-4c81-a080-4e831db6de7f" />
-
-The project applies the Strategy Pattern through the interaction between the FiltersContext and various FilterService implementations. In this architecture, the FiltersContext acts as the Context that holds a reference to a strategy and delegates the filtering logic, while the FilterService subclasses act as the Concrete Strategies that encapsulate different filtering algorithms for posts.
-
-For example, in the product filtering feature, FiltersContext manages the overall filtering process and communicates results to the UI layer (e.g., in category_products_screen.dart). The screen can set different strategies based on user selection (e.g., price ascending, newest, or price range) by calling setFilterService with the appropriate concrete strategy, allowing dynamic switching of filtering behavior without altering the context's interface.
-
-``` dart
-// Context
-class FiltersContext {
-  // ...existing code...
-  void setFilterService(FilterService filterService) {
-    _filterService = filterService;
-  }
-
-  Future<List<Post>> filter() async {
-    // ...existing code...
-    final categoryRef = db.collection('categories').doc(categoryId);
-    await _filterService!.filter(postsCollection, categoryRef);
-    final posts = await _filterService!.getPosts();
-    // ...existing code...
-    return posts;
-  }
-}
-
-// Concrete Strategy
-class PriceAscendingFilterService extends FilterService {
-  @override
-  Future<void> filter(CollectionReference<Map<String, dynamic>> postsReference,
-      DocumentReference<Map<String, dynamic>> categoryRef) async {
-    final snapshot = await postsReference
-        .where('category_id', isEqualTo: categoryRef)
-        .orderBy('price', descending: false)
-        .get();
-    this.snapshot = snapshot;
-  }
-}
-```
-
-This pattern ensures flexible and extensible filtering: when the user selects a different filter option, the context switches the strategy seamlessly without modifying the client code. The Strategy pattern makes the system more maintainable and adheres to the Open-Closed Principle, as new filtering strategies (e.g., for ratings or location) can be added by creating new subclasses of FilterService without changing existing code. It also promotes better testability, since each strategy can be unit-tested independently.
 ### Kotlin
 #### Repository
 <img width="388" height="624" alt="Diagrama en blanco - Patterns" src="https://github.com/user-attachments/assets/a227453e-e05f-414f-abea-23420d57abd9" />
@@ -266,7 +226,47 @@ class FirestorePostsRepository(
 By using a factory method, the repository ensures that `PostEntity` instances are always created in a controlled and consistent manner. This makes the codebase easier to maintain, test, and extend, as all entity creation logic is centralized and decoupled from the UI or business logic layers.
 
 ### Flutter
-#### 1
+### Strategy
+<img width="1668" height="490" alt="image" src="https://github.com/user-attachments/assets/e003728c-62a3-4c81-a080-4e831db6de7f" />
+
+The project applies the Strategy Pattern through the interaction between the FiltersContext and various FilterService implementations. In this architecture, the FiltersContext acts as the Context that holds a reference to a strategy and delegates the filtering logic, while the FilterService subclasses act as the Concrete Strategies that encapsulate different filtering algorithms for posts.
+
+For example, in the product filtering feature, FiltersContext manages the overall filtering process and communicates results to the UI layer (e.g., in category_products_screen.dart). The screen can set different strategies based on user selection (e.g., price ascending, newest, or price range) by calling setFilterService with the appropriate concrete strategy, allowing dynamic switching of filtering behavior without altering the context's interface.
+
+``` dart
+// Context
+class FiltersContext {
+  // ...existing code...
+  void setFilterService(FilterService filterService) {
+    _filterService = filterService;
+  }
+
+  Future<List<Post>> filter() async {
+    // ...existing code...
+    final categoryRef = db.collection('categories').doc(categoryId);
+    await _filterService!.filter(postsCollection, categoryRef);
+    final posts = await _filterService!.getPosts();
+    // ...existing code...
+    return posts;
+  }
+}
+
+// Concrete Strategy
+class PriceAscendingFilterService extends FilterService {
+  @override
+  Future<void> filter(CollectionReference<Map<String, dynamic>> postsReference,
+      DocumentReference<Map<String, dynamic>> categoryRef) async {
+    final snapshot = await postsReference
+        .where('category_id', isEqualTo: categoryRef)
+        .orderBy('price', descending: false)
+        .get();
+    this.snapshot = snapshot;
+  }
+}
+```
+
+This pattern ensures flexible and extensible filtering: when the user selects a different filter option, the context switches the strategy seamlessly without modifying the client code. The Strategy pattern makes the system more maintainable and adheres to the Open-Closed Principle, as new filtering strategies (e.g., for ratings or location) can be added by creating new subclasses of FilterService without changing existing code. It also promotes better testability, since each strategy can be unit-tested independently.
+
 #### 2
 #### 3
 # Implemented Features
