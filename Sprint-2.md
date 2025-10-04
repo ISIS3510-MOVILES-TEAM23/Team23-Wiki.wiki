@@ -268,7 +268,25 @@ class PriceAscendingFilterService extends FilterService {
 
 This pattern ensures flexible and extensible filtering: when the user selects a different filter option, the context switches the strategy seamlessly without modifying the client code. The Strategy pattern makes the system more maintainable and adheres to the Open-Closed Principle, as new filtering strategies (e.g., for ratings or location) can be added by creating new subclasses of FilterService without changing existing code. It also promotes better testability, since each strategy can be unit-tested independently.
 
-#### 2
+#### Singleton
+
+<img width="1236" height="604" alt="image" src="https://github.com/user-attachments/assets/5f9633ff-8921-4283-ba86-a6e87c56a0ca" />
+
+```dart
+// lib/services/auth_service.dart
+class AuthService {
+  AuthService._internal();
+
+  static final AuthService _instance = AuthService._internal();
+
+  factory AuthService() => _instance;
+}
+```
+
+The diagram illustrates how both AuthService and StorageService act as singletons by private constructors. Every screen that requires authentication or storage tasks reuses the same initialized resources, which keeps Firebase session state consistent, avoids redundant setup work, and streamlines dependency management across the UI flows.
+
+[Source of truth](https://refactoring.guru/es/design-patterns/singleton)
+
 #### 3
 # Implemented Features
 ## a. Functionality that uses at least one sensor in the phone
