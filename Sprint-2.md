@@ -76,6 +76,8 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 
 # Architectural Design
 ## Domain Model
+<img width="1994" height="1457" alt="image" src="https://github.com/user-attachments/assets/e9dd00ff-00df-4e4a-86e7-2088f1418057" />
+
 ## Firebase Collections
 ---
 ## Deployment Diagram
