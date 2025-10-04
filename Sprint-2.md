@@ -290,3 +290,5 @@ For authentication, we implemented account creation and login with institutional
 For external services, we integrated a recommendation system that uses recorded user interactions—such as clicks on products and category selections—to generate personalized suggestions on the home screen. By processing these signals with a backend service, the app highlights items that align with each student’s interests, improving discovery and engagement while continuously adapting to evolving browsing behavior.
 
 # Ethics Video
+
+[Video Here](https://uniandes-my.sharepoint.com/personal/n_casasi_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fn%5Fcasasi%5Funiandes%5Fedu%5Fco%2FDocuments%2Fv2%5Fmoviles%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E19e14d97%2D8b20%2D4e21%2Dbfb3%2D8158eae7ec00)
