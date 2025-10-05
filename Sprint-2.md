@@ -11,6 +11,16 @@
 **Type 5: What category of products are the most searched for?**
 > This a type 5(*) question because it connects user experience and retention with aggregated internal data to generate external value. Users can be recommended popular categories through notifications (type 2), encouraging them to explore and enhancing their browsing experience. Furthermore, this information reveals which products are most searched for, making it valuable both for us and for other companies to guide commercial strategies and partnerships (type 4). 
 
+**Type 1: In average, how long does the app take to launch??**
+> This is a type 1 question because it measures technical performance through objective telemetry, focusing on the app’s average launch time to assess efficiency and user experience.
+
+**Type 4: What are the peak buying and selling periods during the semester??**
+> This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
+
+**Type 5: What percentage of users actively use the search filter system (by price, category, status)??**
+> This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
+
+
 # Analytics Pipeline Diagram
 ## Diagram
 <img width="1141" height="300" alt="Analytics Pipeline" src="https://github.com/user-attachments/assets/4853182d-1a25-4601-b884-823f1c5fdf73" />
