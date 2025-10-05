@@ -107,7 +107,6 @@ The Model layer (purple) encapsulates the app’s domain logic and data access. 
 
 Finally, external services (dark blue) represent the infrastructure the repositories talk to. Authentication flows through Firebase Auth; user, product, post, category, and chat data are stored in Firebase Firestore; media assets are stored in Firebase Storage. This directional dependency—View → ViewModel → Use Case → Repository → External Service is enforced throughout the code, preserving separation of concerns, improving testability, and allowing features to evolve independently.
 
-### Flutter
 ### Kotlin
 #### Repository
 <img width="388" height="624" alt="Diagrama en blanco - Patterns" src="https://github.com/user-attachments/assets/a227453e-e05f-414f-abea-23420d57abd9" />
@@ -268,7 +267,7 @@ class PriceAscendingFilterService extends FilterService {
 
 This pattern ensures flexible and extensible filtering: when the user selects a different filter option, the context switches the strategy seamlessly without modifying the client code. The Strategy pattern makes the system more maintainable and adheres to the Open-Closed Principle, as new filtering strategies (e.g., for ratings or location) can be added by creating new subclasses of FilterService without changing existing code. It also promotes better testability, since each strategy can be unit-tested independently.
 
-#### Singleton
+### Singleton
 
 <img width="1236" height="604" alt="image" src="https://github.com/user-attachments/assets/5f9633ff-8921-4283-ba86-a6e87c56a0ca" />
 
@@ -286,6 +285,63 @@ class AuthService {
 The diagram illustrates how both AuthService and StorageService act as singletons by private constructors. Every screen that requires authentication or storage tasks reuses the same initialized resources, which keeps Firebase session state consistent, avoids redundant setup work, and streamlines dependency management across the UI flows.
 
 [Source of truth](https://refactoring.guru/es/design-patterns/singleton)
+
+### Proxy
+
+The project applies the Proxy Pattern through the interaction between ChatApi (the Proxy) and the existing static ChatService (the Real Subject). In this architecture, the UI screens (MessagesScreen and ChatScreen) call ChatApi, which exposes the same interface as ChatService, adds debug logging + timing, and then forwards each call to ChatService without changing its behavior.
+
+<img width="1600" height="670" alt="image" src="https://github.com/user-attachments/assets/a68072c2-05b2-4eb9-9eb5-b68eb570e8d4" />
+
+```dart
+// lib/services/chat_api.dart
+class ChatApi {
+  Future<String> getOrCreateProductChat(String productId, String sellerId) =>
+      ChatService.getOrCreateProductChat(productId, sellerId);
+
+  Stream<List<ProductChat>> streamUserChats() =>
+      ChatService.streamUserChats();
+
+  Future<void> sendMessage({required String chatId, String? text, String? imageUrl}) =>
+      ChatService.sendMessage(chatId: chatId, text: text, imageUrl: imageUrl);
+}
+```
+
+
+In the messaging feature, MessagesScreen (conversations list) and ChatScreen (single thread) depend on ChatApi instead of calling ChatService directly. ChatApi mirrors ChatService’s methods (getOrCreateProductChat, getChatInfo, message streams, sendMessage, markMessagesAsRead) and wraps each call with lightweight observability (debug-only logs and latency measurement), then delegates to ChatService, which continues to handle Firestore/Storage operations exactly as before.
+
+```dart
+// lib/screens/chat_screen.dart
+class _ChatScreenState extends State<ChatScreen> {
+  final ChatApi _chat = ChatApi();
+  String? _chatId;
+
+  @override
+  void initState() { super.initState(); _init(); }
+
+  Future<void> _init() async {
+    _chatId = widget.chatId.isEmpty
+        ? await _chat.getOrCreateProductChat(widget.productId, widget.sellerId)
+        : widget.chatId;
+  }
+
+  Future<void> _send(String text) =>
+      _chat.sendMessage(chatId: _chatId!, text: text.trim());
+}
+```
+
+```dart
+// lib/screens/messages_screen.dart  (list conversations)
+class _MessagesScreenState extends State<MessagesScreen> {
+  final ChatApi _chat = ChatApi();
+  @override
+  void initState() {
+    super.initState();
+    _sub = _chat.streamUserChats().listen((c) => setState(() => _chats = c));
+  }
+}
+```
+
+This pattern provides transparent observability and safer evolution: the UI calls a single proxy (ChatApi) that forwards to ChatService while adding debug-only logging and timing, without modifying client code. The Proxy pattern keeps the system maintainable and adheres to the Open-Closed Principle, since cross-cutting concerns (e.g., retries, caching, analytics) can be added in the proxy without changing screens or the core service. It also improves testability, as ChatApi can be mocked in widget tests to isolate Firestore and network effects.
 
 #### 3
 # Implemented Features
