@@ -17,7 +17,7 @@
 **Type 4: What are the peak buying and selling periods during the semester??**
 > This is a type 4 question because identify temporal patterns for campaigns and promotions and use aggregated data to generate strategic benefits through market timing insights.
 
-**Type 5: What percentage of users actively use the search filter system (by price, category, status)??**
+**Type 3: What percentage of users actively use the search filter system (by price, category, status)??**
 > This is a Type 3 question because it measures the adoption and utility of an existing feature. If usage is low, the team might consider updating the feature to be more prominent or user-friendly, or even deprecating it if it's not providing value.
 
 
