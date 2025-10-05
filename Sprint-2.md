@@ -100,6 +100,79 @@ This is a Type 1 question because it measures technical performance:
 - **For analytics**: creates a simple metric we can track over time to ensure the app stays fast.
 ---
 
+**Type 4: What are the peak buying and selling periods during the semester?**
+
+To answer this question, we aggregate weekly sales from Firestore:
+
+* **sales** → one doc per sale (contains `created_at` (Timestamp), `price` (number), `status`, `buyer_ref`, `seller_ref`, `post_ref`).  
+ 
+Our Analytics API filters by a time window (7 days, 30 days, **6 months**, or all-time) using `created_at`, then buckets by **full ISO weeks (Mon–Sun)** to compute per week:
+
+* **sales** (number of sales)
+* **total_revenue** (sum of `price`)
+
+Results are exposed via the **`/weekly_sales_series?window=7d|30d|6m|all&status=all|completed|pending`** endpoint. Example row:
+* `{"week":"2025-09-29-2025-10-05","sales":12,"total_revenue":3410000.0}`
+
+Visualized in Power BI with:
+
+* A **combo chart** — columns = `sales` (weekly volume), line = `total_revenue` (weekly revenue).
+* A **table** — `week`, `sales`, `total_revenue`.
+
+This is a **Type 4** question because it uncovers **temporal patterns** that guide strategy:
+
+* **For growth & marketing:** time promos and campaigns around peak weeks; add boosters in slow weeks.
+* **For operations:** plan inventory and moderation capacity during high-demand periods.
+* **For analytics:** track seasonality across semesters/releases and quantify lift from interventions.
+
+---
+
+**Type 3: What percentage of users actively use the search filter system (by price, category)?**
+
+To answer this question we instrumented one event stream in Firestore:
+
+- **`filter_usage_events`** → an event every time a user applies a filter in search/browse.  
+  **Fields:** `userId`, `timestamp`, `filter_used` (e.g., `price`, `category`), `sessionId`.
+
+**Active users (baseline / denominator)**  
+We divide by **active users in the same window**, defined as the **distinct `userId` values found in the `start-time` collection** (i.e., users who launched the app during the window). This is what’s implemented today.
+
+**Endpoint**
+
+```
+GET /filter_usage_share?window=7d|30d|6m|all
+```
+
+- `window` (default `6m`) trims both the baseline (`start-time`) and `filter_usage_events` by `timestamp`.
+
+**Output (row-based, Power BI friendly)**
+
+Each row contains:
+
+- `filter` — filter name (e.g., `price`, `category`, or `any_filter`)
+- `users` — unique users who used that filter in the window
+- `active_users` — total active users in the window (from `start-time`)
+- `percentage` — `users / active_users * 100`
+
+We also return a row for **`any_filter`** (users who applied at least one filter) to show overall adoption.
+
+**Example response**
+
+```json
+[
+  {"filter":"price","users":42,"active_users":200,"percentage":21.0},
+  {"filter":"category","users":30,"active_users":200,"percentage":15.0},
+  {"filter":"any_filter","users":60,"active_users":200,"percentage":30.0}
+]
+```
+
+**Visualizations in Power BI**
+
+- **Bar chart:** `filter` on X-axis, `percentage` on Y-axis (adoption by filter type).
+- **Table:** columns `filter`, `users`, `active_users`, `percentage` to show raw counts and the computed percentage.
+
+---
+
 # Architectural Design
 ## Domain Model
 <img width="1994" height="1457" alt="image" src="https://github.com/user-attachments/assets/e9dd00ff-00df-4e4a-86e7-2088f1418057" />
