@@ -79,6 +79,9 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 <img width="1994" height="1457" alt="image" src="https://github.com/user-attachments/assets/e9dd00ff-00df-4e4a-86e7-2088f1418057" />
 
 ## Firebase Collections
+
+<img width="1457" height="1994" alt="image" src="https://github.com/user-attachments/assets/36fb0d75-ca41-4ad6-b9e3-8994d2ae1aeb" />
+
 ---
 ## Deployment Diagram
 
