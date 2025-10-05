@@ -80,7 +80,7 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 
 ## Firebase Collections
 
-<img width="1457" height="1994" alt="image" src="https://github.com/user-attachments/assets/36fb0d75-ca41-4ad6-b9e3-8994d2ae1aeb" />
+<img width="473" height="676" alt="image" src="https://github.com/user-attachments/assets/d0881236-59e8-4b5d-a2f7-d6405f3f0d0e" />
 
 ---
 ## Deployment Diagram
