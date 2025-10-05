@@ -87,27 +87,17 @@ This question is classified as **Type 5** because it leverages **aggregated inte
 
 **Type 1: In average, how long does the app take to launch?**
 
-To answer this question, we instrumented app launch telemetry captured at the application entry point in `main.dart`. A timestamp is recorded at the very start of `main()`, and a second timestamp is captured after the first frame renders (using `WidgetsBinding.instance.addPostFrameCallback`). The difference between these timestamps yields `launchDurationMs`, which is logged to a Firestore collection called `start-time` along with metadata such as `userId`, `sessionId`, `appVersion`, `deviceInfo` (platform, model, OS version), and `timestamp`.
+To answer this question, we track the app's launch time by recording a timestamp when the app starts (in `main.dart`) and another one after the first screen fully renders. The difference gives us the launch duration in milliseconds, which we store in a Firestore collection called `start-time` along with basic info like userId, sessionId, and timestamp.
 
-Our Analytics API (developed in FastAPI) retrieves the `start-time` collection and filters by time window (7 days, 30 days, or all-time) and optionally by platform (Android, iOS, Web). All `launchDurationMs` values are aggregated to compute:
+Our Analytics API (built with FastAPI by the analytics team) queries this collection and calculates the average launch time. The `/average_start_time` endpoint accepts a time filter—either 7 days, 30 days, or all-time—and returns the average launch time in milliseconds for that period.
 
-- **Average launch time** (mean of all recorded durations).
-- **Min/Max launch time** (to detect outliers).
-- **Total launches** (number of events).
-- **Platform breakdown** (average launch time and launch count per platform).
+In Power BI, we visualize this with a simple bar chart showing the average launch time for each time window (7d, 30d, all-time), making it easy to see if the app is getting faster or slower over time.
 
-Results are exposed via the `/average_start_time` endpoint and visualized in Power BI with:
+This is a Type 1 question because it measures technical performance:
 
-- A KPI card showing overall average launch time in milliseconds.
-- A table comparing `averageLaunchTimeMs` and `launchCount` across platforms (Android, iOS, Web).
-- A line chart tracking average launch time over time to identify performance regressions across app versions.
-
-This is a Type 1 question because it measures technical performance through objective telemetry, focusing on the app's average launch time to assess efficiency and user experience:
-
-- **For developers**: identifies performance bottlenecks and tracks improvements after code optimizations or build changes.
-- **For QA & product teams**: establishes baseline performance metrics and helps set SLAs for acceptable launch times.
-- **For internal analytics**: provides a repeatable KPI trackable over time, across devices, and between releases to ensure consistent app responsiveness.
-
+- **For developers**: helps spot if a new update made the app slower and needs optimization.
+- **For product teams**: sets a baseline for acceptable performance and user experience.
+- **For analytics**: creates a simple metric we can track over time to ensure the app stays fast.
 ---
 
 # Architectural Design
