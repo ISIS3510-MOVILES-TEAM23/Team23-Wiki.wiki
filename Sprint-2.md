@@ -146,6 +146,11 @@ The Model layer (purple) encapsulates the app’s domain logic and data access. 
 
 Finally, external services (dark blue) represent the infrastructure the repositories talk to. Authentication flows through Firebase Auth; user, product, post, category, and chat data are stored in Firebase Firestore; media assets are stored in Firebase Storage. This directional dependency—View → ViewModel → Use Case → Repository → External Service is enforced throughout the code, preserving separation of concerns, improving testability, and allowing features to evolve independently.
 
+### Flutter
+<img width="1000" height="arquitectura_mvvm" alt="arquitectura_mvvm" src="https://github.com/user-attachments/assets/99f31f2b-9eaf-4153-925b-8a5b9b3b4494" />
+
+## Design Patterns
+
 ### Kotlin
 #### Repository
 <img width="388" height="624" alt="Diagrama en blanco - Patterns" src="https://github.com/user-attachments/assets/a227453e-e05f-414f-abea-23420d57abd9" />
