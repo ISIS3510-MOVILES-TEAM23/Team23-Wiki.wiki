@@ -382,7 +382,7 @@ For external services, we integrated a recommendation system that uses recorded 
 
 # Link to releases
 
-[Group 23 Flutter]()
+[Group 23 Flutter](http://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Flutter/releases/tag/2.0.0)
 
 [Group 23 Kotlin](https://github.com/ISIS3510-MOVILES-TEAM23/Team-23-Kotlin/releases/tag/v.2.0.0)
 
