@@ -366,3 +366,12 @@ For external services, we integrated a recommendation system that uses recorded 
 # Ethics Video
 
 [Video Here](https://uniandes-my.sharepoint.com/:v:/g/personal/n_casasi_uniandes_edu_co/EWtsAfPGSYxBgs0gIiXpdrcBYXH1tcjM44ijdCXqiuRvGQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=VsE7dy)
+
+# Link to releases
+
+[Group 23 Flutter]()
+
+[Group 23 Kotlin]()
+
+
+
