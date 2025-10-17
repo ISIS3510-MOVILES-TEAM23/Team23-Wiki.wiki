@@ -5,7 +5,7 @@
 > This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths, with this we can check which of the 2 tools we should up first (upper) the home feed.
 
 
-**Type 4: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
+**Type 3: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 > This is a type 3 question because estimate viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
 
 **Type 5: What category of products are the most searched for?**
@@ -55,7 +55,7 @@ This is a **Type 2** question because it measures user behavior to explain **how
 
 ---
 
-**Type 4: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
+**Type 3: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
 To answer this question, we instrumented the app to log product interactions through the product_click_events collection in Firestore. Each time a user views the detail screen of a product (i.e., when the product is clicked), an event is stored. This event includes metadata such as the productId, timestamp, and the corresponding category name.
 
 The backend API exposes an endpoint /clicks_by_category, which aggregates these events by category. Events can be filtered by a time window (last 7 days, last 30 days, or all-time). After filtering, the backend groups the events by category using a pandas DataFrame, counting how many clicks each category received. The final result is a JSON array showing click counts per category.
@@ -65,9 +65,7 @@ This allows us to directly quantify how many users are interacting with products
 * How visible and attractive these listings are to users
 * The potential viability of launching an "Official Store" feature for university clubs
 
-This question is classified as Type 5 because it uses internal behavioral data (click logs) to create external value:
-For users: High click-through rates suggest interest, which could justify personalizing the app by featuring these items more prominently (Type 2 usage).
-For student clubs: Aggregated engagement data can help pitch a more scalable and official marketplace space (Type 4 implications).
+This question is classified as Type 3 question because it estimates viability of a new functionality for clubs and analyzes current interest to decide investment in a new feature development.
 For the product team: This serves as a validation point for exploring a dedicated "Official Store" feature, potentially monetizable or brand-enhancing.
 
 ---
