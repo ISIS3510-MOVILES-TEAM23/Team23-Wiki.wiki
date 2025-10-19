@@ -1,8 +1,8 @@
 # Implemented Business Questions
 
-**Type 2: How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
+**Type 5: How many users find the product they want (by click the publication) through the search bar vs. browsing categories?**
 
-> This is a type 2 question because compare efficiency of key interaction methods and directly improves user experience by reducing friction in the search process and optimizing navigation paths, with this we can check which of the 2 tools we should up first (upper) the home feed.
+> This is a type 5(*) question because it supports a product decision and personalized experience at the same time: it is type 3 since it compares two features (search vs. categories) to decide which one should be prioritized in the Home feed, and it is type 2 because it uses users’ click behavior (product_click_events by source) to recommend and adapt the interface per user, reducing friction and optimizing navigation paths.
 
 
 **Type 3: How many clicks do university club items receive, and what is the potential for an "official store" feature?**
