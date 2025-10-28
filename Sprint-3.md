@@ -102,6 +102,101 @@ A **local file** was chosen over alternatives because the data volume is small a
 
 # Multi-threading/concurrency strategy
 ## Kotlin
+
+The Kotlin app uses **two concurrency strategies** — **multithreading** and **coroutines**.
+Coroutines are lightweight blocks of code that can run concurrently, allowing asynchronous execution without blocking the main thread. Unlike traditional threads, coroutines are **not bound to any specific thread**, which means they can be **suspended** and **resumed** on different threads as needed.
+
+Android’s coroutine framework provides three main thread contexts (dispatchers) where coroutines can be executed:
+
+* **Main:** handles UI updates and user interactions.
+* **IO:** optimized for network calls, file operations, or database access.
+* **Default:** used for CPU-intensive or long-running tasks.
+
+By switching between these contexts using the `Dispatchers` class (e.g., `Dispatchers.Main`, `Dispatchers.IO`), the app can perform heavy or blocking operations in background threads while keeping the UI thread responsive. This combination of **structured concurrency** and **thread-based parallelism** allows the application to **maximize performance, prevent ANRs (Application Not Responding)**, and maintain a smooth user experience.
+
+In the following image, the `startAsServer` function creates a **manual thread** using the `Thread` class to handle Bluetooth connections in the background.
+This prevents the blocking operation `serverSocket.accept()` from freezing the main thread while it waits for an incoming connection.
+
+```kotlin
+override suspend fun startAsServer(): Result<Unit> = suspendCancellableCoroutine { continuation ->
+    Thread {
+        try {
+            _bluetoothState.value = BluetoothState.CONNECTING
+            serverSocket = bluetoothAdapter?.listenUsingRfcommWithServiceRecord(SERVICE_NAME, APP_UUID)
+            val socket = serverSocket?.accept() // blocking operation
+            socket?.let {
+                connectedSocket = it
+                _bluetoothState.value = BluetoothState.CONNECTED
+                startMessageListener(it)
+                continuation.resume(Result.success(Unit))
+            }
+        } catch (e: IOException) {
+            continuation.resume(Result.failure(e))
+        }
+    }.start()
+}
+```
+
+This implementation uses **multithreading** explicitly to separate the Bluetooth connection logic from the main UI thread, ensuring the app remains responsive while the socket waits for a peer device.
+
+In the following image, the `getCurrentLocation` function uses a **suspending coroutine** via `suspendCancellableCoroutine` to obtain the user’s location asynchronously.
+This allows the function to wait for the Google Play Services callback without blocking the current thread.
+
+```kotlin
+@SuppressLint("MissingPermission")
+override suspend fun getCurrentLocation(): Location? = suspendCancellableCoroutine { cont ->
+    fusedLocationClient.lastLocation
+        .addOnSuccessListener { location ->
+            cont.resume(location)
+        }
+        .addOnFailureListener {
+            cont.resume(null)
+        }
+}
+```
+
+Here, the coroutine is **suspended** while the system retrieves the GPS data on a separate thread.
+Once the result is ready, the coroutine **resumes automatically**, continuing execution on the original dispatcher (usually the Main thread).
+
+In the following image, the `loadChat` function uses the **`viewModelScope.launch`** builder to start a coroutine.
+The coroutine performs multiple Firestore network calls asynchronously using `.await()`, which suspends execution without blocking.
+
+```kotlin
+fun loadChat(chatId: String) {
+    viewModelScope.launch {
+        _state.value = _state.value.copy(isLoading = true)
+
+        val chatDoc = firestore.collection("chats").document(chatId).get().await()
+        val peerDoc = firestore.collection("users").document(peerId).get().await()
+        val productDoc = firestore.collection("posts").document(productId).get().await()
+
+        _state.value = _state.value.copy(isLoading = false)
+    }
+}
+```
+
+All these coroutines are **tied to the lifecycle of the ViewModel** through `viewModelScope`, which ensures that they are automatically cancelled when the ViewModel is cleared — preventing memory leaks and unnecessary background work.
+
+In the following image, the `listenToMessages` function sets up a **real-time listener** using Firestore’s asynchronous callback API.
+This function runs concurrently with other app operations, updating the chat UI whenever new messages arrive.
+
+```kotlin
+private fun listenToMessages(chatId: String) {
+    firestore.collection("chats")
+        .document(chatId)
+        .collection("messages")
+        .orderBy("sent_at")
+        .addSnapshotListener { snapshot, e ->
+            val messages = snapshot?.documents?.map { ... } ?: emptyList()
+            _state.value = _state.value.copy(messages = messages)
+        }
+}
+```
+
+This demonstrates **reactive concurrency**, where external data changes (from Firestore) trigger UI updates without manual thread management.
+
+
+
 ## Flutter
 
 # Caching Strategy
