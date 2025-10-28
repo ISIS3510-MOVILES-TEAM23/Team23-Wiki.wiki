@@ -42,6 +42,15 @@ Storage Type | Local file storage (/files/draft_post.json)
 Stored Data Type | Post metadata (title, description, price, category ID/name, image URIs)
 Rationale | Creating a post requires network access to store data and upload images. To prevent data loss during offline conditions, the app caches the entire post locally and synchronizes it later when connectivity is detected. This ensures a seamless user experience and maintains data consistency without requiring manual re-entry.
 
+### Chat Screen
+Event Description | The user sends a message while being offline or with unstable internet.
+-- | --
+System Response | The message is temporarily stored in Firestore’s local cache and displayed immediately in the chat with the label “🕓 Sending…”. When connectivity is restored, Firestore automatically synchronizes the pending message with the server, and the message state updates to “✔ Sent” in real time.
+Possible Antipatterns | #3 Non-Informative Message, #5 No Result Feedback
+Caching + Retrieving Strategy | Network-first with Firestore’s built-in offline persistence. Messages are first written to the local cache and then synced to the cloud when available, with live updates provided via snapshot listeners.
+Storage Type | Firestore local cache (persistent storage handled by the SDK).
+Stored Data Type | Message content (content, sender_id, sent_at, read status).
+Rationale | Chat communication requires real-time responsiveness even under intermittent connectivity. By leveraging Firestore’s local writes and metadata (hasPendingWrites), the app provides immediate visual feedback and automatically updates delivery status when the network returns — preventing confusion or silent failures and avoiding antipattern #3 (generic or missing feedback).
 
 ## Flutter
 
