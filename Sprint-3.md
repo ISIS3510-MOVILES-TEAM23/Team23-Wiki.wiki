@@ -52,6 +52,17 @@ Storage Type | Firestore local cache (persistent storage handled by the SDK).
 Stored Data Type | Message content (content, sender_id, sent_at, read status).
 Rationale | Chat communication requires real-time responsiveness even under intermittent connectivity. By leveraging Firestore’s local writes and metadata (hasPendingWrites), the app provides immediate visual feedback and automatically updates delivery status when the network returns — preventing confusion or silent failures and avoiding antipattern #3 (generic or missing feedback).
 
+### **ChatList Screen**
+
+Event Description | The user opens the chat list for the first time while offline. Firestore has no cached conversations, resulting in an empty UI.
+-- | --
+System Response | Instead of showing a blank screen, the app now displays a friendly placeholder with a chat icon and a message: “No messages yet. Your conversations will appear here once you start chatting.” This gives visual feedback while maintaining layout structure.
+Possible Antipatterns | #3 Non-Informative Message, #5 No Result Feedback
+Caching + Retrieving Strategy | Firestore local persistence automatically caches chat documents once loaded online. If no cache exists, fallback UI placeholder is shown.
+Storage Type | Firestore local cache (for chat summaries).
+Rationale | The placeholder provides clear context to the user instead of an empty screen, preventing confusion and creating a polished, friendly offline experience.
+
+
 ### **Home Screen**
 Event Description | The user loses internet while browsing the home feed.
 -- | --
