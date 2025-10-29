@@ -59,6 +59,7 @@ What is saved? | Why is it saved? | Where is it saved?
 -- | -- | --
 Draft posts (title, description, price, category, and image URIs) | To prevent data loss when users create a post without internet connection, allowing automatic upload once connectivity is restored. | Local file storage as a JSON file (/data/data/com.example.team_23_kotlin/files/draft_post.json)
 Recent search queries entered in the search bar | To improve user experience by showing quick suggestions and letting users re-access previous searches easily. | SharedPreferences under a key like "recent_searches"
+Logged-in user profile (uid, email, display name, photo URL, verification flag) | Mantener la sesión activa y reutilizar datos básicos sin depender de la red en cada arranque. | SharedPreferences user_session_prefs gestionado por UserSessionStorage
 
 ## Kotlin
 In **Mercandes**, a lightweight **local file storage** strategy is used to save post drafts when the user attempts to create a post without an internet connection. This ensures that all post data — including title, description, price, category, and image URIs — is safely preserved and later synchronized automatically once connectivity is restored.
@@ -106,6 +107,52 @@ fun syncDraftIfNeeded(context: Context) {
 The draft file (`draft_post.json`) is stored in the app’s **internal storage directory** (`/data/data/com.example.team_23_kotlin/files/`), ensuring security and privacy since only the app can access it. JSON serialization allows flexible handling of structured data like lists and text fields without needing a full local database.
 
 A **local file** was chosen over alternatives because the data volume is small and temporary, and the goal is resilience rather than persistence. This design ensures that even in offline conditions, users never lose progress when creating posts, reinforcing trust and continuity in the marketplace experience.
+
+----
+
+## Session Storage Strategy
+
+In **Mercandes** we rely on a lightweight **SharedPreferences-based storage** to persist the signed-in user after a successful login. This lets the app restore the session and jump straight into Home even if it restarts without connectivity.
+
+### Key Components
+
+- **`UserSessionStorage`** encapsulates persistence duties. It exposes `save`, `get`, and `clear`, and logs every operation to Logcat so the flow can be verified quickly during development.
+- **`LoginAuthViewModel`** governs the session lifecycle: it keeps the user only when the email is verified, clears the data otherwise, and logs that the user has been stored locally.
+
+```24:34:app/src/main/java/com/example/team_23_kotlin/data/local/UserSessionStorage.kt
+fun save(user: StoredUser) {
+    prefs.edit()
+        .putString(KEY_UID, user.uid)
+        .putString(KEY_EMAIL, user.email)
+        .putString(KEY_DISPLAY_NAME, user.displayName)
+        .putString(KEY_PHOTO_URL, user.photoUrl)
+        .putBoolean(KEY_IS_EMAIL_VERIFIED, user.isEmailVerified)
+        .apply()
+    Log.d(TAG, "Sesión guardada para uid=${user.uid}, email=${user.email}")
+}
+```
+
+```53:61:app/src/main/java/com/example/team_23_kotlin/presentation/auth/LoginAuthViewModel.kt
+userSessionStorage.save(
+    StoredUser(
+        uid = user.uid,
+        email = user.email,
+        displayName = user.displayName,
+        photoUrl = user.photoUrl?.toString(),
+        isEmailVerified = user.isEmailVerified
+    )
+)
+Log.d(TAG, "Usuario persistido localmente con uid=${user.uid}")
+```
+
+### Data Scope & Location
+
+- **What we store:** `uid`, email, display name, photo URL, and the email-verification flag.
+- **Where it lives:** the `SharedPreferences` file named `user_session_prefs`, under the app’s internal directory (`/data/data/com.example.team_23_kotlin/shared_prefs/` on a device).
+- **Why SharedPreferences:** the payload is tiny, requires instant and secure access, and must survive app restarts without needing a full database.
+
+With this setup, the session is rehydrated on app launch, log statements confirm the status, and the marketplace experience remains smooth even when offline.
+
 
 ## Flutter
 
