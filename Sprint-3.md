@@ -92,6 +92,14 @@ Storage Type | `SharedPreferences` (`posts_cache_storage`)
 Stored Data Type | Full `PostEntity` (copy, media, pricing, category, pickup info, sellerId) and seller display name.
 Rationale | Guarantees the product view remains accessible and informative offline, while automatically reconciling with Firestore when connectivity returns.
 
+Event Description | The user opens a product’s details while offline. The map section attempts to fetch location data from Google Directions API and fails silently, leaving the UI stuck on “Loading map…”.
+-- | --
+System Response | The screen now detects offline mode with NetworkUtils. If no connection is available, it shows a friendly placeholder (“No internet connection. Map unavailable.”) and disables the “Open in Google Maps” button until connectivity is restored.
+Possible Antipatterns | #2 Silent Failure, #4 Unresponsive External Services
+Caching + Retrieving Strategy | No map cache used — relies on online APIs. Offline fallback handled visually with placeholder and disabled interaction.
+Storage Type | None (temporary network state check).
+Rationale | Prevents confusion by clarifying why the map isn’t available and avoiding non-functional buttons. Improves resilience and user trust during offline states.
+
 ### **Categories Screen**
 Event Description | The user searches for items from the categories screen while offline.
 -- | --
