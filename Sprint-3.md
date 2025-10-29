@@ -92,6 +92,15 @@ Storage Type | Firestore built-in local persistence (automatically enabled by SD
 Stored Data Type | User profile document (name, email, photoUrl, major, role, products).
 Rationale | On first launch, there’s no cached data available. Instead of showing a technical Firebase error, the app informs the user clearly and provides a simple action (“Retry”) to recover once connectivity returns. This ensures transparency, prevents confusion, and avoids the blocked or broken experience typical of antipattern #1 and #3.
 
+Event Description | The user opens the profile screen while offline. Firestore successfully loads cached product data, but some product images cannot be retrieved because they were never downloaded or cached by Coil.
+-- | --
+System Response | The app displays all text-based information (name, role, major, and product titles) instantly from Firestore’s local cache. For images that are unavailable, a visual placeholder (ic_placeholder) is shown instead of leaving blank or broken spaces. When the device reconnects, Coil automatically loads and replaces the placeholders with the actual images.
+Possible Antipatterns | #4 Lost Content, #5 No Result Feedback
+Caching + Retrieving Strategy | Firestore local persistence for structured data, combined with Coil’s automatic memory/disk cache for images and placeholder fallback for missing resources.
+Storage Type | Firestore built-in cache + Coil memory/disk cache for images.
+Stored Data Type | User data (name, email, major, etc.) and product metadata (title, price, imageUrl references).
+Rationale | Even under offline conditions, the UI remains consistent and informative. By displaying a default placeholder image, the system avoids the “Lost Content” antipattern and preserves layout stability. This creates a smoother offline experience while ensuring visual feedback and preventing broken UI elements.
+
 ## Flutter
 
 ## Login Screen
