@@ -52,6 +52,36 @@ Storage Type | Firestore local cache (persistent storage handled by the SDK).
 Stored Data Type | Message content (content, sender_id, sent_at, read status).
 Rationale | Chat communication requires real-time responsiveness even under intermittent connectivity. By leveraging Firestore’s local writes and metadata (hasPendingWrites), the app provides immediate visual feedback and automatically updates delivery status when the network returns — preventing confusion or silent failures and avoiding antipattern #3 (generic or missing feedback).
 
+### **Home Screen**
+Event Description | The user loses internet while browsing the home feed.
+-- | --
+System Response | A snackbar informs “Connection lost. Showing saved posts.” The UI displays cached posts. When connectivity returns, another snackbar announces the refresh and the ViewModel pulls the latest data from Firestore.
+Possible Antipatterns | #2 Silent Data Loss, #5 No Result Feedback
+Caching + Retrieving Strategy | Persist the feed snapshot (active + recent posts) in `SharedPreferences`; on network failure fall back to that snapshot, and replace it after a successful fetch.
+Storage Type | `SharedPreferences` (`posts_cache_storage`)
+Stored Data Type | `PostEntity` list (id, title, description, price, images, pickup details, seller info).
+Rationale | Keeps the feed usable offline and clearly communicates connectivity changes, preventing empty states or silent stale data.
+
+### **Product Screen**
+Event Description | The user opens a previously viewed product detail without internet.
+-- | --
+System Response | The detail loads fully from the local cache (including seller name). Once the connection is back, the repository refreshes the Firestore data and overwrites the cached entry.
+Possible Antipatterns | #4 Lack of Offline Handling, #5 No Result Feedback
+Caching + Retrieving Strategy | Store each `PostEntity` detail (plus cached seller name) after every successful fetch and reuse it on errors or offline states.
+Storage Type | `SharedPreferences` (`posts_cache_storage`)
+Stored Data Type | Full `PostEntity` (copy, media, pricing, category, pickup info, sellerId) and seller display name.
+Rationale | Guarantees the product view remains accessible and informative offline, while automatically reconciling with Firestore when connectivity returns.
+
+### **Categories Screen**
+Event Description | The user searches for items from the categories screen while offline.
+-- | --
+System Response | The app relies on the cached post list to filter and present results locally. When the network recovers, subsequent searches hit Firestore again.
+Possible Antipatterns | #3 Non-Informative Message, #4 Lack of Offline Handling
+Caching + Retrieving Strategy | Share the home feed cache (active/new posts) and perform client-side filtering whenever remote queries fail.
+Storage Type | `SharedPreferences` (`posts_cache_storage`)
+Stored Data Type | Cached `PostEntity` list with all fields required for search and display.
+Rationale | Prevents empty or broken search results during outages and reuses already downloaded data to maintain continuity.
+
 ## Flutter
 
 # Local Storage Strategy
