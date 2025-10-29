@@ -101,6 +101,17 @@ Storage Type | Firestore built-in cache + Coil memory/disk cache for images.
 Stored Data Type | User data (name, email, major, etc.) and product metadata (title, price, imageUrl references).
 Rationale | Even under offline conditions, the UI remains consistent and informative. By displaying a default placeholder image, the system avoids the “Lost Content” antipattern and preserves layout stability. This creates a smoother offline experience while ensuring visual feedback and preventing broken UI elements.
 
+### **Edit Profile Screen**
+
+Event Description | The user edits their profile and tries to save changes while offline. Firestore cannot be reached, so the app would normally remain stuck in a loading state.
+-- | --
+System Response | Before sending the update request, the app checks for network availability. If no connection is detected, it cancels the operation immediately and shows a friendly message — “No internet connection. Try again when you're online.” The loading spinner stops automatically, and the user can tap Save Changes again once connectivity is restored.
+Possible Antipatterns | #1 Blocked App, #3 Non-Informative Message
+Caching + Retrieving Strategy | Network-first approach with offline validation before writes. The update is only sent when an active internet connection is confirmed.
+Storage Type | Firestore (remote write only; no local cache needed for profile updates).
+Rationale | This design prevents the user interface from freezing due to network loss. By providing clear, human-readable feedback and allowing reattempts via the existing “Save Changes” button, the app stays responsive, transparent, and avoids user frustration.
+
+
 ## Flutter
 
 ## Login Screen
