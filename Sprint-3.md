@@ -42,7 +42,7 @@ Storage Type | Local file storage (/files/draft_post.json)
 Stored Data Type | Post metadata (title, description, price, category ID/name, image URIs)
 Rationale | Creating a post requires network access to store data and upload images. To prevent data loss during offline conditions, the app caches the entire post locally and synchronizes it later when connectivity is detected. This ensures a seamless user experience and maintains data consistency without requiring manual re-entry.
 
-### Chat Screen
+### **Chat Screen**
 Event Description | The user sends a message while being offline or with unstable internet.
 -- | --
 System Response | The message is temporarily stored in Firestore’s local cache and displayed immediately in the chat with the label “🕓 Sending…”. When connectivity is restored, Firestore automatically synchronizes the pending message with the server, and the message state updates to “✔ Sent” in real time.
@@ -81,6 +81,16 @@ Caching + Retrieving Strategy | Share the home feed cache (active/new posts) and
 Storage Type | `SharedPreferences` (`posts_cache_storage`)
 Stored Data Type | Cached `PostEntity` list with all fields required for search and display.
 Rationale | Prevents empty or broken search results during outages and reuses already downloaded data to maintain continuity.
+
+### **Profile Screen**
+Event Description | The user opens the profile screen for the first time without an internet connection. Since the user’s data has never been loaded before, Firestore has no cached document to display.
+-- | --
+System Response | The app detects the connectivity issue and shows a friendly message: “You’re offline. Connect to the internet to load your profile.” It also displays a “Retry” button that lets the user try again once connectivity is restored. When the device reconnects, pressing Retry triggers a new Firestore fetch and loads the profile normally.
+Possible Antipatterns | #1 Blocked App (frozen loading), #3 Non-Informative Message (technical error), #5 No Result Feedback (no visible action after failure)
+Caching + Retrieving Strategy | Network-only first access, with a fallback offline UI. Firestore will automatically cache the data once successfully loaded, enabling future offline access.
+Storage Type | Firestore built-in local persistence (automatically enabled by SDK).
+Stored Data Type | User profile document (name, email, photoUrl, major, role, products).
+Rationale | On first launch, there’s no cached data available. Instead of showing a technical Firebase error, the app informs the user clearly and provides a simple action (“Retry”) to recover once connectivity returns. This ensures transparency, prevents confusion, and avoids the blocked or broken experience typical of antipattern #1 and #3.
 
 ## Flutter
 
