@@ -20,7 +20,23 @@
 
 
 # Implemented Business Questions
+
 **Type 2: How can the app help users stay updated when new items are added to their favorite category?**
+
+To answer this question, we implemented a real-time notification system using **Firebase Cloud Functions** and **Firebase Cloud Messaging (FCM)**.
+Every time a new product document is created in the `posts` collection, a Cloud Function is automatically triggered. This function retrieves the product’s metadata —specifically its `category_name`, `title`, `description`, and `images`— and sends a push notification to all users subscribed to that category topic (e.g., `"furniture"`, `"bikes"`, `"books"`).
+
+On the client side, the Android app registers the user’s **FCM token** and saves it under the `users` collection in Firestore. When users open the app, they are automatically subscribed to their **most viewed or favorite category**, ensuring that notifications remain relevant to their interests.
+
+When a new post is published, the Cloud Function sends a structured payload containing the product title, category, short description, image, and the `postId`. The app’s `MyFirebaseMessagingService` intercepts this payload, builds a **high-priority heads-up notification** using `NotificationCompat` with `IMPORTANCE_HIGH`, and displays it immediately to the user. If the user taps on the notification, the app launches directly into the corresponding product detail screen, thanks to the `postId` included in the message data.
+
+This question is classified as **Type 2** because it focuses on how user-facing mechanisms (notifications) can drive **behavioral engagement** and enhance user experience in real time:
+
+* **For users:** ensures they stay informed about new items in categories they care about, improving perceived app usefulness and retention.
+* **For product teams:** demonstrates how real-time updates can re-engage inactive users and encourage exploration of new listings.
+* **For analytics:** establishes the foundation for tracking notification performance (delivery, open, and interaction rates) to evaluate communication effectiveness.
+
+---
 
 **Type 1: How many times and when does the app crash across different sessions and devices?**
 
