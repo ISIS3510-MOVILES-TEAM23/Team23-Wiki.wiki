@@ -8,16 +8,11 @@
 1. A **home recommendations section** highlights products the user might like based on past clicks and category interactions.
 1. **Firebase Firestore** persists users, posts, analytics events, and other app data used to list, filter, and locate items.
 1. **Firebase Storage** hosts the images for product listings and user profiles.
-1. 
-1. 
 
 
 
 ### Sprint 3
-1. 
-1. 
-1. 
-
+1. Notification When a New Product is Posted (to the ones who most like thatcategory)
 
 # Implemented Business Questions
 
