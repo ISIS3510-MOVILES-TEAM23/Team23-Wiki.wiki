@@ -20,7 +20,7 @@
 
 
 # Implemented Business Questions
-**Type 2: How does sending a notification when a new item is published in a user’s frequently searched category impact the rate of product views and purchases?**
+**Type 2: How can the app help users stay updated when new items are added to their favorite category?**
 
 **How many times and when does the app crash across different sessions and devices?**
 
