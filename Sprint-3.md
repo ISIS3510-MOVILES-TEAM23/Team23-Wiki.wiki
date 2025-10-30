@@ -610,6 +610,79 @@ This demonstrates **reactive concurrency**, where external data changes (from Fi
 
 # Caching Strategy
 ## Kotlin
+
+We implemented a **two-layer cache** for posts to guarantee fast UI responses and reliable offline support:
+
+- **Layer 1 – In-Memory LRU (`PostsMemoryCache`)**  
+  Uses `android.util.LruCache` to retain:
+  - recent post lists (`listsCache`, capacity 6 entries, size based on list length),
+  - individual post details (`detailsCache`, 32 entries),
+  - seller names (`userNamesCache`, 32 entries).  
+  Whenever a fresh list arrives, we push it into the list cache and also pre-fill the detail cache with every item.
+
+  ```kotlin
+  // app/src/main/java/com/example/team_23_kotlin/data/local/PostsMemoryCache.kt
+  class PostsMemoryCache(
+      postsMaxEntries: Int = 6,
+      detailsMaxEntries: Int = 32,
+      userNamesMaxEntries: Int = 32
+  ) {
+      private val listsCache = object : LruCache<String, List<PostEntity>>(postsMaxEntries) {
+          override fun sizeOf(key: String, value: List<PostEntity>) = value.size.coerceAtLeast(1)
+      }
+      private val detailsCache = object : LruCache<String, PostEntity>(detailsMaxEntries) {
+          override fun sizeOf(key: String, value: PostEntity) = 1
+      }
+      private val userNamesCache = object : LruCache<String, String>(userNamesMaxEntries) {
+          override fun sizeOf(key: String, value: String) = 1
+      }
+
+      fun putList(key: String, posts: List<PostEntity>) {
+          listsCache.put(key, posts)
+          posts.forEach { putDetail(it) }
+      }
+
+      fun getList(key: String): List<PostEntity>? = listsCache.get(key)
+      fun putDetail(post: PostEntity) = detailsCache.put(post.id, post)
+      fun getDetail(id: String): PostEntity? = detailsCache.get(id)
+      fun putUserName(userId: String, name: String) = userNamesCache.put(userId, name)
+      fun getUserName(userId: String): String? = userNamesCache.get(userId)
+  }
+  ```
+
+- **Layer 2 – Persistent Storage (`PostsCacheStorage`)**  
+  Serializes every list and detail as JSON inside dedicated `SharedPreferences`. This makes snapshots survive app restarts and act as the offline source of truth when the device boots without internet.
+
+- **Repository Integration (`FirestorePostsRepository`)**  
+  Each repository method chooses the data source dynamically:
+  1. If `isOnline()` reports `false`, it returns the hottest copy in the LRU, and if that’s empty, the persisted JSON.
+  2. If online, it forces a `Source.SERVER` fetch (bypassing Firestore’s built-in cache), updates both layers, and hands the data to the UI.
+  3. Searches are also cached per query (`search_<lowercaseQuery>`), so repeated offline searches remain instant.
+
+  ```kotlin
+  // app/src/main/java/com/example/team_23_kotlin/data/posts/FirestorePostsRepository.kt
+  override suspend fun getActivePosts(limit: Int): List<PostEntity> {
+      if (isOnline?.invoke() == false) {
+          memoryCache?.getList(CACHE_KEY_ACTIVE)?.take(limit)?.takeIf { it.isNotEmpty() }?.let { return it }
+          return cache?.loadPosts(CACHE_KEY_ACTIVE)?.take(limit)
+              ?: cache?.loadPosts(CACHE_KEY_NEW)?.take(limit)
+              ?: emptyList()
+      }
+
+      val snapshot = db.collection("posts")
+          .whereEqualTo("status", "active")
+          .limit(limit.toLong())
+          .get(Source.SERVER)
+          .await()
+
+      val posts = snapshot.documents.map { mapToEntity(it) }
+      cache?.savePosts(CACHE_KEY_ACTIVE, posts)
+      memoryCache?.putList(CACHE_KEY_ACTIVE, posts)
+      return posts
+  }
+  ```
+
+
 ## Flutter
 
 # Ethics Video
