@@ -22,11 +22,11 @@
 # Implemented Business Questions
 **Type 2: How can the app help users stay updated when new items are added to their favorite category?**
 
-**How many times and when does the app crash across different sessions and devices?**
+**Type 1: How many times and when does the app crash across different sessions and devices?**
 
-**What is the average time that products remain in a user’s wishlist before being purchased or removed?**
+**Type 2: What is the average time that products remain in a user’s wishlist before being purchased or removed?**
 
-**What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
+**Type 3: What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
 
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 
