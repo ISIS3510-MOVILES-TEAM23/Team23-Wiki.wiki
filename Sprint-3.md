@@ -41,6 +41,9 @@ This question is classified as **Type 2** because it focuses on how user-facing 
 
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 
+**Type 2: How does seller rating impact the average time to sell an item?**
+
+
 # Eventual Connectivity Strategies
 ## Kotlin
 ### **Post Screen**
