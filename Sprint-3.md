@@ -82,7 +82,7 @@ Through this implementation, the app transforms raw search data into meaningful 
 
 ### Login Without Internet Connection
 
-| Aspect | Description |
+| Aspect | The user tries to login wwithout Internet Connection |
 |--------|-------------|
 | **Event Description** | The user wants to log in but has no internet connection. |
 | **System Response** | The system will display a message: "Internet connection required to log in. Please connect and try again." |
@@ -98,7 +98,7 @@ Through this implementation, the app transforms raw search data into meaningful 
 
 ### Register Without Internet Connection
 
-| Aspect | Description |
+| Aspect | The user tries to sign up for the first time without internet connection |
 |--------|-------------|
 | **Event Description** | The user wants to create an account but has no internet connection. |
 | **System Response** | The system will display a message: "Internet connection required to create account. Please connect and try again." |
