@@ -55,6 +55,7 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 
 **Type 3: What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
 
+---
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 **Type 2: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 
@@ -70,6 +71,7 @@ This question is categorized as **Type 2** because it connects user interaction 
 
 Through this implementation, the app transforms raw search data into meaningful behavioral patterns, bridging the gap between **user intent** and **data-driven partnership opportunities**.
 
+---
 
 **Type 2: How does seller rating impact the average time to sell an item?**
 
