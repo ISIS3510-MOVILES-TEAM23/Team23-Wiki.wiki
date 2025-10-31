@@ -57,13 +57,12 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 
 ---
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
-**Type 2: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 
 To answer this question, we implemented an **analytics endpoint** that aggregates and analyzes category search behavior segmented by users’ academic majors. Every time a user searches or selects a category in the app, an event is recorded in the `product_search_events` collection in Firestore. Each event contains metadata such as `userId`, `selectedCategory`, `timestamp`, and —after the recent profile update— the user’s associated `major`.
 
 On the backend, the `/top_categories_by_major` endpoint queries all events from Firestore within a defined time window (e.g., 7, 30 days, or all time) and groups them by `major` and `selectedCategory`. Using **pandas**, the system counts how many times each category was searched per major, identifies the **top three most searched categories** for each one, and stores the results in the SQL cache for efficient retrieval.
 
-This question is categorized as **Type 2** because it connects user interaction data with **behavioral insights** that can guide strategic partnerships and improve user engagement:
+This question is categorized as **Type 4** because it connects user interaction data with **behavioral insights** that can guide strategic partnerships and improve user engagement:
 
 * **For users:** helps the app surface more relevant listings or discounts aligned with their major.
 * **For administrators or partners:** provides actionable intelligence for **targeted collaborations** with campus vendors (e.g., bookstores, tech shops).
