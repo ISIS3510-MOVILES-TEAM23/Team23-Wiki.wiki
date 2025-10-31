@@ -94,7 +94,7 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 | **Rationale** | Since sign-up is a one-time action that requires stable connection to authenticate and save user data securely in Firebase, it's essential that it occurs online. Without internet access, the system avoids caching any credentials to prevent incomplete or failed sign-up attempts. This approach ensures a smooth onboarding process when connectivity is available and maintains security standards. |
 
 
-### **Post Screen**
+## Post Screen
 Event Description | The user tries to create a new post but has no internet connection.
 -- | --
 System Response | The system saves the post as a local draft and shows a message confirming it was stored offline. Once the device reconnects to the internet, the app automatically uploads the pending post to Firestore.
@@ -104,7 +104,7 @@ Storage Type | Local file storage (/files/draft_post.json)
 Stored Data Type | Post metadata (title, description, price, category ID/name, image URIs)
 Rationale | Creating a post requires network access to store data and upload images. To prevent data loss during offline conditions, the app caches the entire post locally and synchronizes it later when connectivity is detected. This ensures a seamless user experience and maintains data consistency without requiring manual re-entry.
 
-### **Chat Screen**
+## Chat Screen
 Event Description | The user sends a message while being offline or with unstable internet.
 -- | --
 System Response | The message is temporarily stored in Firestore’s local cache and displayed immediately in the chat with the label “🕓 Sending…”. When connectivity is restored, Firestore automatically synchronizes the pending message with the server, and the message state updates to “✔ Sent” in real time.
@@ -123,7 +123,7 @@ Storage Type | Firestore cache (subcollection messages).
 Rationale | Prevents confusion when no data is available by showing a clear, friendly visual state. Enhances offline UX without adding redundant retry buttons or breaking real-time synchronization.
 
 
-### **ChatList Screen**
+## ChatList Screen
 
 Event Description | The user opens the chat list for the first time while offline. Firestore has no cached conversations, resulting in an empty UI.
 -- | --
@@ -134,7 +134,7 @@ Storage Type | Firestore local cache (for chat summaries).
 Rationale | The placeholder provides clear context to the user instead of an empty screen, preventing confusion and creating a polished, friendly offline experience.
 
 
-### **Home Screen**
+## Home Screen
 Event Description | The user loses internet while browsing the home feed.
 -- | --
 System Response | A snackbar informs “Connection lost. Showing saved posts.” The UI displays cached posts. When connectivity returns, another snackbar announces the refresh and the ViewModel pulls the latest data from Firestore.
@@ -144,7 +144,7 @@ Storage Type | `SharedPreferences` (`posts_cache_storage`)
 Stored Data Type | `PostEntity` list (id, title, description, price, images, pickup details, seller info).
 Rationale | Keeps the feed usable offline and clearly communicates connectivity changes, preventing empty states or silent stale data.
 
-### **Product Screen**
+## Product Screen
 Event Description | The user opens a previously viewed product detail without internet.
 -- | --
 System Response | The detail loads fully from the local cache (including seller name). Once the connection is back, the repository refreshes the Firestore data and overwrites the cached entry.
@@ -162,7 +162,7 @@ Caching + Retrieving Strategy | No map cache used — relies on online APIs. Off
 Storage Type | None (temporary network state check).
 Rationale | Prevents confusion by clarifying why the map isn’t available and avoiding non-functional buttons. Improves resilience and user trust during offline states.
 
-### **Categories Screen**
+## Categories Screen
 Event Description | The user searches for items from the categories screen while offline.
 -- | --
 System Response | The app relies on the cached post list to filter and present results locally. When the network recovers, subsequent searches hit Firestore again.
@@ -172,7 +172,7 @@ Storage Type | `SharedPreferences` (`posts_cache_storage`)
 Stored Data Type | Cached `PostEntity` list with all fields required for search and display.
 Rationale | Prevents empty or broken search results during outages and reuses already downloaded data to maintain continuity.
 
-### **Profile Screen**
+## Profile Screen
 Event Description | The user opens the profile screen for the first time without an internet connection. Since the user’s data has never been loaded before, Firestore has no cached document to display.
 -- | --
 System Response | The app detects the connectivity issue and shows a friendly message: “You’re offline. Connect to the internet to load your profile.” It also displays a “Retry” button that lets the user try again once connectivity is restored. When the device reconnects, pressing Retry triggers a new Firestore fetch and loads the profile normally.
@@ -191,7 +191,7 @@ Storage Type | Firestore built-in cache + Coil memory/disk cache for images.
 Stored Data Type | User data (name, email, major, etc.) and product metadata (title, price, imageUrl references).
 Rationale | Even under offline conditions, the UI remains consistent and informative. By displaying a default placeholder image, the system avoids the “Lost Content” antipattern and preserves layout stability. This creates a smoother offline experience while ensuring visual feedback and preventing broken UI elements.
 
-### **Edit Profile Screen**
+## Edit Profile Screen
 
 Event Description | The user edits their profile and tries to save changes while offline. Firestore cannot be reached, so the app would normally remain stuck in a loading state.
 -- | --
@@ -201,7 +201,7 @@ Caching + Retrieving Strategy | Network-first approach with offline validation b
 Storage Type | Firestore (remote write only; no local cache needed for profile updates).
 Rationale | This design prevents the user interface from freezing due to network loss. By providing clear, human-readable feedback and allowing reattempts via the existing “Save Changes” button, the app stays responsive, transparent, and avoids user frustration.
 
-### **Sales Screen**
+## Sales Screen
 
 Event Description | The user opens the sales tab while offline.
 -- | --
