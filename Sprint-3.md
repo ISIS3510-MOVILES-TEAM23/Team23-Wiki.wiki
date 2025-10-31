@@ -35,6 +35,22 @@ This question is classified as **Type 2** because it focuses on how user-facing 
 
 **Type 1: How many times and when does the app crash across different sessions and devices?**
 
+To answer this question, we integrated Firebase Crashlytics with BigQuery to automatically collect and analyze crash data from our Android application. Crashlytics records every fatal exception with detailed metadata such as the timestamp, device model, app version, and session ID.
+
+By linking Firebase to BigQuery, we created a dataset (firebase_crashlytics) that stores daily export tables (events_YYYYMMDD). Through SQL queries, we can aggregate the number of crashes per day, per device, and per app version, identifying when and how often crashes occur.
+
+This integration allows us to:
+
+Quantify the total number of crashes over time.
+
+Detect patterns across different sessions and device models.
+
+Monitor app stability and prioritize fixes based on affected users or versions.
+
+Even if the first dataset was still synchronizing, the designed pipeline correctly establishes the data flow: Firebase → BigQuery → FastAPI analytics endpoint. Once Crashlytics exports the first event tables, our /crashlytics_summary endpoint will automatically generate aggregated crash reports in JSON format, providing actionable insights for reliability analysis.
+
+---
+
 **Type 2: What is the average time that products remain in a user’s wishlist before being purchased or removed?**
 
 **Type 3: What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
