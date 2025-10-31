@@ -62,6 +62,38 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 
 # Eventual Connectivity Strategies
 ## Kotlin
+
+## Login Screen
+
+### Login Without Internet Connection
+
+| Aspect | Description |
+|--------|-------------|
+| **Event Description** | The user wants to log in but has no internet connection. |
+| **System Response** | The system will display a message: "Internet connection required to log in. Please connect and try again." Login button is disabled. |
+| **Possible Antipatterns** | #3 Non-informative message, #2 Stuck progress bar |
+| **Caching + Retrieving Strategy** | N/A |
+| **Storage Type** | N/A |
+| **Stored Data Type** | N/A |
+| **Rationale** | Firebase Authentication requires real-time server validation to verify user credentials and generate secure tokens, making an internet connection essential. To prevent user frustration from unsuccessful login attempts, the system promptly informs the user to try again when online. This clear messaging reduces confusion and ensures data security. Once logged in successfully, the session persists across app restarts even when offline. |
+
+---
+
+## Signup Screen
+
+### Register Without Internet Connection
+
+| Aspect | Description |
+|--------|-------------|
+| **Event Description** | The user wants to create an account but has no internet connection. |
+| **System Response** | The system will display a message: "Internet connection required to create account. Please connect and try again." Signup button is disabled. |
+| **Possible Antipatterns** | #3 Non-informative message |
+| **Caching + Retrieving Strategy** | N/A |
+| **Storage Type** | N/A |
+| **Stored Data Type** | N/A |
+| **Rationale** | Since sign-up is a one-time action that requires stable connection to authenticate and save user data securely in Firebase, it's essential that it occurs online. Without internet access, the system avoids caching any credentials to prevent incomplete or failed sign-up attempts. This approach ensures a smooth onboarding process when connectivity is available and maintains security standards. |
+
+
 ### **Post Screen**
 Event Description | The user tries to create a new post but has no internet connection.
 -- | --
