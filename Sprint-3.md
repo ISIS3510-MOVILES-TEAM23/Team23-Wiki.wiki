@@ -56,6 +56,20 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 **Type 3: What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
 
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
+**Type 2: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
+
+To answer this question, we implemented an **analytics endpoint** that aggregates and analyzes category search behavior segmented by users’ academic majors. Every time a user searches or selects a category in the app, an event is recorded in the `product_search_events` collection in Firestore. Each event contains metadata such as `userId`, `selectedCategory`, `timestamp`, and —after the recent profile update— the user’s associated `major`.
+
+On the backend, the `/top_categories_by_major` endpoint queries all events from Firestore within a defined time window (e.g., 7, 30 days, or all time) and groups them by `major` and `selectedCategory`. Using **pandas**, the system counts how many times each category was searched per major, identifies the **top three most searched categories** for each one, and stores the results in the SQL cache for efficient retrieval.
+
+This question is categorized as **Type 2** because it connects user interaction data with **behavioral insights** that can guide strategic partnerships and improve user engagement:
+
+* **For users:** helps the app surface more relevant listings or discounts aligned with their major.
+* **For administrators or partners:** provides actionable intelligence for **targeted collaborations** with campus vendors (e.g., bookstores, tech shops).
+* **For analytics teams:** establishes a framework for segment-based insights, revealing how academic backgrounds influence marketplace trends.
+
+Through this implementation, the app transforms raw search data into meaningful behavioral patterns, bridging the gap between **user intent** and **data-driven partnership opportunities**.
+
 
 **Type 2: How does seller rating impact the average time to sell an item?**
 
@@ -70,7 +84,7 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 | Aspect | Description |
 |--------|-------------|
 | **Event Description** | The user wants to log in but has no internet connection. |
-| **System Response** | The system will display a message: "Internet connection required to log in. Please connect and try again." Login button is disabled. |
+| **System Response** | The system will display a message: "Internet connection required to log in. Please connect and try again." |
 | **Possible Antipatterns** | #3 Non-informative message, #2 Stuck progress bar |
 | **Caching + Retrieving Strategy** | N/A |
 | **Storage Type** | N/A |
@@ -86,7 +100,7 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 | Aspect | Description |
 |--------|-------------|
 | **Event Description** | The user wants to create an account but has no internet connection. |
-| **System Response** | The system will display a message: "Internet connection required to create account. Please connect and try again." Signup button is disabled. |
+| **System Response** | The system will display a message: "Internet connection required to create account. Please connect and try again." |
 | **Possible Antipatterns** | #3 Non-informative message |
 | **Caching + Retrieving Strategy** | N/A |
 | **Storage Type** | N/A |
@@ -144,7 +158,7 @@ Storage Type | `SharedPreferences` (`posts_cache_storage`)
 Stored Data Type | `PostEntity` list (id, title, description, price, images, pickup details, seller info).
 Rationale | Keeps the feed usable offline and clearly communicates connectivity changes, preventing empty states or silent stale data.
 
-## Product Screen
+## Product Detail Screen
 Event Description | The user opens a previously viewed product detail without internet.
 -- | --
 System Response | The detail loads fully from the local cache (including seller name). Once the connection is back, the repository refreshes the Firestore data and overwrites the cached entry.
@@ -163,6 +177,16 @@ Storage Type | None (temporary network state check).
 Rationale | Prevents confusion by clarifying why the map isn’t available and avoiding non-functional buttons. Improves resilience and user trust during offline states.
 
 ## Categories Screen
+Event Description | The user opens the Categories screen without internet connection (or loses it while the list is loading).
+-- | --
+System Response | The screen shows a cached list of categories from FirestoreCategoriesRepository (stored locally). If no cache exists, it shows the built-in default categories with their local drawable icons. When internet returns and the user manually retries, the screen reloads categories from Firestore.
+Possible Antipatterns | #1 Infinite Loading Spinner, #5 No Result Feedback
+Caching + Retrieving Strategy | Use local cache from FirestoreCategoriesRepository, which stores the last successful snapshot in local storage (JSON / file). On offline start, categories are loaded from that cache; when a new fetch succeeds, the cache is overwritten.
+Storage Type | Local JSON file or SharedPreferences (inside FirestoreCategoriesRepository)
+Stored Data Type | CategoryEntity list (id, name, icon) — icons resolved locally from drawable names (ic_books, ic_bikes, etc.)
+Rationale | Allows the Categories screen to remain functional offline using previously fetched data, preventing empty states or app crashes when Firestore is unreachable.
+
+## Products Screen
 Event Description | The user searches for items from the categories screen while offline.
 -- | --
 System Response | The app relies on the cached post list to filter and present results locally. When the network recovers, subsequent searches hit Firestore again.
