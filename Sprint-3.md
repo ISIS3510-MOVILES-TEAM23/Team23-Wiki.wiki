@@ -153,6 +153,19 @@ Caching + Retrieving Strategy | Network-first approach with offline validation b
 Storage Type | Firestore (remote write only; no local cache needed for profile updates).
 Rationale | This design prevents the user interface from freezing due to network loss. By providing clear, human-readable feedback and allowing reattempts via the existing “Save Changes” button, the app stays responsive, transparent, and avoids user frustration.
 
+### **Sales Screen**
+
+Event Description | The user opens the sales tab while offline.
+-- | --
+System Response | The UI shows "Connection lost. Showing saved sales." via snackbar and displays cached sales immediately. When connectivity is restored, another snackbar announces "Connection restored. Searching for new sales..." and the ViewModel automatically refreshes from Firestore.
+Possible Antipatterns | #2 Silent Data Loss, #4 Lack of Offline Handling, #5 No Result Feedback
+Caching + Retrieving Strategy | Persist sales list snapshots per user (`userId`) in `SharedPreferences`; when offline, serve from memory LRU first, then fall back to persisted JSON. After successful online fetches, update both layers.
+Storage Type | `SharedPreferences` (`sales_cache_storage`)
+Stored Data Type | `SaleEntity` list (id, buyer/seller IDs, postId, price, status, dates, post title/images, buyer name/email)
+Rationale | Sellers need to track sales even offline. Caching per-user ensures historical data remains available and actions like marking items as shipped can be viewed locally; automatic refresh keeps data current when the connection returns.
+
+---
+
 
 ## Flutter
 
@@ -709,7 +722,74 @@ We implemented a **two-layer cache** for posts to guarantee fast UI responses an
       return posts
   }
   ```
+---
+## Caching Strategy for Sales
 
+Two-layer cache for sales for fast UI and reliable offline support:
+
+- **Layer 1 – In-Memory LRU (`SalesMemoryCache`)**  
+  Uses `android.util.LruCache` to keep:
+  - sales lists per user (`salesCache`, capacity 10 entries, size based on list length),
+  - individual sale details (`detailsCache`, 32 entries).  
+  When a fresh list arrives, it’s added to the list cache and all items are pre-filled into the detail cache.
+
+  ```kotlin
+  // app/src/main/java/com/example/team_23_kotlin/data/local/SalesMemoryCache.kt
+  class SalesMemoryCache(
+      salesMaxEntries: Int = 10,
+      detailsMaxEntries: Int = 32
+  ) {
+      private val salesCache = object : LruCache<String, List<SaleEntity>>(salesMaxEntries) {
+          override fun sizeOf(key: String, value: List<SaleEntity>): Int = value.size.coerceAtLeast(1)
+      }
+      private val detailsCache = object : LruCache<String, SaleEntity>(detailsMaxEntries) {
+          override fun sizeOf(key: String, value: SaleEntity): Int = 1
+      }
+
+      fun putSales(userId: String, sales: List<SaleEntity>) {
+          salesCache.put(userId, sales)
+          sales.forEach { putDetail(it) }
+      }
+
+      fun getSales(userId: String): List<SaleEntity>? = salesCache.get(userId)
+      fun putDetail(sale: SaleEntity) = detailsCache.put(sale.id, sale)
+      fun getDetail(id: String): SaleEntity? = detailsCache.get(id)
+  }
+  ```
+
+- **Layer 2 – Persistent Storage (`SalesCacheStorage`)**  
+  Serializes every sales list and detail as JSON inside `SharedPreferences`, keyed by `userId`. This persists snapshots across app restarts and serves as the offline source when the device boots without internet.
+
+- **Repository Integration (`FirestoreSalesRepository`)**  
+  Each repository method chooses the source dynamically:
+  1. If `isOnline()` reports `false`, it returns the hottest copy from the LRU (per user), then falls back to persisted JSON.
+  2. If online, it forces a `Source.SERVER` fetch (bypassing Firestore’s built-in cache), updates both layers, and returns the data to the UI.
+  3. Individual sale details (`getSaleById`) follow the same pattern: check LRU first, then disk, and update both after successful fetches.
+
+  ```kotlin
+  // app/src/main/java/com/example/team_23_kotlin/data/sales/FirestoreSalesRepository.kt
+  override suspend fun getSalesBySeller(userId: String, limit: Int): List<SaleEntity> {
+      if (isOnline?.invoke() == false) {
+          memoryCache?.getSales(userId)?.take(limit)?.takeIf { it.isNotEmpty() }?.let { return it }
+          return cache?.loadSales(userId)?.take(limit) ?: emptyList()
+      }
+
+      val salesSnapshot = db.collection(COLLECTION_SALES)
+          .whereEqualTo("seller_ref", db.document("users/$userId"))
+          .orderBy("created_at", Query.Direction.DESCENDING)
+          .limit(limit.toLong())
+          .get(Source.SERVER)
+          .await()
+
+      val sales = salesSnapshot.documents.mapNotNull { mapToSaleEntity(it) }
+      cache?.saveSales(userId, sales)
+      memoryCache?.putSales(userId, sales)
+      return sales
+  }
+  ```
+
+**Differences from Posts cache:**
+- Sales cache is **user-scoped** (each seller has their own cache key), ensuring privacy and preventing data leakage between users.
 
 ## Flutter
 
