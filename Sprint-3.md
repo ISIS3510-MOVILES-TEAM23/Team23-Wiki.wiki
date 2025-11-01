@@ -13,6 +13,9 @@
 
 ### Sprint 3
 1. Notification When a New Product is Posted (to the ones who most like thatcategory)
+2. Smart auto-completion of create post using IA based on the image uploaded
+3. Location in post so you know what posts where created near by
+
 
 # Implemented Business Questions
 
