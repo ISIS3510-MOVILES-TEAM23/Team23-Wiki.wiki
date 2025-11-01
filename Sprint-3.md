@@ -920,3 +920,4 @@ Two-layer cache for sales for fast UI and reliable offline support:
 ## Flutter
 
 # Ethics Video
+[Video here](https://uniandes-my.sharepoint.com/:v:/g/personal/n_casasi_uniandes_edu_co/EXHUXJystwNBrGxuNu-F27QB9AMRde0Go6ocan3GjyY3Ng?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aCScIx)
