@@ -54,9 +54,59 @@ Even if the first dataset was still synchronizing, the designed pipeline correct
 
 ---
 
-**Type 2: What is the average time that products remain in a user’s wishlist before being purchased or removed?**
-
 **Type 3: What percentage of users utilize the wishlist/favorites feature, and how does it impact their purchase behavior?**
+
+To answer this question, we built the `/wishlist_analytics` endpoint that measures how many users actually use the wishlist feature and whether it makes them more likely to buy stuff.
+
+The endpoint pulls data from three places: `wish_list` (saved items), `sales` (completed purchases), and `start-time` (active users). It works across different time windows—7 days, 30 days, 6 months, or all time.
+
+Here's what it does:
+
+1. **Counts active users** in the selected period and splits them into two groups: those who saved items to wishlist and those who didn't.
+
+2. **Calculates wishlist metrics** like how many people use it, how many items they save on average, and what percentage of active users engage with the feature.
+
+3. **Tracks purchases** by matching user IDs from the `sales` collection against both groups, then calculates conversion rates for each.
+
+4. **Measures impact** by comparing the two groups—showing how much more (or less) likely wishlist users are to complete purchases.
+
+The results get cached in the `WishlistAnalytics` SQL table so we can track trends over time without hitting Firestore repeatedly.
+
+This is **Type 3** because it directly connects a product feature to business results:
+
+* **For product teams:** proves whether the wishlist feature actually drives purchases or is just clutter.
+* **For marketing:** identifies high-intent users who can be targeted with "items you saved" reminders or special offers.
+* **For business leaders:** shows clear ROI with a conversion lift metric—"wishlist users are X times more likely to buy."
+
+Bottom line: this endpoint tells us if building and maintaining the wishlist feature is actually worth it, backed by real conversion data instead of assumptions.
+
+---
+
+**Type 2: What is the average time that products remain in a user's wishlist before being purchased or removed?**
+
+To answer this question, we created the `/wishlist_time_distribution` endpoint that tracks how long items sit in wishlists before users actually buy them.
+
+The system matches wishlist items with completed sales by comparing `(user_id, product_id)` pairs, then calculates the time difference in hours between when something was added and when it was purchased.
+
+Here's the process:
+
+1. **Grabs wishlist items** from the `wish_list` collection with their addition timestamps.
+
+2. **Finds matching purchases** in the `sales` collection (only completed ones), linking products to their buyers.
+
+3. **Calculates waiting time** by subtracting the "added to wishlist" timestamp from the "purchased" timestamp.
+
+4. **Groups results into hour buckets** using a practical rule: items bought in under an hour count as 1 hour, exactly at the same time counts as 0, and everything else rounds up (so 1.2 hours becomes 2 hours).
+
+The response shows both the true average time and a distribution chart of how many products were purchased at each hour mark.
+
+This is **Type 2** because it reveals **timing patterns in user behavior**:
+
+* **For product teams:** shows whether wishlist is a "buy later" tool (days/weeks) or an "almost ready" queue (hours), guiding feature design.
+* **For marketing:** reveals the optimal window to send "still interested?" notifications or price drop alerts.
+* **For business planning:** helps predict when saved items will convert to sales, supporting inventory and revenue forecasting.
+
+**Technical note:** Since Firestore doesn't support certain combined filters, we filter completed sales in the code rather than in the database query—works perfectly, just a workaround for database limitations.
 
 ---
 **Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
