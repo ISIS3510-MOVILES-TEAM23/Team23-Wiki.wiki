@@ -10,12 +10,11 @@
 1. **Firebase Storage** hosts the images for product listings and user profiles.
 
 
-
 ### Sprint 3
 1. Notification When a New Product is Posted (to the ones who most like thatcategory)
 2. Smart auto-completion of create post using IA based on the image uploaded
 3. Location in post so you know what posts where created near by
-
+4. Wishlist implementation: users can now use this feature to save products they like.
 
 # Implemented Business Questions
 
@@ -82,7 +81,7 @@ Bottom line: this endpoint tells us if building and maintaining the wishlist fea
 
 ---
 
-**Type 2: What is the average time that products remain in a user's wishlist before being purchased or removed?**
+**Type 2: What is the average time that products remain in a user's wishlist before being purchased?**
 
 To answer this question, we created the `/wishlist_time_distribution` endpoint that tracks how long items sit in wishlists before users actually buy them.
 
