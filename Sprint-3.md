@@ -108,7 +108,7 @@ This is **Type 2** because it reveals **timing patterns in user behavior**:
 **Technical note:** Since Firestore doesn't support certain combined filters, we filter completed sales in the code rather than in the database query—works perfectly, just a workaround for database limitations.
 
 ---
-**Type 4: What patterns can be identified in the most searched categories across majors, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
+**Type 4: What are the most searcged categories across majors measured by product clicks, and how could this aggregated data be leveraged for partnerships with bookstores or electronics retailers?**
 
 To answer this question, we implemented an **analytics endpoint** that aggregates and analyzes category search behavior segmented by users’ academic majors. Every time a user searches or selects a category in the app, an event is recorded in the `product_search_events` collection in Firestore. Each event contains metadata such as `userId`, `selectedCategory`, `timestamp`, and —after the recent profile update— the user’s associated `major`.
 
