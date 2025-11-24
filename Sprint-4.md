@@ -168,8 +168,7 @@ ListView.builder(
 When studying the performance metrics, we see that at the end of the scenario using the micro optimizations, an average of **56 FPS** was achieved. The difference was **+3 FPS** and **60% fewer jank frames** compared to the previous case.
 
 <img width="1118" height="258" alt="Screenshot 2025-11-24 at 1 40 19 PM" src="https://github.com/user-attachments/assets/45b64945-9d4e-4a7c-a921-dbbcee2439bd" />
-After Optimizatio
-n - Frame Details
+After Optimization - Frame Details
 
 We see frame times now ranging from 7-17ms which is **50% more stable** than the test without the implementation. Peak frame time improved from 27ms to 20ms, a **26% improvement**.
 
