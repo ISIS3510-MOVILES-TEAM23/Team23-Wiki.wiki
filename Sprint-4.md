@@ -293,11 +293,7 @@ class _LoadingProductCardState extends State<_LoadingProductCard>
 }
 ```
 
-![Before vs After - Widget Rebuilds Comparison](screenshots/rebuilds_comparison.png)
-
 Switching to the child parameter implementation resulted in significant reduction in widget rebuilds. Widget rebuilds decreased from **180 per second to 60 per second** (67% reduction), because only the gradient is updated per frame while text placeholders are reused. This optimization benefits the loading state by reducing CPU usage by approximately 25-30%.
-
-![Performance Impact - Loading Animation](screenshots/loading_performance.png)
 
 When comparing the complete set of optimizations (static colors + RepaintBoundary + AnimatedBuilder child), we achieved measurable improvements across all metrics:
 
@@ -309,7 +305,6 @@ When comparing the complete set of optimizations (static colors + RepaintBoundar
 | Object Allocations/frame | ~90 | ~5 | -95% |
 | Widget Rebuilds (loading) | 180/sec | 60/sec | -67% |
 
-![Before vs After - Side by Side Comparison](screenshots/side_by_side.png)
 
 After analyzing the metrics and the main use cases of the similar products feature, we decided to implement all the micro-optimizations described above. This decision aligns with Flutter best practices (using const constructors, RepaintBoundary for isolation, and AnimatedBuilder child parameter for static content), ensuring more efficient rendering and a better user experience on all devices. Additionally, we prioritized measurable performance gains: the 5.7% FPS improvement, 60% jank reduction, and 95% fewer allocations demonstrate clear benefits that justify the code changes.
 
