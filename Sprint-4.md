@@ -334,23 +334,171 @@ https://docs.flutter.dev/tools/devtools/performance
 
 ## Flutter
 
-# Local storage strategies
+# Local Storage Strategy
 
-## Kotlin
-
-## Flutter
-
-# Multi-threading strategies
-
-## Kotlin
+What is saved? | Why is it saved? | Where is it saved?
+-- | -- | --
+**Raw Product Clicks** (`product_click_events`) | To allow offline recalculation of the "hotness" score based on user engagement history. | Hive box `posts_box` (key: `product_click_events`) via `CacheService`.
+**Raw Sales Data** (`sales_data`) | To weigh completed purchases in the hotness algorithm even without internet connection. | Hive box `posts_box` (key: `sales_data`) via `CacheService`.
+**Similar Products Results** (`similar_products_$id`) | To provide an instant fallback for previously visited categories, avoiding recalculation. | Hive box `posts_box` (key: `similar_products_$id`) via `CacheService`.
 
 ## Flutter
 
-# Caching strategies
+In the **Hot Items** feature, we extended the existing **Hive-based storage** strategy to support the offline-first requirement of the popularity algorithm. Instead of only caching the final UI state, we persist the **raw statistical data** (clicks and sales) locally. This allows the application to dynamically recalculate rankings even when offline, rather than displaying a stale static list.
+
+### Key Components
+
+- **`CacheService` extensions**: New methods were added to serialize and store raw engagement metrics.
+- **`SimilarProductsService`**: Orchestrates the retrieval of this local data when connectivity is lost.
+
+```dart
+// lib/services/cache_service.dart
+
+/// Cache product click events for offline hotness calculation
+Future<void> cacheProductClickEvents(List<Map<String, dynamic>> clicks) async {
+  try {
+    final cacheData = {
+      'data': clicks,
+      'timestamp': DateTime.now().toIso8601String(),
+    };
+    await _storage.save(
+      LocalStorageService.postsBoxName,
+      'product_click_events',
+      jsonEncode(cacheData),
+    );
+  } catch (e) {
+    debugPrint('[Cache] ✗ Failed to cache product click events: $e');
+  }
+}
+```
+
+### Data Scope & Location
+
+- **What we store:** Lists of raw JSON objects representing `click_events` and `sales`.
+- **Where it lives:** The app's local storage directory managed by Hive.
+- **Why Hive:** It allows storing structured JSON data efficiently with fast read/write access, which is crucial when aggregating thousands of data points for the hotness score calculation on mobile devices.
+
 
 ## Kotlin
 
+# Multi-threading/concurrency strategy
+
 ## Flutter
+
+The **Hot Items** calculation relies on Dart's **asynchronous concurrency model** (Futures and Streams) to aggregate data from multiple sources (Firestore collections or local cache) without blocking the UI thread. Although the heavy mathematical logic runs on the main isolate, all I/O operations are offloaded to the event loop.
+
+## Futures and Coordinated Aggregation
+
+The `SimilarProductsService` employs a **sequential asynchronous pipeline** to gather the necessary signals for the algorithm. By using `await` on independent data sources, the service ensures that the "hotness" calculation only begins once all datasets (active posts, click history, and sales records) are fully available, maintaining data consistency.
+
+```dart
+// lib/services/similar_products_service.dart
+
+Future<List<Post>> getSimilarHotProducts(...) async {
+  // ...
+  try {
+    // 1. Fetch active posts (Async I/O)
+    final postsSnapshot = await _db.collection('posts')...get();
+
+    // 2. Fetch engagement signals (Async I/O)
+    final clicksSnapshot = await _db.collection('product_click_events')...get();
+    final salesSnapshot = await _db.collection('sales')...get();
+
+    // 3. Process and Sort (CPU bound, runs after I/O completes)
+    // ... calculate scores ...
+    categoryPosts.sort((a, b) {
+      // ... sorting logic ...
+    });
+
+    return result;
+  } catch (e) {
+    // Fallback logic
+  }
+}
+```
+
+## Offline Data Recovery
+
+When the device is offline, the concurrency model shifts to retrieving data from the local **Hive** storage. The service performs multiple asynchronous reads to the local file system to reconstruct the datasets. This ensures that the user interface remains responsive (showing a loading state or skeleton) while the file system operations complete in the background.
+
+```dart
+// lib/services/similar_products_service.dart
+
+if (isOffline) {
+  // Parallel-like retrieval of local datasets
+  // Note: These run on the event loop, preventing UI freeze
+  final cachedPostsData = await _cacheService.getCachedPosts();
+  final cachedClicks = await _cacheService.getCachedProductClickEvents();
+  final cachedSales = await _cacheService.getCachedSalesData();
+  
+  // Recalculate hotness using local data
+  // ...
+}
+```
+
+
+## Kotlin
+
+# Caching Strategy
+
+## Flutter
+
+For the **Hot Items** feature, we implemented a **Dual-Layer Caching Strategy** that combines the speed of in-memory access with the resilience of persistent storage. This ensures that the "Similar Products" section loads instantly during navigation while remaining fully functional during extended offline periods.
+
+- **Layer 1 – In-Memory LRU (`LruCacheService`)**
+  Uses a Least Recently Used algorithm to keep the most visited categories in RAM.
+  - **Capacity:** 100 Categories.
+  - **TTL:** 30 minutes.
+  - **Benefit:** Instant navigation (<1ms) between products of the same category.
+
+- **Layer 2 – Persistent Storage (`Hive`)**
+  Serializes raw data (Posts + Clicks + Sales) to the local file system.
+  - **TTL:** 7 days.
+  - **Benefit:** Allows the "Hotness" algorithm to run offline using cached raw data.
+
+### Hybrid Implementation
+
+The `SimilarProductsService` acts as the arbiter between these layers. It first checks the LRU cache for an immediate hit. If missed, it checks connectivity. If online, it fetches fresh data and populates both caches. If offline, it retrieves raw data from Hive and performs the calculation locally.
+
+```dart
+// lib/services/similar_products_service.dart
+
+// 1. Try LRU Cache (Memory)
+if (!forceRefresh) {
+  final cached = _similarCache.get(normalizedCategoryId);
+  if (cached != null) {
+    return cached; // Instant return
+  }
+}
+
+// 2. If Offline, use Persistent Cache (Hive)
+if (isOffline) {
+  // Retrieve raw inputs instead of static list
+  final cachedClicks = await _cacheService.getCachedProductClickEvents();
+  final cachedSales = await _cacheService.getCachedSalesData();
+  
+  // Dynamic recalculation happens here
+  // ...
+  return calculatedResult;
+}
+
+// 3. If Online, fetch and update both layers
+final result = await fetchAndCalculate();
+_similarCache.put(normalizedCategoryId, result); // Update RAM
+await _cacheService.cacheSimilarProducts(...);   // Update Disk
+```
+
+### Raw Data vs. Result Caching
+
+Unlike simple caching strategies that store the final HTML/List, we cache the **input signals** (Clicks and Sales). This enables **"Smart Offline Mode"**:
+
+1.  **Flexibility**: The app can recalculate rankings offline if the weighting algorithm changes or if new local events occur.
+2.  **Consistency**: The same sorting logic applies whether the data comes from Firestore (Online) or Hive (Offline).
+3.  **Resilience**: Even if a specific category wasn't cached as a list, if the raw posts and sales data exist, the list can be generated on the fly.
+
+
+## Kotlin
+
 
 # Ethics Video
 
