@@ -85,11 +85,15 @@ ListView.builder(
 
 When testing the first version, we analyzed the performance metrics using Flutter DevTools. We see an average of **53 FPS** with frequent jank frames.
 
-![Before Optimization - Performance Timeline](screenshots/before_timeline_1.png)
+<img width="1408" height="294" alt="Screenshot 2025-11-24 at 1 31 44 PM" src="https://github.com/user-attachments/assets/d819c509-5c4c-465e-8d88-a763ce3ce786" />
+
+Before Optimization
 
 We analyzed the frame times which ranged from 7ms to 27ms+, showing high variance. Peak frame time was 63% over the 16.67ms budget.
 
-![Before Optimization - Frame Details](screenshots/before_frames_2.png)
+<img width="1410" height="268" alt="Screenshot 2025-11-24 at 1 31 57 PM" src="https://github.com/user-attachments/assets/7d1402c1-8d75-4f8a-8a53-398aa5b854ea" />
+
+Before Optimization
 
 Now, the implementation of the micro optimizations can be seen. It is highlighted that instead of dynamic color calculations we have a static constants class with pre-calculated colors (lines 2-14). The `itemBuilder` now wraps each card in `RepaintBoundary` (line 24) to isolate repaints. The implementation drastically improves performance because colors are referenced rather than calculated, and only the moving card repaints during scroll.
 
@@ -163,11 +167,11 @@ ListView.builder(
 
 When studying the performance metrics, we see that at the end of the scenario using the micro optimizations, an average of **56 FPS** was achieved. The difference was **+3 FPS** and **60% fewer jank frames** compared to the previous case.
 
-![After Optimization - Performance Timeline](screenshots/after_timeline_1.png)
+<img width="1118" height="258" alt="Screenshot 2025-11-24 at 1 40 19 PM" src="https://github.com/user-attachments/assets/45b64945-9d4e-4a7c-a921-dbbcee2439bd" />
+After Optimizatio
+n - Frame Details
 
 We see frame times now ranging from 7-17ms which is **50% more stable** than the test without the implementation. Peak frame time improved from 27ms to 20ms, a **26% improvement**.
-
-![After Optimization - Frame Details](screenshots/after_frames_2.png)
 
 In conclusion, we can say that these micro-optimizations improve rendering performance by avoiding constant color allocations and unnecessary repaints. Now, only pre-calculated color constants are used (eliminating ~90 allocations per frame), and each product card is isolated with `RepaintBoundary` so only the scrolling card repaints (reducing GPU work by 83%).
 
