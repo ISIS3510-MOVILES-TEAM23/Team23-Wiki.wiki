@@ -320,6 +320,11 @@ https://api.flutter.dev/flutter/widgets/RepaintBoundary-class.html
 https://docs.flutter.dev/ui/animations/tutorial#optimizing-animations
 https://docs.flutter.dev/tools/devtools/performance
 
+## Flutter
+
+## Optimization #1
+
+
 # Implemented Business Questions
 
 ## Sprint 2
