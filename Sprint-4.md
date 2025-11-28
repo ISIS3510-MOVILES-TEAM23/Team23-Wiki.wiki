@@ -72,9 +72,7 @@ submitPost() CPU time | ~2.1 ms | ~1.2 ms | −43%
 GC events during op | 1 | 0 | eliminated
 
 
-These gains come at near-zero code complexity cost and directly improve responsiveness at the moment the user taps <strong>Submit</strong>, reducing GC pressure and main-thread work.</p></body></html><!--EndFragment-->
-</body>
-</html>
+These gains come at near-zero code complexity cost and directly improve responsiveness at the moment the user taps <strong>Submit</strong>, reducing GC pressure and main-thread work.
 
 ## Flutter
 
