@@ -428,15 +428,122 @@ https://docs.flutter.dev/tools/devtools/performance
 
 # Local Storage Strategy
 
+## Kotlin
+
+| What is saved?                                             | Why is it saved?                                                                                                                                                                         | Where is it saved?                                                                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Receipt status metadata** (`receipt_status`)             | To know whether a PDF receipt has already been generated for a given purchase, so the UI can show **“Open PDF”** instead of regenerating it, and avoid unnecessary work and file checks. | Room database table `receipt_status` inside `AppDatabase`, accessed through `ReceiptStatusDao`.                   |
+| **Generated receipt files** (`receipt_\<purchaseId\>.pdf`) | To let the user re-open receipts from the Purchases screen or the system Downloads app, even after restarting the app or being offline.                                                  | Device **Downloads** folder, persisted via `MediaStore.Downloads` (scoped storage, no manual file-path handling). |
+
+In the **Purchases / Receipts** feature, we extended the local storage strategy to support an offline-friendly and efficient workflow for PDF receipts. Instead of only checking the filesystem every time, the app persists a small **receipt status record** in Room whenever a PDF is generated. This allows the UI to quickly determine, for each purchase, if the receipt already exists and whether the primary action should be **“Download receipt”** (generate) or **“Open PDF”** (reuse). At the same time, the actual PDF file is saved in the system Downloads folder using `MediaStore`, so it is accessible both from inside the app and from the OS.
+
+### Key Components
+
+* **`ReceiptStatusEntity`**: represents locally stored receipt metadata (`purchaseId`, `isDownloaded`, `timestamp`).
+* **`ReceiptStatusDao`**: provides read/write operations to check and update receipt status.
+* **`PurchasesRepositoryImpl`**: connects Firestore purchases with local receipt status (Room), exposing `markReceiptGenerated` and `isReceiptGenerated`.
+* **`PurchasesViewModel`**: orchestrates the UX logic to decide whether to generate a new PDF or open an existing one based on the local status.
+
+```kotlin
+// Local metadata for receipts – Room entity
+@Entity(tableName = "receipt_status")
+data class ReceiptStatusEntity(
+    @PrimaryKey val purchaseId: String,
+    val isDownloaded: Boolean = true,
+    val timestamp: Long = System.currentTimeMillis()
+)
+```
+
+```kotlin
+// ViewModel: decide between generating a new PDF or opening the existing one
+@RequiresApi(Build.VERSION_CODES.Q)
+fun onEvent(event: PurchasesEvent) {
+    when (event) {
+        is PurchasesEvent.OnDownloadReceipt -> {
+            if (event.purchase.isDownloaded) {
+                openExistingReceipt(event.purchase)   // Uses MediaStore to open from Downloads
+            } else {
+                generatePdfReceipt(event.purchase)    // Generates, saves, and marks as downloaded
+            }
+        }
+        // ... other events ...
+    }
+}
+```
+
+```kotlin
+// Generating and saving the PDF file into Downloads via MediaStore
+@RequiresApi(Build.VERSION_CODES.Q)
+private fun generatePdfReceipt(purchase: PurchaseEntity) {
+    viewModelScope.launch(Dispatchers.IO) {
+        _uiEvent.emit("Generating receipt in the background...")
+
+        try {
+            val pdf = android.graphics.pdf.PdfDocument()
+            val pageInfo = android.graphics.pdf.PdfDocument.PageInfo
+                .Builder(500, 700, 1)
+                .create()
+            val page = pdf.startPage(pageInfo)
+            val canvas = page.canvas
+            val paint = android.graphics.Paint()
+
+            // ... draw logo, product info, and optional image ...
+
+            pdf.finishPage(page)
+
+            val resolver = context.contentResolver
+            val fileName = "receipt_${purchase.id}.pdf"
+
+            val contentValues = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.Downloads.MIME_TYPE, "application/pdf")
+                put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/")
+            }
+
+            val uri = resolver.insert(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                contentValues
+            ) ?: throw Exception("Failed to create file in Downloads")
+
+            resolver.openOutputStream(uri)?.use { output ->
+                pdf.writeTo(output)
+            }
+
+            pdf.close()
+
+            // Persist local status in Room
+            repository.markReceiptGenerated(purchase.id)
+
+            withContext(Dispatchers.Main) {
+                val updated = _state.value.purchases.map {
+                    if (it.id == purchase.id) it.copy(isDownloaded = true) else it
+                }
+                _state.update { it.copy(purchases = updated) }
+                applyFilter()
+            }
+
+            openPdf(uri)
+
+        } catch (e: Exception) {
+            _uiEvent.emit("Error generating PDF: ${e.message}")
+        }
+    }
+}
+```
+
+By combining Room for lightweight metadata and the system Downloads folder for the actual PDF files, the Purchases feature achieves a local storage strategy that is efficient, user-friendly, and resilient to connectivity issues. The app always knows which purchases already have a receipt, can open those receipts instantly, and only generates new PDFs when strictly necessary.
+
+
+## Flutter
+
 What is saved? | Why is it saved? | Where is it saved?
 -- | -- | --
 **Raw Product Clicks** (`product_click_events`) | To allow offline recalculation of the "hotness" score based on user engagement history. | Hive box `posts_box` (key: `product_click_events`) via `CacheService`.
 **Raw Sales Data** (`sales_data`) | To weigh completed purchases in the hotness algorithm even without internet connection. | Hive box `posts_box` (key: `sales_data`) via `CacheService`.
 **Similar Products Results** (`similar_products_$id`) | To provide an instant fallback for previously visited categories, avoiding recalculation. | Hive box `posts_box` (key: `similar_products_$id`) via `CacheService`.
 
-## Flutter
-
 In the **Hot Items** feature, we extended the existing **Hive-based storage** strategy to support the offline-first requirement of the popularity algorithm. Instead of only caching the final UI state, we persist the **raw statistical data** (clicks and sales) locally. This allows the application to dynamically recalculate rankings even when offline, rather than displaying a stale static list.
+
 
 ### Key Components
 
@@ -471,15 +578,122 @@ Future<void> cacheProductClickEvents(List<Map<String, dynamic>> clicks) async {
 - **Why Hive:** It allows storing structured JSON data efficiently with fast read/write access, which is crucial when aggregating thousands of data points for the hotness score calculation on mobile devices.
 
 
+# Multi-threading/concurrency strategy
+
 ## Kotlin
 
-# Multi-threading/concurrency strategy
+The Kotlin app uses **coroutines + dispatchers** to keep the **receipt PDF feature** responsive. Coroutines let the app run heavy work (PDF creation, image decoding, file writes) on background threads while UI state and navigation stay on the main thread. In this feature, the main pattern is: start a coroutine from the `ViewModel` with `viewModelScope.launch(Dispatchers.IO)` for background work, then switch back to `Dispatchers.Main` when updating UI state.
+
+When the user taps the button in the Purchases screen, the ViewModel decides whether to generate a new PDF or open an existing one. This decision happens on the main thread, but the expensive work runs on `Dispatchers.IO` so the UI is never blocked.
+
+```kotlin
+@RequiresApi(Build.VERSION_CODES.Q)
+fun onEvent(event: PurchasesEvent) {
+    when (event) {
+        is PurchasesEvent.OnDownloadReceipt -> {
+            if (event.purchase.isDownloaded) {
+                // Already generated → open existing file
+                openExistingReceipt(event.purchase)
+            } else {
+                // First time → generate PDF in background
+                generatePdfReceipt(event.purchase)
+            }
+        }
+        // other events...
+    }
+}
+```
+
+The actual PDF generation, bitmap loading and file writing are performed inside a coroutine launched on `Dispatchers.IO`. This keeps the main thread free while the document is being created and stored in the system Downloads folder via `MediaStore`.
+
+```kotlin
+@RequiresApi(Build.VERSION_CODES.Q)
+private fun generatePdfReceipt(purchase: PurchaseEntity) {
+    viewModelScope.launch(Dispatchers.IO) {
+        _uiEvent.emit("Generating receipt in background...")
+
+        try {
+            val pdf = android.graphics.pdf.PdfDocument()
+            val pageInfo = android.graphics.pdf.PdfDocument.PageInfo
+                .Builder(500, 700, 1)
+                .create()
+            val page = pdf.startPage(pageInfo)
+            val canvas = page.canvas
+            val paint = android.graphics.Paint()
+
+            // draw title, logo, purchase info, and optional product image...
+            // (bitmap loading also happens on a background thread)
+
+            pdf.finishPage(page)
+
+            val resolver = context.contentResolver
+            val fileName = "receipt_${purchase.id}.pdf"
+
+            val contentValues = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(android.provider.MediaStore.Downloads.MIME_TYPE, "application/pdf")
+                put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/")
+            }
+
+            val uri = resolver.insert(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                contentValues
+            ) ?: throw Exception("Failed to create file in Downloads")
+
+            resolver.openOutputStream(uri)?.use { output ->
+                pdf.writeTo(output)
+            }
+
+            pdf.close()
+
+            // Mark as generated in local Room DB
+            repository.markReceiptGenerated(purchase.id)
+
+            // Switch back to Main to update UI state
+            withContext(Dispatchers.Main) {
+                val updated = _state.value.purchases.map {
+                    if (it.id == purchase.id) it.copy(isDownloaded = true) else it
+                }
+                _state.update { it.copy(purchases = updated) }
+                applyFilter()
+            }
+
+            openPdf(uri)
+
+        } catch (e: Exception) {
+            _uiEvent.emit("Error generating PDF: ${e.message}")
+        }
+    }
+}
+```
+
+Opening the PDF is also coordinated through coroutines. The lookup in `MediaStore` runs on `Dispatchers.IO`, but the actual `startActivity` call is executed on `Dispatchers.Main` using `withContext`, since it interacts with the Android UI layer.
+
+```kotlin
+private suspend fun openPdf(uri: android.net.Uri) {
+    withContext(Dispatchers.Main) {
+        try {
+            val intent = android.content.Intent(android.content.Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/pdf")
+                flags = android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                        android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            _uiEvent.emit("Unable to open PDF")
+        }
+    }
+}
+```
+
+Overall, this strategy combines **`Dispatchers.IO` for file and PDF work** with **`Dispatchers.Main` for state updates and navigation**, using coroutines tied to `viewModelScope`. This keeps the Purchases screen responsive while receipts are generated and opened in the background.
+
 
 ## Flutter
 
 The **Hot Items** calculation relies on Dart's **asynchronous concurrency model** (Futures and Streams) to aggregate data from multiple sources (Firestore collections or local cache) without blocking the UI thread. Although the heavy mathematical logic runs on the main isolate, all I/O operations are offloaded to the event loop.
 
-## Futures and Coordinated Aggregation
+### Futures and Coordinated Aggregation
 
 The `SimilarProductsService` employs a **sequential asynchronous pipeline** to gather the necessary signals for the algorithm. By using `await` on independent data sources, the service ensures that the "hotness" calculation only begins once all datasets (active posts, click history, and sales records) are fully available, maintaining data consistency.
 
@@ -508,8 +722,7 @@ Future<List<Post>> getSimilarHotProducts(...) async {
   }
 }
 ```
-
-## Offline Data Recovery
+### Offline Data Recovery
 
 When the device is offline, the concurrency model shifts to retrieving data from the local **Hive** storage. The service performs multiple asynchronous reads to the local file system to reconstruct the datasets. This ensures that the user interface remains responsive (showing a loading state or skeleton) while the file system operations complete in the background.
 
@@ -529,9 +742,88 @@ if (isOffline) {
 ```
 
 
+# Caching Strategy
+
 ## Kotlin
 
-# Caching Strategy
+The app uses an **LRU (Least Recently Used) cache** to store the **10 most recent purchases** retrieved from Firestore. This improves responsiveness on the Purchases screen and reduces unnecessary network requests—especially when users switch tabs or revisit the screen.
+
+| **What is cached?**                     | **Why is it cached?**                                                                                      | **Where is it cached?**                                           |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **Purchase objects** (`PurchaseEntity`) | To avoid repeated Firestore queries and provide instant UI rendering when revisiting the Purchases screen. | In-memory `LruCache<String, PurchaseEntity>` (capacity: 10).      |
+| **Fallback Fetch Results**              | To allow the screen to show previous purchases even when offline.                                          | Retrieved from the same `LruCache` snapshot when Firestore fails. |
+
+This caching layer is intentionally lightweight and lives **only in memory**—making it fast and easy to invalidate automatically when the app is restarted. It sits between the repository and Firestore, intercepting reads so the UI doesn’t always depend on the network.
+
+### Key Component: LRU Cache (max size = 10)
+
+```kotlin
+private val purchasesLruCache = object : LruCache<String, PurchaseEntity>(10) {}
+```
+
+The LRU cache keeps only the **10 most recently accessed or inserted purchases**. When the limit is reached, the least recently used entry is removed automatically.
+
+### How Purchases Are Retrieved
+
+When `getPurchases()` is called, the repository follows this logic:
+
+1. **Check if the LRU cache already has data**
+   → Return it immediately (no network call).
+
+2. **Fetch data from Firestore (online)**
+   → Store each purchase in the LRU cache.
+
+3. **If Firestore fails (offline)**
+   → Return whatever is available in the LRU cache as fallback.
+
+```kotlin
+@RequiresApi(Build.VERSION_CODES.O)
+override suspend fun getPurchases(): List<PurchaseEntity> {
+
+    // 1. Use cache if available
+    if (purchasesLruCache.size() > 0) {
+        val cachedList = purchasesLruCache.snapshot().values.toList()
+        if (cachedList.isNotEmpty()) return cachedList
+    }
+
+    return try {
+        val uid = FirebaseAuth.getInstance().uid ?: return emptyList()
+
+        val snapshot = db.collection("sales")
+            .whereEqualTo("buyer_ref", db.document("users/$uid"))
+            .get(Source.SERVER)
+            .await()
+
+        val purchases = snapshot.documents.mapNotNull { doc ->
+            mapToPurchaseEntity(doc)
+        }
+
+        // 2. Save to LRU Cache
+        purchases.forEach { purchase ->
+            purchasesLruCache.put(purchase.id, purchase)
+        }
+
+        purchases
+
+    } catch (e: Exception) {
+
+        // 3. Offline fallback from Cache
+        val cached = purchasesLruCache.snapshot().values.toList()
+        if (cached.isNotEmpty()) return cached
+
+        emptyList()
+    }
+}
+```
+
+### Why LRU Cache?
+
+* **Fast:** O(1) average lookups for recently used purchases.
+* **Memory-friendly:** Automatically removes old entries when capacity is exceeded.
+* **Perfect for “recent items” features**, like a Purchases screen that always shows latest user activity.
+
+
+
 
 ## Flutter
 
@@ -589,9 +881,6 @@ Unlike simple caching strategies that store the final HTML/List, we cache the **
 3.  **Resilience**: Even if a specific category wasn't cached as a list, if the raw posts and sales data exist, the list can be generated on the fly.
 
 
-## Kotlin
-
-
 # Ethics Video
 
-[Video Here](https://uniandes-my.sharepoint.com/:v:/g/personal/n_casasi_uniandes_edu_co/EXHUXJystwNBrGxuNu-F27QB9AMRde0Go6ocan3GjyY3Ng?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=aCScIx)
+[Video Here]()
