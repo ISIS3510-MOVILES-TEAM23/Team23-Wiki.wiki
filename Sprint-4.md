@@ -64,11 +64,11 @@ val uris: List&lt;Uri&gt; = s.photoTokens.mapNotNull { token -&gt;
 
 Before 
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/12450783-284d-4bcd-a845-dc5c38c7255a" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/78c78799-d527-4371-a27c-ff216395d9e1" />
 
 After
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/78c78799-d527-4371-a27c-ff216395d9e1" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/12450783-284d-4bcd-a845-dc5c38c7255a" />
 
 
 
