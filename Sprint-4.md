@@ -62,10 +62,20 @@ val uris: List&lt;Uri&gt; = s.photoTokens.mapNotNull { token -&gt;
 </code></pre>
 <p>Switching to the single-pass implementation eliminated the intermediate collection and reduced per-submit allocations. With 5 photos on the Post screen, Memory Profiler (View app heap → Record allocations → Arrange by callstack) shows that <code inline="">ArrayList</code> allocations under <code inline="">PostViewModel.submitPost</code> drop from <strong>2 to 1</strong>, and the backing <code inline="">Object[]</code> arrays likewise drop <strong>2 → 1</strong>. CPU profiling (Java/Kotlin Method Recording) shows a shorter <code inline="">submitPost()</code> path with <code inline="">mapNotNull</code> instead of <code inline="">filter + map</code>.</p>
 
+Before 
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/12450783-284d-4bcd-a845-dc5c38c7255a" />
+
+After
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/78c78799-d527-4371-a27c-ff216395d9e1" />
+
+
+
 Metric (submit action, 5 photos) | Before | After | Improvement
 -- | -- | -- | --
-ArrayList allocations | 2 | 1 | −50%
-Object[] (backing arrays) | 2 | 1 | −50%
+ArrayList allocations | 4 | 2 | −50%
+Object[] (backing arrays) | 4 | 2 | −50%
 Temporary String objects | ~10 | ~5 | −50%
 Total objects created | 19 | 12 | −37%
 Shallow bytes | 584 B | 352 B | −40%
