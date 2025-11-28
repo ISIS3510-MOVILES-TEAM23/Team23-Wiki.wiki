@@ -14,12 +14,13 @@
 1. Notification When a New Product is Posted (to the ones who most like thatcategory)
 2. Smart auto-completion of create post using IA based on the image uploaded
 3. Location in post so you know what posts where created near by
-4. Wishlist implementation: users can now use this feature to save products they like.
+4. Wishlist implementation in flutter: users can now use this feature to save products they like.
 
 ### Sprint 4
 1. Purchase History: User can see their purchase history
 2. Receipt Generation: User can generate a receipt from my purchases
 3. Complaint System: User can report a complaint about a product
+4. Wishlist implementation in kotlin: users can now use this feature to save products they like.
 
 # Value Proposition
 
@@ -627,9 +628,9 @@ On the client side, every time the user interacts with the receipt feature in th
 
 On the backend, we added a FastAPI endpoint `/receipt_feature_usage` that reads from this collection and aggregates the data over a selectable time window (`7d`, `30d`, `6m`, or `all`). The endpoint counts how many `"generate"` and `"open"` events exist, how many **unique users** interacted with the feature, and how many total events occurred in the selected period. The response is a structured JSON summary of feature usage over time, which can be easily imported into **Power BI**.
 
-2. How does the number of photos affect sales conversion?
-To answer this question, we built the /photo_count_conversion endpoint (backed by a BigQuery view) that computes conversion rate by photo bucket (0, 1, 2, 3, 4, 5).
-The system groups listings by their num_photos at publish time and compares how many of those listings eventually sold.
+2. **How does the number of photos affect sales conversion?**
+
+To answer this question, we built the /photo_count_conversion endpoint (backed by a BigQuery view) that computes conversion rate by photo bucket (0, 1, 2, 3, 4, 5).The system groups listings by their num_photos at publish time and compares how many of those listings eventually sold.
 Process:
 * Pulls published listings with num_photos and their final status (sold / not sold).
 * Buckets num_photos as integers 0–5 (we exclude 5+ to keep categories consistent and interpretable).
@@ -640,10 +641,7 @@ Process:
 * Returns both the rates and the sample sizes (so we can judge reliability in low-volume buckets).
 Why this is Type 3: it explains performance by segment—how a controllable attribute (photo count) correlates with an outcome (sell-through). It’s a direct, comparative KPI slice rather than a timing or flow analysis.
 
-How teams use it:
-* Product/UX: validates whether nudging users to add more photos improves sell-through; informs UI hints and photo limits.
-* Growth/Content: crafts tips (“Add at least 2 photos”) and onboarding checks that move users into higher-performing buckets.
-* Ops/Quality: sets minimum photo guidelines per categoría si aplica (e.g., Electronics ≥ 2).
+How teams use it: Product/UX: validates whether nudging users to add more photos improves sell-through; informs UI hints and photo limits. Growth/Content: crafts tips (“Add at least 2 photos”) and onboarding checks that move users into higher-performing buckets. Ops/Quality: sets minimum photo guidelines per categoría si aplica (e.g., Electronics ≥ 2).
 
 3.
 4.
