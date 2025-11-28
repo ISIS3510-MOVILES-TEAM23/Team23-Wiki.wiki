@@ -473,11 +473,6 @@ On the client side, every time the user interacts with the receipt feature in th
 
 On the backend, we added a FastAPI endpoint `/receipt_feature_usage` that reads from this collection and aggregates the data over a selectable time window (`7d`, `30d`, `6m`, or `all`). The endpoint counts how many `"generate"` and `"open"` events exist, how many **unique users** interacted with the feature, and how many total events occurred in the selected period. The response is a structured JSON summary of feature usage over time, which can be easily imported into **Power BI**.
 
-In Power BI, we connect to this endpoint and build visualizations such as:
-
-* a **time series** of total receipt events per day or per week, and
-* a **bar chart** comparing `"generate"` vs `"open"` events.
-
 2.
 3.
 4.
