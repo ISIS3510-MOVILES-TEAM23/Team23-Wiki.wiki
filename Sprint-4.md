@@ -476,11 +476,34 @@ https://docs.flutter.dev/tools/devtools/performance
 
 ## Kotlin
 
+### Purchases Screen
+
+| Event Description             | The user opens **My Purchases** while being offline or having lost connection.                                                                                                                                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| System Response               | The screen tries to load data from Firestore. If the request fails, it falls back to the in-memory **LRU cache** and shows the most recent purchases stored there (up to 10). A snackbar informs the user: **“Conexión perdida. Mostrando compras guardadas.”** |
+| Possible Antipatterns         | #3 Non-Informative Message, #5 No Result Feedback                                                                                                                                                                                                               |
+| Caching + Retrieving Strategy | **Cache-first fallback on error**: Firestore is attempted; if it throws, the repository returns whatever is stored in the LruCache.                                                                                                                             |
+| Storage Type                  | In-memory `LruCache<String, PurchaseEntity>` (non-persistent).                                                                                                                                                                                                  |
+| Stored Data Type              | Purchase entities (id, title, images, price, sellerName, status, createdAt).                                                                                                                                                                                    |
+| Rationale                     | Avoids showing an empty or broken screen when offline. The user still sees their recent purchases, which improves perceived reliability and avoids a “nothing happens” experience.                                                                              |
+
+---
+
+| Event Description             | The user is on the **My Purchases** screen when connectivity is restored after being offline.                                                                                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| System Response               | A snackbar notifies: **“Conexión restaurada. Actualizando compras…”** and the ViewModel triggers a refresh (`OnRefresh`). New data is fetched from Firestore, the UI list is updated, and the LRU cache is repopulated with the latest purchases. |
+| Possible Antipatterns         | #3 Non-Informative Message                                                                                                                                                                                                                        |
+| Caching + Retrieving Strategy | **Online-first refresh**: Firestore → map to `PurchaseEntity` → update screen state → overwrite entries in LruCache.                                                                                                                              |
+| Storage Type                  | Network (Firestore) + in-memory LruCache.                                                                                                                                                                                                         |
+| Stored Data Type              | Same `PurchaseEntity` objects, now reflecting the latest server state.                                                                                                                                                                            |
+| Rationale                     | Ensures the user does not stay stuck with stale cached data once the network returns, while giving clear feedback that the app is actively syncing again.                                                                                         |
+
+
 ## Flutter
 
-## Product Detail Screen
+### Product Detail Screen
 
-### Scenario: View Similar Hot Products Without Internet
+#### Scenario: View Similar Hot Products Without Internet
 
 | Aspect | Description |
 |---|---|
