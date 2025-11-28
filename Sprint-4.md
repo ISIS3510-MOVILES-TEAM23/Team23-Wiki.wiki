@@ -465,7 +465,7 @@ https://docs.flutter.dev/tools/devtools/performance
 6. **Type 2: How does seller rating impact the average time to sell an item?**
 
 ## Sprint 4
-1. How often do users use the Download / Open Receipt (PDF) feature over time, and is its level of usage high enough to justify keeping and maintaining it?
+1. **How often do users use the Download / Open Receipt (PDF) feature over time, and is its level of usage high enough to justify keeping and maintaining it?**
 
 To answer this question, we instrumented the **receipt PDF feature** end-to-end with explicit usage tracking and a simple analytics endpoint that can be consumed by Power BI.
 
