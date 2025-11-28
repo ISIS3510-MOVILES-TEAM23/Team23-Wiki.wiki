@@ -465,7 +465,19 @@ https://docs.flutter.dev/tools/devtools/performance
 6. **Type 2: How does seller rating impact the average time to sell an item?**
 
 ## Sprint 4
-1.
+1. How often do users use the Download / Open Receipt (PDF) feature over time, and is its level of usage high enough to justify keeping and maintaining it?
+
+To answer this question, we instrumented the **receipt PDF feature** end-to-end with explicit usage tracking and a simple analytics endpoint that can be consumed by Power BI.
+
+On the client side, every time the user interacts with the receipt feature in the **Purchases screen**, the app writes an event to Firestore in a dedicated collection called `receipt_feature_usage`. When the user taps **“Download receipt”** (and a new PDF is generated), the app sends an event with `event_type = "generate"`. When the user taps **“Open PDF”** (and the app opens an already existing receipt), it sends an event with `event_type = "open"`. Each event also includes the `user_id`, the associated `purchase_id`, and a `timestamp`. This gives us a raw event stream that captures exactly **how often** the feature is triggered and whether users are mostly generating new receipts or re-opening existing ones.
+
+On the backend, we added a FastAPI endpoint `/receipt_feature_usage` that reads from this collection and aggregates the data over a selectable time window (`7d`, `30d`, `6m`, or `all`). The endpoint counts how many `"generate"` and `"open"` events exist, how many **unique users** interacted with the feature, and how many total events occurred in the selected period. The response is a structured JSON summary of feature usage over time, which can be easily imported into **Power BI**.
+
+In Power BI, we connect to this endpoint and build visualizations such as:
+
+* a **time series** of total receipt events per day or per week, and
+* a **bar chart** comparing `"generate"` vs `"open"` events.
+
 2.
 3.
 4.
