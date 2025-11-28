@@ -21,6 +21,7 @@
 2. Receipt Generation: User can generate a receipt from my purchases
 3. Complaint System: User can report a complaint about a product
 4. Wishlist implementation in kotlin: users can now use this feature to save products they like.
+5. Feedback implementation: Users can now leave feedback on their purchases.
 
 # Value Proposition
 
