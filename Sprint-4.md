@@ -654,7 +654,15 @@ Why this is Type 3: it explains performance by segment—how a controllable attr
 
 How teams use it: Product/UX: validates whether nudging users to add more photos improves sell-through; informs UI hints and photo limits. Growth/Content: crafts tips (“Add at least 2 photos”) and onboarding checks that move users into higher-performing buckets. Ops/Quality: sets minimum photo guidelines per categoría si aplica (e.g., Electronics ≥ 2).
 
-3.
+
+3. **How does product title length (measured in word count) correlate with listing visibility and engagement?**
+
+To answer this question, we built the `/title_engagement_analysis` endpoint that computes average views and engagement metrics by title length bucket (brief, descriptive, detailed). The system groups listings by their title word count at publish time and compares how much visibility each category receives. Listings are pulled with their title text (word count calculated on the fly) and their total view count. Titles are then bucketed into three categories: **brief** (1-5 words), **descriptive** (6-10 words), and **detailed** (>10 words). For each bucket, the endpoint calculates `listingCount` (total number of posts), `avgViewsPerListing` (mean views received per listing in that bucket), `totalViews` (sum of all views across the bucket), and `shareOfViews` (percentage of total platform views captured by that bucket). The response returns both the engagement metrics and the sample sizes, allowing teams to assess whether higher engagement in a bucket is statistically meaningful or driven by a small number of outliers.
+
+**Why this is Type 3:** it explains performance by segment—how a controllable listing attribute (title length) correlates with an outcome (visibility/views). It's a direct, comparative KPI slice that helps identify which title patterns drive better discoverability.
+
+**How teams use it:** Product/UX validates whether title length guidelines or character limits should be adjusted to maximize engagement; informs placeholder text and real-time hints ("Add more details for better visibility"). Growth/Content crafts seller education content and best practices ("Titles with 6-10 words get 23% more views"). Onboarding incorporates data-driven tips during listing creation to move sellers into higher-performing buckets.
+
 4.
 5.
 6.
