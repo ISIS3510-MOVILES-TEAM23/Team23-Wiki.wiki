@@ -132,7 +132,7 @@ _state.update { it.copy(success = true, error = null) }
 
 #### **Profiler Screenshot — AFTER**
 
-<img width="1600" height="422" alt="image" src="https://github.com/user-attachments/assets/504abc0b-c0c4-4a66-b870-20b1e14fb398" />
+<img width="1600" height="416" alt="image" src="https://github.com/user-attachments/assets/d2129207-8b1a-4c65-b14f-e4718bcc64fd" />
 
 > After the change, the same scenario shows peaks of **around 13% CPU usage**, indicating a clear reduction in CPU load when running this feature.
 
