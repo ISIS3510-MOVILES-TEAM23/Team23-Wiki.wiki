@@ -41,7 +41,7 @@ Overall, Mercandes transforms scattered, informal campus exchanges into a truste
 
 ## Kotlin
 
-## Optimization #1: Single-Pass URI Building in PostViewModel.submitPost()
+### Optimization #1: Single-Pass URI Building in PostViewModel.submitPost()
 
 In this micro-optimization the goal was to cut main-thread work and allocations when building the list of photo URIs during post submission. The original implementation traversed the list twice (<code inline="">filter</code> then <code inline="">map</code>), creating an intermediate <code inline="">ArrayList</code> and extra strings. The optimized version performs a single pass with <code inline="">mapNotNull</code>, producing only the final list. This analysis documents the change and the measurable impact in the Android Studio Profiler.</p>
 <p>Before micro-optimization:</p>
@@ -73,6 +73,79 @@ GC events during op | 1 | 0 | eliminated
 
 
 These gains come at near-zero code complexity cost and directly improve responsiveness at the moment the user taps <strong>Submit</strong>, reducing GC pressure and main-thread work.
+
+
+Perfect, here’s the updated wiki entry with the CPU usage numbers included.
+
+---
+
+### **Optimization #2: Eliminating an Infinite Flow Loop in `EditProfileViewModel.syncLocalToRemote()`**
+
+In this micro-optimization, the goal was to remove unnecessary CPU wake-ups and coroutine activity caused by an infinite Flow collection inside `syncLocalToRemote()`. The original implementation used `collect {}` on the `userProfile` DataStore Flow, which runs indefinitely. Because `syncLocalToRemote()` is triggered during ViewModel initialization, this meant the ViewModel kept an always-active coroutine even after synchronization completed. This behavior prevented the CPU from naturally idling and caused repeated recompositions and background work visible in the profiler.
+
+The optimized version switches from `collect` to `firstOrNull()`, ensuring the function performs **a single one-time read** of the local profile data and immediately completes, eliminating the continuous execution loop. This directly reduces CPU usage, coroutine lifetime, and GC pressure.
+
+---
+
+#### **Before Micro-Optimization (Flow collected forever)**
+
+```kotlin
+// syncLocalToRemote() — BEFORE
+local.collect { data ->
+    val updates = mapOf(
+        "name" to data.name,
+        "phone" to data.phone,
+        "contact_preferences" to data.contactPrefs,
+        "updated_at" to Timestamp.now()
+    )
+    firestore.collection("users")
+        .document(uid)
+        .update(updates)
+        .await()
+    _state.update { it.copy(success = true, error = null) }
+}
+```
+
+#### **Profiler Screenshot — BEFORE**
+
+➡️ *[PLACEHOLDER — CPU Profiler / Callstack Sample / High coroutine wakeups]*
+
+> During this version, the CPU Profiler showed peaks of **around 23% CPU usage** for the app process while reviewing the Edit Profile synchronization flow.
+
+---
+
+#### **After Micro-Optimization (Single-pass read with `firstOrNull`)**
+
+```kotlin
+// syncLocalToRemote() — AFTER
+val data = prefs.userProfile.firstOrNull() ?: return@launch
+
+val updates = mapOf(
+    "name" to data.name,
+    "phone" to data.phone,
+    "contact_preferences" to data.contactPrefs,
+    "updated_at" to Timestamp.now()
+)
+
+firestore.collection("users")
+    .document(uid)
+    .update(updates)
+    .await()
+
+_state.update { it.copy(success = true, error = null) }
+```
+
+#### **Profiler Screenshot — AFTER**
+
+➡️ *[PLACEHOLDER — CPU Profiler / Reduced execution / Coroutine finishes]*
+
+> After the change, the same scenario shows peaks of **around 13% CPU usage**, indicating a clear reduction in CPU load when running this feature.
+
+
+Switching from `collect` to `firstOrNull()` transforms `syncLocalToRemote()` from a **long-lived, always-active coroutine** into a **single-shot synchronization operation**. This eliminates continuous Flow collection, reduces CPU wake activity, and prevents unnecessary recompositions tied to the active collector.
+
+In the CPU Profiler, the peak CPU usage for the app process during the Edit Profile synchronization scenario dropped from **~23% to ~13%**, roughly a **43% relative reduction** while reviewing this feature. The call path is now shorter and cleaner, and the coroutine finishes quickly instead of staying active for the entire screen lifecycle.
+
 
 ## Flutter
 
