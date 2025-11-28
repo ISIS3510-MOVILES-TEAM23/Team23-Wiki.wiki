@@ -74,11 +74,6 @@ GC events during op | 1 | 0 | eliminated
 
 These gains come at near-zero code complexity cost and directly improve responsiveness at the moment the user taps <strong>Submit</strong>, reducing GC pressure and main-thread work.
 
-
-Perfect, here’s the updated wiki entry with the CPU usage numbers included.
-
----
-
 ### **Optimization #2: Eliminating an Infinite Flow Loop in `EditProfileViewModel.syncLocalToRemote()`**
 
 In this micro-optimization, the goal was to remove unnecessary CPU wake-ups and coroutine activity caused by an infinite Flow collection inside `syncLocalToRemote()`. The original implementation used `collect {}` on the `userProfile` DataStore Flow, which runs indefinitely. Because `syncLocalToRemote()` is triggered during ViewModel initialization, this meant the ViewModel kept an always-active coroutine even after synchronization completed. This behavior prevented the CPU from naturally idling and caused repeated recompositions and background work visible in the profiler.
@@ -108,7 +103,7 @@ local.collect { data ->
 
 #### **Profiler Screenshot — BEFORE**
 
-➡️ *[PLACEHOLDER — CPU Profiler / Callstack Sample / High coroutine wakeups]*
+<img width="1600" height="422" alt="image" src="https://github.com/user-attachments/assets/524b7606-0db2-4a80-98e1-16409887946e" />
 
 > During this version, the CPU Profiler showed peaks of **around 23% CPU usage** for the app process while reviewing the Edit Profile synchronization flow.
 
@@ -137,10 +132,9 @@ _state.update { it.copy(success = true, error = null) }
 
 #### **Profiler Screenshot — AFTER**
 
-➡️ *[PLACEHOLDER — CPU Profiler / Reduced execution / Coroutine finishes]*
+<img width="1600" height="422" alt="image" src="https://github.com/user-attachments/assets/504abc0b-c0c4-4a66-b870-20b1e14fb398" />
 
 > After the change, the same scenario shows peaks of **around 13% CPU usage**, indicating a clear reduction in CPU load when running this feature.
-
 
 Switching from `collect` to `firstOrNull()` transforms `syncLocalToRemote()` from a **long-lived, always-active coroutine** into a **single-shot synchronization operation**. This eliminates continuous Flow collection, reduces CPU wake activity, and prevents unnecessary recompositions tied to the active collector.
 
