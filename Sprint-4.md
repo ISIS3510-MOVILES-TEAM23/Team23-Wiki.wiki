@@ -1175,4 +1175,4 @@ Unlike simple caching strategies that store the final HTML/List, we cache the **
 
 # Ethics Video
 
-[Video Here]()
+[Video Here](https://youtu.be/8h6NmRj2WLE)
