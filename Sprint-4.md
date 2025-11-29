@@ -663,7 +663,7 @@ To answer this question, we built the `/title_engagement_analysis` endpoint that
 
 **How teams use it:** Product/UX validates whether title length guidelines or character limits should be adjusted to maximize engagement; informs placeholder text and real-time hints ("Add more details for better visibility"). Growth/Content crafts seller education content and best practices ("Titles with 6-10 words get 23% more views"). Onboarding incorporates data-driven tips during listing creation to move sellers into higher-performing buckets.
 
-4. **What is the percentage of users who use the feedback form out of the total number of users interacting with the app?
+4. **What is the percentage of users who use the feedback form out of the total number of users interacting with the app?**
 
 To answer this question, we built the `/feedback_adoption_rate` endpoint that computes the percentage of active users who have submitted at least one feedback entry. The system queries two key metrics: total users who have interacted with the app (defined as users with at least one post view, chat message, or purchase) and users who have submitted feedback (users with at least one entry in the `feedbacks` collection). The endpoint calculates `totalActiveUsers` (count of users with any app interaction), `usersWithFeedback` (count of users who submitted feedback), `feedbackAdoptionRate` (percentage of active users who used the feedback form), and `avgFeedbacksPerUser` (mean number of feedback entries per user who submitted at least one). The response includes both the adoption rate and sample sizes, enabling teams to assess whether low adoption is a UX friction issue or simply reflects the funnel (only completed purchases trigger feedback opportunities).
 
@@ -671,7 +671,14 @@ To answer this question, we built the `/feedback_adoption_rate` endpoint that co
 
 **How teams use it:** Product/UX identifies friction points in the feedback flow (placement of "Leave Feedback" button, form complexity, offline sync clarity) and tests interventions to boost adoption. Growth/Retention validates whether feedback reminders or incentives (badges, seller response notifications) increase engagement. Analytics correlates feedback adoption with retention and marketplace trust metrics to justify investment in feedback improvements.
 
-5.
+5. **For users who viewed product X, what products did they ultimately purchase?**
+
+To answer this question, we built the `/product_view_to_purchase_analysis` endpoint that maps the relationship between product views and actual purchases for a given product. The system accepts a `productId` parameter and queries two datasets: all users who viewed that product (tracked via view events or post detail screen visits) and the actual purchases those same users completed (from the `sales` collection). For each user in the view cohort, the endpoint retrieves their purchase history and aggregates by purchased product. The response returns `viewedProductId` (the queried product), `totalViewers` (count of unique users who viewed it), `viewersThatPurchased` (count who completed any purchase), `conversionRate` (percentage of viewers who became buyers), and `purchasedProducts` (array of products those viewers bought, with `productId`, `productTitle`, `purchaseCount`, and `shareOfPurchases`). This reveals whether viewers of product X tend to buy X itself, switch to alternatives, or buy complementary items.
+
+**Why this is Type 3:** It explains purchase behavior by segment—isolating users who showed interest in a specific product and tracking their actual conversion paths. It's a funnel analysis that reveals whether a product converts its own traffic or drives users to competitors/alternatives.
+
+**How teams use it:** Product/UX identifies whether low conversion on product X is due to pricing, quality concerns, or lack of inventory (if viewers buy similar alternatives instead). Merchandising discovers cross-sell opportunities (viewers of laptops buy laptop bags) to suggest complementary products. Sellers receive insights like "Users who viewed your item often bought [alternative]—consider adjusting price or photos to compete" to improve listing competitiveness.
+
 6.
 
 # Eventual Connectivity Strategies
