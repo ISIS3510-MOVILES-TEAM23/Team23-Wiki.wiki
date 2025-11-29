@@ -679,7 +679,14 @@ To answer this question, we built the `/product_view_to_purchase_analysis` endpo
 
 **How teams use it:** Product/UX identifies whether low conversion on product X is due to pricing, quality concerns, or lack of inventory (if viewers buy similar alternatives instead). Merchandising discovers cross-sell opportunities (viewers of laptops buy laptop bags) to suggest complementary products. Sellers receive insights like "Users who viewed your item often bought [alternative]—consider adjusting price or photos to compete" to improve listing competitiveness.
 
-6.
+6. **How many comments do posts receive before a successful purchase is completed, and does higher comment activity correlate with purchase likelihood?**
+
+To answer this question, we built the `/comment_activity_to_purchase_correlation` endpoint that analyzes the relationship between post engagement (comments) and transaction outcomes. The system queries all `sales` records and joins them with their associated `posts` to retrieve the comment count at the time of purchase. For each sale, the endpoint retrieves `purchaseId`, `postId`, `status` (completed/canceled), `commentCount` (total comments on the post before purchase), and `daysUntilPurchase` (days between post creation and sale). The response aggregates sales into comment count buckets (0 comments, 1-3, 4-7, 8-15, 15+) and calculates for each bucket: `salesCount`, `completionRate` (percentage of completed vs canceled sales), `avgCommentCount`, and `avgDaysUntilPurchase`. This reveals whether posts with more community engagement generate higher conversion rates or simply attract more browsing without commitment.
+
+**Why this is Type 4:** It identifies a predictive behavioral pattern—how pre-purchase engagement (comments) correlates with transaction success. It tests whether social proof and community interaction are leading indicators of conversion or just noise.
+
+**How teams use it:** Product/UX validates whether comments drive trust and purchases (high comment count = high completion rate) or distract buyers (too many questions = confusion/cancellation). Growth optimizes seller guidance ("Posts with 3-5 comments sell 30% faster—respond promptly to questions"). Analytics builds predictive models to prioritize high-engagement listings for promotional placement or flag low-engagement posts for seller coaching on improving descriptions to reduce pre-purchase questions.
+
 
 # Eventual Connectivity Strategies
 
