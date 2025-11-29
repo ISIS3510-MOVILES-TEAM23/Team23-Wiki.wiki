@@ -663,7 +663,14 @@ To answer this question, we built the `/title_engagement_analysis` endpoint that
 
 **How teams use it:** Product/UX validates whether title length guidelines or character limits should be adjusted to maximize engagement; informs placeholder text and real-time hints ("Add more details for better visibility"). Growth/Content crafts seller education content and best practices ("Titles with 6-10 words get 23% more views"). Onboarding incorporates data-driven tips during listing creation to move sellers into higher-performing buckets.
 
-4.
+4. **What is the percentage of users who use the feedback form out of the total number of users interacting with the app?
+
+To answer this question, we built the `/feedback_adoption_rate` endpoint that computes the percentage of active users who have submitted at least one feedback entry. The system queries two key metrics: total users who have interacted with the app (defined as users with at least one post view, chat message, or purchase) and users who have submitted feedback (users with at least one entry in the `feedbacks` collection). The endpoint calculates `totalActiveUsers` (count of users with any app interaction), `usersWithFeedback` (count of users who submitted feedback), `feedbackAdoptionRate` (percentage of active users who used the feedback form), and `avgFeedbacksPerUser` (mean number of feedback entries per user who submitted at least one). The response includes both the adoption rate and sample sizes, enabling teams to assess whether low adoption is a UX friction issue or simply reflects the funnel (only completed purchases trigger feedback opportunities).
+
+**Why this is Type 3:** It measures feature adoption—how many users engage with a key trust-building feature (feedback) relative to the active user base. It's a direct engagement metric that reveals whether the feedback system is discoverable and usable.
+
+**How teams use it:** Product/UX identifies friction points in the feedback flow (placement of "Leave Feedback" button, form complexity, offline sync clarity) and tests interventions to boost adoption. Growth/Retention validates whether feedback reminders or incentives (badges, seller response notifications) increase engagement. Analytics correlates feedback adoption with retention and marketplace trust metrics to justify investment in feedback improvements.
+
 5.
 6.
 
